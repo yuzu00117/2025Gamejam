@@ -3,9 +3,18 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    enum JumpState
+    {
+        None,
+        Start,
+        Jumping,
+        End
+    }
+
     [SerializeField] private float speed = 5f;
     [SerializeField] private float jumpForce = 5f;
-    [SerializeField] private float groundRayDistance = 1f;
+    [SerializeField] private float maxJumpTime = 0.5f;
+    [SerializeField] private float groundRayDistance = 0.5f;
 
     private Rigidbody rb;
     private InputSystemActions inputActions;
@@ -13,6 +22,10 @@ public class PlayerController : MonoBehaviour
     private Vector2 move;
     private bool isJumping;
     private bool isOnGround = true;
+
+    private bool isJumpButton = false;
+    private float jumpTime = 0.0f;
+    private JumpState jumpState = JumpState.None;
 
     private void Awake()
     {
@@ -23,9 +36,6 @@ public class PlayerController : MonoBehaviour
         inputActions.Player.Move.started += OnMove;
         inputActions.Player.Move.performed += OnMove;
         inputActions.Player.Move.canceled += OnMove;
-
-        inputActions.Player.Jump.performed += OnJumpStart;
-        //inputActions.Player.Jump.canceled += OnJumpCanceled;
 
         // インプットアクションの有効化
         inputActions.Enable();
@@ -41,20 +51,35 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        isJumpButton = inputActions.Player.Jump.IsPressed();
     }
 
     private void FixedUpdate()
     {
         // 移動処理
+        Movement();
+
+        // 地面判定
+        Ground();
+
+        // ジャンプ処理
+        Jump();
+
+        // isJumping = false;
+    }
+
+    private void Movement()
+    {
         Vector3 movement = new Vector3(move.x, 0, 0.0f);
 
         movement *= speed;
         movement.y = rb.linearVelocity.y;
 
         rb.linearVelocity = movement;
+    }
 
-        // 地面判定
+    private void Ground()
+    {
         Ray ray = new Ray(transform.position, Vector3.down);
         RaycastHit hit;
 
@@ -68,13 +93,69 @@ public class PlayerController : MonoBehaviour
 
         // デバッグ用にレイを可視化
         Debug.DrawRay(ray.origin, ray.direction * groundRayDistance, Color.red);
+    }
 
-        // ジャンプ処理
-        if (isJumping && isOnGround) {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            isOnGround = false;
+
+    private void Jump()
+    {
+        switch (jumpState) {
+            case JumpState.None:
+                if (isJumpButton) {
+                    JumpStart();
+                    jumpState = JumpState.Start;
+                }
+                break;
+
+            case JumpState.Start:
+                JumpUpdate();
+
+                if (!isJumpButton) {
+                    JumpEnd();
+                    jumpState = JumpState.End;
+                }
+
+                break;
+
+            case JumpState.End:
+                if (isOnGround) {
+                    jumpState = JumpState.None;
+                }
+                break;
+
+            default:
+                break;
         }
+    }
 
+
+    private void JumpStart()
+    {
+        if (isOnGround) {
+            isJumping = true;
+            isOnGround = false;
+            jumpTime = 0.0f;
+
+            //rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
+
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);
+        }
+    }
+
+    private void JumpUpdate()
+    {
+        // ジャンプ中かつジャンプボタンが押されている場合
+        if (isJumpButton && isJumping) {
+            jumpTime += Time.fixedDeltaTime;
+
+            // リミット時間内であればジャンプ
+            if (jumpTime < maxJumpTime) {
+                rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
+            }
+        }
+    }
+
+    private void JumpEnd()
+    {
         isJumping = false;
     }
 
@@ -87,15 +168,5 @@ public class PlayerController : MonoBehaviour
     private void OnMove(InputAction.CallbackContext context)
     {
         move = context.ReadValue<Vector2>();
-    }
-
-    private void OnJumpStart(InputAction.CallbackContext context)
-    {
-        isJumping = context.ReadValueAsButton();
-    }
-
-    private void OnJumpCanceled(InputAction.CallbackContext context)
-    {
-        isJumping = false;
     }
 }
