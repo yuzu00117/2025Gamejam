@@ -89,6 +89,8 @@ public class PlayerController : MonoBehaviour
             if (hit.collider.tag == "Ground") {
                 isOnGround = true;
             }
+        } else {
+            isOnGround = false;
         }
 
         // デバッグ用にレイを可視化
@@ -100,7 +102,7 @@ public class PlayerController : MonoBehaviour
     {
         switch (jumpState) {
             case JumpState.None:
-                if (isJumpButton) {
+                if (isJumpButton && isOnGround) {
                     JumpStart();
                     jumpState = JumpState.Start;
                 }
@@ -130,15 +132,12 @@ public class PlayerController : MonoBehaviour
 
     private void JumpStart()
     {
-        if (isOnGround) {
-            isJumping = true;
-            isOnGround = false;
-            jumpTime = 0.0f;
+        isJumping = true;
+        jumpTime = 0.0f;
 
-            //rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
+        //rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
 
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);
-        }
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);
     }
 
     private void JumpUpdate()
