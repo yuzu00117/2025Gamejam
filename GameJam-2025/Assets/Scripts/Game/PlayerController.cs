@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float maxJumpTime = 0.5f;
     [SerializeField] private float groundRayDistance = 0.5f;
+    [SerializeField] private float upRayDistance = 0.5f;
     [SerializeField] private float gravity = 20.0f;
 
     private Rigidbody rb;
@@ -112,9 +113,28 @@ public class PlayerController : MonoBehaviour
             case JumpState.Start:
                 JumpUpdate();
 
+                Ray ray = new Ray(transform.position, Vector3.up);
+                RaycastHit hit;
+
+                bool isHit = Physics.Raycast(ray, out hit, upRayDistance);
+
+                Debug.DrawRay(ray.origin, ray.direction * upRayDistance, Color.blue);
+
+                // “ªã‚É’n–Ê‚ª‚ ‚Á‚½‚çƒWƒƒƒ“ƒvˆ—‚ğ~‚ß‚é
+                if (isHit) {
+                    if (hit.collider.tag == "Ground") {
+                        JumpEnd();
+                        jumpState = JumpState.End;
+
+                        break;
+                    }
+                }
+
                 if (!isJumpButton) {
                     JumpEnd();
                     jumpState = JumpState.End;
+
+                    break;
                 }
 
                 break;
