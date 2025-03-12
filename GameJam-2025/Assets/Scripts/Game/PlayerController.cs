@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float maxJumpTime = 0.5f;
     [SerializeField] private float groundRayDistance = 0.5f;
+    [SerializeField] private float gravity = 20.0f;
 
     private Rigidbody rb;
     private InputSystemActions inputActions;
@@ -73,7 +74,7 @@ public class PlayerController : MonoBehaviour
         Vector3 movement = new Vector3(move.x, 0, 0.0f);
 
         movement *= speed;
-        movement.y = rb.linearVelocity.y;
+        movement.y = rb.linearVelocity.y - gravity;
 
         rb.linearVelocity = movement;
     }
@@ -148,7 +149,8 @@ public class PlayerController : MonoBehaviour
 
             // リミット時間内であればジャンプ
             if (jumpTime < maxJumpTime) {
-                rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
+                //rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
+                rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);
             }
         }
     }
