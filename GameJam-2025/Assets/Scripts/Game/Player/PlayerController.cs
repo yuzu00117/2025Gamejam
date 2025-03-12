@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private InputSystemActions inputActions;
 
+    public Vector2 direction { get; private set; } = Vector2.right;
+    public bool canControll = true;
+
     private Vector2 move;
     private bool isJumping;
     private bool isOnGround = true;
@@ -29,25 +32,17 @@ public class PlayerController : MonoBehaviour
     private float jumpTime = 0.0f;
     private JumpState jumpState = JumpState.None;
 
-    private void Awake()
-    {
-        // インプットアクションの初期化
-        inputActions = new InputSystemActions();
-
-        // インプットアクションの設定
-        inputActions.Player.Move.started += OnMove;
-        inputActions.Player.Move.performed += OnMove;
-        inputActions.Player.Move.canceled += OnMove;
-
-        // インプットアクションの有効化
-        inputActions.Enable();
-    }
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // コンポーネントの取得
         rb = GetComponent<Rigidbody>();
+        inputActions = GetComponent<PlayerInputAction>().inputActions;
+
+        // インプットアクションの設定
+        inputActions.Player.Move.started += OnMove;
+        inputActions.Player.Move.performed += OnMove;
+        inputActions.Player.Move.canceled += OnMove;
     }
 
     // Update is called once per frame
@@ -58,6 +53,8 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!canControll) return;
+
         // 移動処理
         Movement();
 
@@ -67,7 +64,12 @@ public class PlayerController : MonoBehaviour
         // ジャンプ処理
         Jump();
 
-        // isJumping = false;
+        // 移動方向の設定
+        if (move.x > 0.0f) {
+            direction = Vector2.right;
+        } else if (move.x < 0.0f) {
+            direction = Vector2.left;
+        }
     }
 
     private void Movement()
@@ -178,12 +180,6 @@ public class PlayerController : MonoBehaviour
     private void JumpEnd()
     {
         isJumping = false;
-    }
-
-    private void OnDestroy()
-    {
-        // インプットアクションの破棄
-        inputActions.Dispose();
     }
 
     private void OnMove(InputAction.CallbackContext context)
