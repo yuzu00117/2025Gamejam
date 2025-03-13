@@ -8,6 +8,7 @@ public class PlayerAttack : MonoBehaviour
     public float speed = 0.7f;
 
     [SerializeField] private float stopDistance = 0.5f;
+    [SerializeField] private GameObject attackObj;
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -43,24 +44,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Debug.Log(controller.direction);
-        Debug.Log(isAttackButton);
-
         if (isAttackButton && canAttack) {
-            Debug.Log("攻撃開始: canAttack = false にする");
-
-            controller.canControll = false;
-            canAttack = false;
-            attackPosition  = transform.position + new Vector3(controller.direction.x, 0.0f).normalized * reach;
-
-            // 攻撃中はプレイヤーと敵の当たり判定を無効にする
-            Physics.IgnoreLayerCollision(playerLayer, enemyLayer, true);
-
-            isAttackButton = false;
-
+            AttackEnable();
         } else if (!canAttack) {
-            Debug.Log("攻撃中");
-
             float distance = Vector3.Distance(transform.position, attackPosition);
             float distaceRate = distance / reach;
 
@@ -70,14 +56,7 @@ public class PlayerAttack : MonoBehaviour
             rb.linearVelocity = movement;
 
             if (distance < stopDistance) {
-                Debug.Log("攻撃終了: canAttack = true にする");
-
-                attackTime = 0.0f;
-                canAttack = true;
-                controller.canControll = true;
-
-                // 攻撃が終わったらプレイヤーと敵の当たり判定を有効にする
-                Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
+                AttackDisable();
             }
 
             // 進んでる方向に壁がある場合は攻撃を中止する
@@ -101,13 +80,7 @@ public class PlayerAttack : MonoBehaviour
                 if (Physics.Raycast(ray, out hit, stopDistance)) {
                     if (hit.collider.tag == "Enemy") continue;
 
-                    attackTime = 0.0f;
-                    canAttack = true;
-                    controller.canControll = true;
-                    // 攻撃が終わったらプレイヤーと敵の当たり判定を有効にする
-                    Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
-
-                    Debug.Log("Hit");
+                    AttackDisable();
 
                     break;
                 }
@@ -116,4 +89,34 @@ public class PlayerAttack : MonoBehaviour
             }
         }
     }
+
+    private void AttackEnable()
+    {
+        attackObj.SetActive(true);
+        controller.canControll = false;
+        canAttack = false;
+        attackPosition = transform.position + new Vector3(controller.direction.x, 0.0f).normalized * reach;
+        isAttackButton = false;
+
+        // 攻撃中はプレイヤーと敵の当たり判定を無効にする
+        Physics.IgnoreLayerCollision(playerLayer, enemyLayer, true);
+    }
+
+    private void AttackDisable()
+    {
+        attackObj.SetActive(false);
+        attackTime = 0.0f;
+        canAttack = true;
+        controller.canControll = true;
+
+        // 攻撃が終わったらプレイヤーと敵の当たり判定を有効にする
+        Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
+    }
+
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.tag == "Enemy") {
+    //        Destroy(other.gameObject);
+    //    }
+    //}
 }

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,7 @@ public class TimerText : MonoBehaviour
     private GameTimer gameTimer;
     private Text text;
     private UIShake uiShake;
+    private UIPop uiPop;
     private Color defaultColor;
     private float prevShakeTime;
 
@@ -23,6 +25,7 @@ public class TimerText : MonoBehaviour
         gameTimer = GameTimer.instance;
         text = GetComponent<Text>();
         uiShake = GetComponent<UIShake>();
+        uiPop = GetComponent<UIPop>();
 
         defaultColor = text.color;
         prevShakeTime = gameTimer.timeRemaining;
@@ -42,6 +45,7 @@ public class TimerText : MonoBehaviour
             if (prevShakeTime - shakeTime >= shakeInterval) {
                 // シェイク開始
                 uiShake.StartShake(shakeDuration, shakeMagnitude, shakeVibration);
+                uiPop.StartPop(shakeDuration);
 
                 prevShakeTime = shakeTime;
             }
