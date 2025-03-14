@@ -95,6 +95,9 @@ public class PlayerAttack : MonoBehaviour
             isAttacking = false;
             chargePer = 0.0f;
 
+            // スピードを方向に合わせて設定
+            velocity = direction * velocity.magnitude;
+
             // レイヤーを元に戻す
             Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
 
