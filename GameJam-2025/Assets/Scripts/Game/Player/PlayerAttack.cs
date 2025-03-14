@@ -52,6 +52,8 @@ public class PlayerAttack : MonoBehaviour
         if (isCharging && !isAttacking) {
             chargeTime += Time.deltaTime;
 
+            chargePer = chargeTime / maxChargeTime;
+
         } else if (!isAttacking) {
 
             if(chargeTime > maxChargeTime) {
@@ -91,6 +93,7 @@ public class PlayerAttack : MonoBehaviour
         } else if(velocity.magnitude <= endVelocity && isAttacking) {
             controller.canControll = true;
             isAttacking = false;
+            chargePer = 0.0f;
 
             // ƒŒƒCƒ„[‚ðŒ³‚É–ß‚·
             Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
@@ -106,20 +109,6 @@ public class PlayerAttack : MonoBehaviour
             velocity = Vector3.zero;
         }
 
-    }
-
-    private void OnGUI()
-    {
-#if UNITY_EDITOR
-        GUIStyle style = new GUIStyle();
-        style.fontSize = 64;
-
-        GUILayout.BeginHorizontal();
-        GUILayout.Label("Charge Time: " + chargeTime, style);
-        GUILayout.Label("Charge Per: " + chargePer, style);
-        GUILayout.Label("Velocity: " + velocity, style);
-        GUILayout.EndHorizontal();
-#endif
     }
 
     private void OnMoveDirection(InputAction.CallbackContext context)
@@ -141,6 +130,11 @@ public class PlayerAttack : MonoBehaviour
     public Vector3 GetVelocity()
     {
         return velocity;
+    }
+
+    public float GetEndVelocity()
+    {
+        return endVelocity;
     }
 
     public Vector2 GetDirection()

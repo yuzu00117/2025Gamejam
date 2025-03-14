@@ -6,6 +6,7 @@ public class PlayerAttackDirection : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Transform attackArrow;
     [SerializeField] private float radius = 3.0f;
+    [SerializeField] private float delay = 2.0f;
 
     private PlayerAttack attack;
     private RectTransform rectTransform;
@@ -22,24 +23,13 @@ public class PlayerAttackDirection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if(attack.IsCharging()) {
-        //    image.enabled = true;
-            
-        //    //Color color = image.color;
-        //    //color.a = attack.GetChargePer();
-
-        //    //image.color = color;
-
-        //} else {
-        //    image.enabled = false;
-        //}
-
         // 方向から角度を求める
-        Vector2 dir = attack.GetDirection().normalized;
+        Vector3 dir = attack.GetDirection().normalized;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
         // カメラ座標の取得
-        attackArrow.localPosition = new Vector3(dir.x, dir.y, 0.0f) * radius;
+        //attackArrow.localPosition = new Vector3(dir.x, dir.y, 0.0f) * radius;
+        attackArrow.localPosition = Vector3.Slerp(attackArrow.localPosition, new Vector3(dir.x, dir.y, 0.0f) * radius, delay * Time.deltaTime);
         Vector2 screenPos = Camera.main.WorldToScreenPoint(attackArrow.position);
 
         // 位置の更新
