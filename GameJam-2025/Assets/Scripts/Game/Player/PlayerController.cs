@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravity = 20.0f;
 
     private Rigidbody rb;
+    private PlayerAttack attack;
     private InputSystemActions inputActions;
 
     public Vector2 direction { get; private set; } = Vector2.right;
@@ -38,6 +39,7 @@ public class PlayerController : MonoBehaviour
         // コンポーネントの取得
         rb = GetComponent<Rigidbody>();
         inputActions = GetComponent<PlayerInputAction>().inputActions;
+        attack = GetComponent<PlayerAttack>();
 
         // インプットアクションの設定
         inputActions.Player.Move.started += OnMove;
@@ -53,10 +55,10 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!canControll) return;
-
         // 移動処理
         Movement();
+
+        if (!canControll) return;
 
         // 地面判定
         Ground();
@@ -75,11 +77,12 @@ public class PlayerController : MonoBehaviour
     private void Movement()
     {
         Vector3 movement = new Vector3(move.x, 0, 0.0f);
+        Vector3 atkVel = attack.GetVelocity();
 
         movement *= speed;
-        movement.y = rb.linearVelocity.y - gravity;
+        movement.y = !canControll ? 0.0f : rb.linearVelocity.y - gravity;
 
-        rb.linearVelocity = movement;
+        rb.linearVelocity = movement + atkVel;
     }
 
     private void Ground()

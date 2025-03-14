@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class TimerText : MonoBehaviour
 {
+    [SerializeField] private AudioClip warningSound;
     [SerializeField] private float shakeInterval = 1.0f;
     [SerializeField] private float shakeMagnitude = 3.0f;
     [SerializeField] private float shakeVibration = 10.0f;
@@ -12,6 +13,7 @@ public class TimerText : MonoBehaviour
     [SerializeField] private float warningTime = 10;
     [SerializeField] private Color warningColor = Color.red;
 
+    private AudioSource audio;
     private GameTimer gameTimer;
     private Text text;
     private UIShake uiShake;
@@ -26,6 +28,7 @@ public class TimerText : MonoBehaviour
         text = GetComponent<Text>();
         uiShake = GetComponent<UIShake>();
         uiPop = GetComponent<UIPop>();
+        audio = GetComponent<AudioSource>();
 
         defaultColor = text.color;
         prevShakeTime = gameTimer.timeRemaining;
@@ -46,6 +49,9 @@ public class TimerText : MonoBehaviour
                 // シェイク開始
                 uiShake.StartShake(shakeDuration, shakeMagnitude, shakeVibration);
                 uiPop.StartPop(shakeDuration);
+
+                // サウンド再生
+                //audio.PlayOneShot(warningSound);
 
                 prevShakeTime = shakeTime;
             }
