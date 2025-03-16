@@ -10,10 +10,11 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Range(0.0f, 1.0f)] private float needChargePer = 0.2f;
     [SerializeField] private float endVelocity = 0.1f;
     [SerializeField] private GameObject attackObj;
+    [SerializeField] private GameObject afterImageObj;
+    [SerializeField] private float afterImageInterval = 0.1f;
 
     private InputSystemActions inputActions;
     private PlayerController controller;
-    private Rigidbody rb;
 
     private int playerLayer;
     private int enemyLayer;
@@ -25,7 +26,7 @@ public class PlayerAttack : MonoBehaviour
     private bool isAttacking = false;
     private bool isFirstAttack = false;
 
-    private bool isMouseUsed = false;
+    private float afterImageTime = 0.0f;
 
     Vector2 direction = new Vector3(1.0f, 0.0f, 0.0f);
     Vector3 velocity = Vector3.zero;
@@ -35,7 +36,6 @@ public class PlayerAttack : MonoBehaviour
     {
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
-        rb = GetComponent<Rigidbody>();
 
         inputActions.Player.Look.performed += OnMoveDirection;
 
@@ -56,12 +56,13 @@ public class PlayerAttack : MonoBehaviour
 
         } else if (!isAttacking) {
 
-            if(chargeTime > maxChargeTime) {
+            if (chargeTime > maxChargeTime) {
                 chargeTime = maxChargeTime;
             }
 
             chargePer = chargeTime / maxChargeTime;
             chargeTime = 0.0f;
+            afterImageTime = 0.0f;
 
             // Å’áƒ`ƒƒ[ƒWŽžŠÔ‚ð–ž‚½‚µ‚Ä‚¢‚é‚©
             if (chargePer >= needChargePer) {
@@ -69,6 +70,15 @@ public class PlayerAttack : MonoBehaviour
                 isFirstAttack = true;
             } else {
                 isAttacking = false;
+            }
+        } else {
+            afterImageTime += Time.deltaTime;
+
+            if (afterImageTime >= afterImageInterval) {
+                GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
+                afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
+
+                afterImageTime = 0.0f;
             }
         }
     }

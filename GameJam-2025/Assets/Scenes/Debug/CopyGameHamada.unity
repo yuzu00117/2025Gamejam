@@ -918,6 +918,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1221962759612847198, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: m_Time
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_Name
       value: Player
@@ -928,7 +932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594544667908705891, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.25
+      value: 1.546
       objectReference: {fileID: 0}
     - target: {fileID: 6594544667908705891, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1067,6 +1071,10 @@ PrefabInstance:
       propertyPath: attackArrow
       value: 
       objectReference: {fileID: 1334659738}
+    - target: {fileID: 4532870844136789812, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4826575764010885187, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_Name
       value: Canvas
