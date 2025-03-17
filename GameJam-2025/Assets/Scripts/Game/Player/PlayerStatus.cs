@@ -16,8 +16,6 @@ public class PlayerStatus : MonoBehaviour
 
     private int health = 3;
     private UIHeart[] hearts;
-    private float damageTime = 0.0f;
-    private float healTime = 0.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,18 +34,6 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        damageTime += Time.deltaTime;
-        healTime += Time.deltaTime;
-
-        if (damageTime > 5.0f) {
-            AddDamage(2);
-            damageTime = 0.0f;
-        }
-
-        if (healTime > 2.0f) {
-            AddHealth(1);
-            healTime = 0.0f;
-        }
     }
 
     public void AddDamage(int damage)
