@@ -12,3 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab88b11bb8a68f14c8ecc2169c353f53, type: 3}
   m_Name: LifeScore
   m_EditorClassIdentifier: 
+  scoreName: "\u751F\u5B58\u30DC\u30FC\u30CA\u30B9"
+  score: 100
+  isPublic: 1
