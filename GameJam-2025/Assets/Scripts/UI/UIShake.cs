@@ -6,9 +6,9 @@ public class UIShake : MonoBehaviour
     {
         public float duration;      // 振動時間
         public float magnitude;     // 振幅
-        public float vibrato;     // 振動
-        public float randomOffsetX;  // ランダムオフセット
-        public float randomOffsetY;  // ランダムオフセット
+        public float vibrato;       // 振動
+        public float randomOffsetX; // ランダムオフセット
+        public float randomOffsetY; // ランダムオフセット
 
         public ShakeInfo(float duration, float magnitude, float vibrato)
         {
@@ -25,64 +25,52 @@ public class UIShake : MonoBehaviour
     private bool isShaking = false;
     private float shakeTime = 0.0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        startPos = transform.position;
+        startPos = transform.localPosition;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!isShaking) return;
 
-        // 位置の更新
-        transform.position = GetShakePosition();
-
-        // 時間の更新
+        transform.localPosition = GetShakePosition();
         shakeTime += Time.deltaTime;
 
-        // 時間がすぎてたら振動終了
         if (shakeTime >= shake.duration) {
             isShaking = false;
-            transform.position = startPos;
+            transform.localPosition = startPos;
         }
     }
 
-    public void StartShake(float duration, float magnitude, float vibration)
+    public void StartShake(float duration, float magnitude, float vibrato)
     {
-        shake = new ShakeInfo(duration, magnitude, vibration);
+        if (isShaking) return;
+
+        shake = new ShakeInfo(duration, magnitude, vibrato);
         isShaking = true;
         shakeTime = 0.0f;
+        startPos = transform.localPosition;
     }
 
     private Vector3 GetShakePosition()
     {
-        // ランダムに座標を取得
-        float randX = shake.magnitude * GetPerlinNoise(shake.randomOffsetX, shake.magnitude, shakeTime);
-        float randY = shake.magnitude * GetPerlinNoise(shake.randomOffsetY, shake.magnitude, shakeTime);
+        float decay = 1.0f - Mathf.Pow(shakeTime / shake.duration, 2); // 二乗減衰
+        float vibratoEffect = shake.vibrato * decay;
 
-        // 振動を減衰させる
-        float vibrato = shake.vibrato;
-        float rate = 1.0f - (shakeTime / shake.duration) * (shakeTime / shake.duration);
+        // `magnitude` ではなく `vibratoEffect` を `GetPerlinNoise()` の `speed` に適用
+        float randX = shake.magnitude * GetPerlinNoise(shake.randomOffsetX, vibratoEffect, shakeTime);
+        float randY = shake.magnitude * GetPerlinNoise(shake.randomOffsetY, vibratoEffect, shakeTime);
 
-        vibrato *= rate;
+        randX = Mathf.Clamp(randX, -shake.magnitude * decay, shake.magnitude * decay);
+        randY = Mathf.Clamp(randY, -shake.magnitude * decay, shake.magnitude * decay);
 
-        randX = Mathf.Clamp(randX, -vibrato, vibrato);
-        randY = Mathf.Clamp(randY, -vibrato, vibrato);
-
-        // 座標を返す
-        Vector3 pos = startPos;
-        pos.x += randX;
-        pos.y += randY;
-
-        return pos;
+        return startPos + new Vector3(randX, randY, 0);
     }
 
     private float GetPerlinNoise(float offset, float speed, float time)
     {
         float noise = Mathf.PerlinNoise(offset + time * speed, 0.0f);
-
         return (noise - 0.5f) * 2.0f;
     }
 }
