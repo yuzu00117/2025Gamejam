@@ -163,5 +163,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a614070ca7449440be4f09bd5f52971, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+  player: {fileID: 0}
   ball: {fileID: 287576278506665872, guid: d3113d6b5a50fb9409a2404f0efb4cb0, type: 3}
