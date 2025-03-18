@@ -64,9 +64,5 @@ public class GameTimer : MonoBehaviour
                 GameManager.instance.AddScore(scoreInfo);
             }
         }
-
-        if(Input.GetKeyDown(KeyCode.J)) {
-            GameManager.instance.AddScore(test);
-        }
     }
 }
