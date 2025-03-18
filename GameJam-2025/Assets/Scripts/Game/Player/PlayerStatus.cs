@@ -4,6 +4,23 @@ using UnityEngine;
 
 public class PlayerStatus : MonoBehaviour
 {
+    public enum State
+    {
+        Idle,
+        Damage,
+        Dead,
+    }
+
+    public enum Ability
+    {
+        None,
+        Skip,           // スキップ効果
+        Rewind,         // 巻き戻し効果
+        Pause,          // 一時停止効果
+    }
+
+    [SerializeField] private Ability ability = Ability.Skip;
+
     [SerializeField] private Transform heartUIParent;
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private UIShake shake;
@@ -17,6 +34,9 @@ public class PlayerStatus : MonoBehaviour
     private int health = 3;
     private UIHeart[] hearts;
 
+    private PlayerInputAction inputAction;
+    private PlayerAttack playerAttack;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,11 +49,22 @@ public class PlayerStatus : MonoBehaviour
         }
 
         pop = heartUIParent.GetComponent<UIPop>();
+
+        playerAttack = GetComponent<PlayerAttack>();
+
+        // プレイヤーの入力アクションの初期化処理
+        inputAction = GetComponent<PlayerInputAction>();
+        inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
+        inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
+        inputAction.inputActions.Player.AbilityPause.performed += (context) => { SetAbility(Ability.Pause); };
     }
 
     // Update is called once per frame
     void Update()
     {
+        for (int i = 0; i < maxHealth; i++) {
+            hearts[i].SetColor(GetAbilityColor());
+        }
     }
 
     public void AddDamage(int damage)
@@ -72,5 +103,31 @@ public class PlayerStatus : MonoBehaviour
         }
 
         pop.StartPop(uiPopTime);
+    }
+
+    public Ability GetAbility()
+    {
+        return ability;
+    }
+
+    public void SetAbility(Ability ability)
+    {
+        if(playerAttack.IsAttacking()) return;
+
+        this.ability = ability;
+    }
+
+    public Color GetAbilityColor()
+    {
+        switch (ability) {
+            case Ability.Skip:
+                return new Color(1.0f, 0.0f, 0.0f);
+            case Ability.Rewind:
+                return new Color(0.0f, 0.0f, 1.0f);
+            case Ability.Pause:
+                return new Color(1.0f, 1.0f, 0.0f);
+            default:
+                return new Color(0.0f, 0.0f, 0.0f);
+        }
     }
 }

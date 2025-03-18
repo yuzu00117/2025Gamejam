@@ -174,7 +174,7 @@ MonoBehaviour:
   clearColor: {r: 0.040643215, g: 1, b: 0, a: 0.11764706}
   gameoverColor: {r: 1, g: 0, b: 0, a: 0.11764706}
   duration: 1.5
-  activeOtherUI: 0.2
+  activeOtherUI: 0.351
 --- !u!114 &45553910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1285,6 +1285,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7535000935935823374, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
   m_PrefabInstance: {fileID: 7405999001098130334}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1652515179 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8958274275806662011, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+  m_PrefabInstance: {fileID: 5501731973435878054}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1721104206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1403,6 +1408,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3af8a13a58b61049873b5d29c8822e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1777605444 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1832927854825049677, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+  m_PrefabInstance: {fileID: 5501731973435878054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c83abcb1bf61cc740a0e51f4e37621c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1858432450
@@ -2234,6 +2250,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1655683097293501867, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1652515179}
     - target: {fileID: 1935612984732261351, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2342,6 +2362,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5108525167725545250, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 38.30005
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905966878090089368, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: playerStatus
+      value: 
+      objectReference: {fileID: 1777605444}
     - target: {fileID: 8922953142272584771, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: playerAttack
       value: 

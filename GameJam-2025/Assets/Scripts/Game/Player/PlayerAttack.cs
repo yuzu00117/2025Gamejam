@@ -15,6 +15,7 @@ public class PlayerAttack : MonoBehaviour
 
     private InputSystemActions inputActions;
     private PlayerController controller;
+    private PlayerStatus playerStatus;
 
     private int playerLayer;
     private int enemyLayer;
@@ -36,6 +37,7 @@ public class PlayerAttack : MonoBehaviour
     {
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
+        playerStatus = GetComponent<PlayerStatus>();
 
         inputActions.Player.Look.performed += OnMoveDirection;
 
@@ -74,9 +76,15 @@ public class PlayerAttack : MonoBehaviour
         } else {
             afterImageTime += Time.deltaTime;
 
+            // àÍíËéûä‘Ç≤Ç∆Ç…écëúÇê∂ê¨
             if (afterImageTime >= afterImageInterval) {
                 GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
                 afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
+
+                // écëúÇÃêFÇê›íË
+                MeshRenderer meshRenderer = afterImage.GetComponent<MeshRenderer>();
+                meshRenderer.material.color = playerStatus.GetAbilityColor();
+                meshRenderer.material.SetColor("_EmissionColor", playerStatus.GetAbilityColor());
 
                 afterImageTime = 0.0f;
             }
