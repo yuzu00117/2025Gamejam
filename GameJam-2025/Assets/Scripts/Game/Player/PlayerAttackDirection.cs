@@ -9,6 +9,7 @@ public class PlayerAttackDirection : MonoBehaviour
     [SerializeField] private float delay = 2.0f;
 
     private PlayerAttack attack;
+    private PlayerStatus status;
     private RectTransform rectTransform;
     private Image image;
 
@@ -16,6 +17,7 @@ public class PlayerAttackDirection : MonoBehaviour
     void Start()
     {
         attack = player.GetComponent<PlayerAttack>();
+        status = player.GetComponent<PlayerStatus>();
         rectTransform = GetComponent<RectTransform>();
         image = GetComponent<Image>();
     }
@@ -34,5 +36,7 @@ public class PlayerAttackDirection : MonoBehaviour
 
         // à íuÇÃçXêV
         rectTransform.position = screenPos;
+
+        image.color = status.GetAbilityColor();
     }
 }
