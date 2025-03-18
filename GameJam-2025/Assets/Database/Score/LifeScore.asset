@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scoreName: "\u751F\u5B58\u30DC\u30FC\u30CA\u30B9"
   score: 100
-  isPublic: 1
+  isPublic: 0

@@ -10,6 +10,11 @@ public class ScoreInfo : ScriptableObject
 
     private int count = 0;
 
+    private void OnEnable()
+    {
+        ResetCount();
+    }
+
     public void ResetCount()
     {
         count = 0;
@@ -18,5 +23,10 @@ public class ScoreInfo : ScriptableObject
     public void AddCount()
     {
         count++;
+    }
+
+    public int GetCount()
+    {
+        return count;
     }
 }
