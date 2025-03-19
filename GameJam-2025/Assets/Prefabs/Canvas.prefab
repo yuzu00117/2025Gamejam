@@ -814,6 +814,7 @@ GameObject:
   - component: {fileID: 68453501227870397}
   - component: {fileID: 4583723047215650148}
   - component: {fileID: 8355806577750213452}
+  - component: {fileID: 7927940027794478339}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -909,6 +910,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &7927940027794478339
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4826575764010885187}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &5566673390201817780
 GameObject:
   m_ObjectHideFlags: 0

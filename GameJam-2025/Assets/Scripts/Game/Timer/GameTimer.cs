@@ -41,6 +41,10 @@ public class GameTimer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.instance.isEnd) {
+            timeRemaining = 0;
+        }
+
         if (timerIsRunning) {
             if (timeRemaining > 0) {
                 timeRemaining -= Time.deltaTime;
@@ -49,12 +53,10 @@ public class GameTimer : MonoBehaviour
                 timerIsRunning = false;
                 Debug.Log("Time has run out!");
 
-                mainUI.SetActive(false);
+                //mainUI.SetActive(false);
                 resultUI.SetActive(true);
 
                 GameManager.instance.GameEnd();
-
-                Time.timeScale = 0.0f;
             }
 
             bonusTime += Time.deltaTime;

@@ -11,6 +11,7 @@ public class UIScore : MonoBehaviour
 
     private float addScoreTime;
     private float targetScore;
+    private float firstScore;
     private float currentScore;
     private bool isAddingScore = false;
 
@@ -22,6 +23,7 @@ public class UIScore : MonoBehaviour
 
         currentScore = gameManager.score;
         targetScore = gameManager.score;
+        firstScore = gameManager.score;
         addScoreTime = 0;
     }
 
@@ -33,7 +35,7 @@ public class UIScore : MonoBehaviour
 
         } else {
             addScoreTime += Time.deltaTime;
-            currentScore = Mathf.Lerp(currentScore, targetScore, addScoreTime / targetAddScoreTime);
+            currentScore = Mathf.Lerp(firstScore, targetScore, addScoreTime / targetAddScoreTime);
             text.text = string.Format(scoreFormat, currentScore);
 
             if (addScoreTime >= targetAddScoreTime) {
@@ -45,9 +47,11 @@ public class UIScore : MonoBehaviour
         // テキスト側とGameManager側のスコアが異なる場合、スコアを加算する
         if (!isAddingScore && currentScore != gameManager.score) {
             addScoreTime = 0;
+            firstScore = currentScore;
             targetScore = (float)gameManager.score;
             isAddingScore = true;
         } else if(currentScore != gameManager.score) {
+            firstScore = currentScore;
             targetScore = (float)gameManager.score;
             addScoreTime = 0;
         }

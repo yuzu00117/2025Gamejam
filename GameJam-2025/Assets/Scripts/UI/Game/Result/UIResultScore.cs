@@ -13,6 +13,7 @@ public class UIResultScore : MonoBehaviour
     private float time = 0.0f;
     private int score = 0;
     private int targetScore = 0;
+    private int firstScore = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,7 +26,9 @@ public class UIResultScore : MonoBehaviour
     {
         if (isCounting) {
             time += Time.unscaledDeltaTime;
-            score = (int)Mathf.Lerp(score, targetScore, Easing.EaseOutQuad(time / duration));
+            float tempScore = Mathf.Lerp(firstScore, targetScore, time / duration);
+            score = Mathf.RoundToInt(tempScore);
+
             scoreText.text = string.Format(scoreTextFormat, score);
 
             isCounting = time < duration;
@@ -36,6 +39,7 @@ public class UIResultScore : MonoBehaviour
 
     public void AddScore(int score)
     {
+        firstScore = this.score;
         targetScore += score;
         
         isCounting = true;

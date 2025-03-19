@@ -34,6 +34,8 @@ public class PlayerStatus : MonoBehaviour
     private int health = 3;
     private UIHeart[] hearts;
 
+    private bool isAlive = true;
+
     private PlayerInputAction inputAction;
     private PlayerAttack playerAttack;
 
@@ -65,14 +67,21 @@ public class PlayerStatus : MonoBehaviour
         for (int i = 0; i < maxHealth; i++) {
             hearts[i].SetColor(GetAbilityColor());
         }
+
+        // テスト用
+        if (Input.GetKeyDown(KeyCode.J)) {
+            AddDamage(1);
+        }
     }
 
     public void AddDamage(int damage)
     {
         health -= damage;
 
-        if (health < 0) {
+        if (health <= 0) {
             health = 0;
+            isAlive = false;
+            GameManager.instance.GameOver();
         }
 
         for (int i = 0; i < health; i++) {
