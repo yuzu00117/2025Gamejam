@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIAttackGage : MonoBehaviour
 {
     [SerializeField] private PlayerAttack playerAttack;
     
+    private PlayerStatus playerStatus;
+    private Image image;
     private RectTransform rectTransform;
     private Vector3 firstScale;
     private float firstPer = 0.0f;
@@ -14,6 +17,9 @@ public class UIAttackGage : MonoBehaviour
     {
         rectTransform = GetComponent<RectTransform>();
         firstScale = transform.localScale;
+
+        playerStatus = playerAttack.GetComponent<PlayerStatus>();
+        image = GetComponent<Image>();
     }
 
     // Update is called once per frame
@@ -30,6 +36,7 @@ public class UIAttackGage : MonoBehaviour
             isFirst = true;
         }
 
+        image.color = playerStatus.GetAbilityColor();
 
         rectTransform.localScale = firstScale;
     }

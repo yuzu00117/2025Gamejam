@@ -189,6 +189,33 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilitySkip"",
+                    ""type"": ""Button"",
+                    ""id"": ""00e8bfc3-e483-482b-a858-b5fc4c656738"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilityPause"",
+                    ""type"": ""Button"",
+                    ""id"": ""1fcfa40d-4c03-4a9f-bd5b-323b7984cc8d"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""AbilityRewind"",
+                    ""type"": ""Button"",
+                    ""id"": ""c5c84cd6-3227-4332-89a4-0015990ece27"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -618,6 +645,72 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ReleaseCharge"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""93212953-2c52-4816-9de2-6e56f8492052"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""AbilitySkip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7964e63b-8c21-4573-8cbf-b8a4901b63da"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilitySkip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""574bdfbb-4ada-42d1-824e-b68c1dd6c3cd"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilityPause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""40a42cec-5383-480f-9284-28b9c0658c86"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""AbilityPause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5974dbe8-fe6c-4cc1-91c6-ad2ebcddc633"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AbilityRewind"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""07816bd2-c777-4267-b14c-fb76f7d3b0d1"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""AbilityRewind"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1216,6 +1309,9 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_StartCharge = m_Player.FindAction("StartCharge", throwIfNotFound: true);
         m_Player_ReleaseCharge = m_Player.FindAction("ReleaseCharge", throwIfNotFound: true);
+        m_Player_AbilitySkip = m_Player.FindAction("AbilitySkip", throwIfNotFound: true);
+        m_Player_AbilityPause = m_Player.FindAction("AbilityPause", throwIfNotFound: true);
+        m_Player_AbilityRewind = m_Player.FindAction("AbilityRewind", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1320,6 +1416,9 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_StartCharge;
     private readonly InputAction m_Player_ReleaseCharge;
+    private readonly InputAction m_Player_AbilitySkip;
+    private readonly InputAction m_Player_AbilityPause;
+    private readonly InputAction m_Player_AbilityRewind;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1375,6 +1474,18 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ReleaseCharge".
         /// </summary>
         public InputAction @ReleaseCharge => m_Wrapper.m_Player_ReleaseCharge;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AbilitySkip".
+        /// </summary>
+        public InputAction @AbilitySkip => m_Wrapper.m_Player_AbilitySkip;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AbilityPause".
+        /// </summary>
+        public InputAction @AbilityPause => m_Wrapper.m_Player_AbilityPause;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AbilityRewind".
+        /// </summary>
+        public InputAction @AbilityRewind => m_Wrapper.m_Player_AbilityRewind;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1434,6 +1545,15 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
             @ReleaseCharge.started += instance.OnReleaseCharge;
             @ReleaseCharge.performed += instance.OnReleaseCharge;
             @ReleaseCharge.canceled += instance.OnReleaseCharge;
+            @AbilitySkip.started += instance.OnAbilitySkip;
+            @AbilitySkip.performed += instance.OnAbilitySkip;
+            @AbilitySkip.canceled += instance.OnAbilitySkip;
+            @AbilityPause.started += instance.OnAbilityPause;
+            @AbilityPause.performed += instance.OnAbilityPause;
+            @AbilityPause.canceled += instance.OnAbilityPause;
+            @AbilityRewind.started += instance.OnAbilityRewind;
+            @AbilityRewind.performed += instance.OnAbilityRewind;
+            @AbilityRewind.canceled += instance.OnAbilityRewind;
         }
 
         /// <summary>
@@ -1478,6 +1598,15 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
             @ReleaseCharge.started -= instance.OnReleaseCharge;
             @ReleaseCharge.performed -= instance.OnReleaseCharge;
             @ReleaseCharge.canceled -= instance.OnReleaseCharge;
+            @AbilitySkip.started -= instance.OnAbilitySkip;
+            @AbilitySkip.performed -= instance.OnAbilitySkip;
+            @AbilitySkip.canceled -= instance.OnAbilitySkip;
+            @AbilityPause.started -= instance.OnAbilityPause;
+            @AbilityPause.performed -= instance.OnAbilityPause;
+            @AbilityPause.canceled -= instance.OnAbilityPause;
+            @AbilityRewind.started -= instance.OnAbilityRewind;
+            @AbilityRewind.performed -= instance.OnAbilityRewind;
+            @AbilityRewind.canceled -= instance.OnAbilityRewind;
         }
 
         /// <summary>
@@ -1855,6 +1984,27 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnReleaseCharge(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AbilitySkip" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAbilitySkip(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AbilityPause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAbilityPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AbilityRewind" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAbilityRewind(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
