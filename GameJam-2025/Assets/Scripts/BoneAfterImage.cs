@@ -26,6 +26,8 @@ public class BoneAfterImage : MonoBehaviour
 
         // ボーン階層を複製
         CloneHierarchy(rootBone, clone.transform);
+
+        Destroy(clone, lifeTime);
     }
 
     private void CloneHierarchy(Transform src, Transform dst)
@@ -49,7 +51,7 @@ public class BoneAfterImage : MonoBehaviour
                 smr.BakeMesh(mesh);
                 meshFilter.sharedMesh = mesh;
 
-                //clone.AddComponent<AfterImage>();
+                clone.AddComponent<AfterImage>();
             }
 
             // 再帰的に複製
