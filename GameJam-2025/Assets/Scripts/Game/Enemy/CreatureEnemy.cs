@@ -18,6 +18,9 @@ public class CreatureEnemy : EnemyBasic
     [SerializeField] private float groundAheadOffset = 0.5f;
     [SerializeField] private LayerMask groundLayer;
 
+    private float flipCooldown = 0.5f;          // 反転のクールタイム
+    private float lastFlipTime = -999f;
+
     protected override void Start()
     {
         base.Start();
@@ -36,10 +39,11 @@ public class CreatureEnemy : EnemyBasic
             jumpTimer = 0f;
         }
 
-        // 足場がなければ反転
-        if (!IsGroundAhead())
+        // 地面にいるときだけ足場チェックして反転（クールタイム付き）
+        if (IsGrounded() && !IsGroundAhead() && Time.time - lastFlipTime >= flipCooldown)
         {
             Flip();
+            lastFlipTime = Time.time;
         }
     }
 
@@ -52,8 +56,8 @@ public class CreatureEnemy : EnemyBasic
     private IEnumerator DelayedJump()
     {
         yield return null; // 1フレーム待つ
-        rb.velocity = Vector3.zero;
-        Vector3 jumpDirection = (transform.right * moveDirection + Vector3.up).normalized;
+        rb.linearVelocity = Vector3.zero;
+        Vector3 jumpDirection = (Vector3.right * moveDirection + Vector3.up).normalized;
         rb.AddForce(jumpDirection * jumpForce, ForceMode.VelocityChange);
     }
 
@@ -70,10 +74,12 @@ public class CreatureEnemy : EnemyBasic
     {
         if (groundCheckOrigin == null) return true;
 
-        Vector3 checkPosition = groundCheckOrigin.position + transform.right * moveDirection * groundAheadOffset;
+        Vector3 forward = Vector3.right * moveDirection;
+        Vector3 basePos = groundCheckOrigin.position;
+        Vector3 checkPos = new Vector3(basePos.x + forward.x * groundAheadOffset, basePos.y - 0.05f, basePos.z);
 
-        bool hasGround = Physics.CheckSphere(checkPosition, groundCheckRadius, groundLayer);
-        Debug.DrawRay(checkPosition, Vector3.down * 0.1f, hasGround ? Color.cyan : Color.magenta);
+        bool hasGround = Physics.CheckSphere(checkPos, groundCheckRadius, groundLayer);
+        Debug.DrawRay(checkPos, Vector3.down * 0.1f, hasGround ? Color.cyan : Color.magenta);
         return hasGround;
     }
 
@@ -83,5 +89,17 @@ public class CreatureEnemy : EnemyBasic
         Vector3 scale = transform.localScale;
         scale.x = Mathf.Abs(scale.x) * moveDirection;
         transform.localScale = scale;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (groundCheckOrigin == null) return;
+
+        Vector3 forward = Vector3.right * moveDirection;
+        Vector3 basePos = groundCheckOrigin.position;
+        Vector3 checkPos = new Vector3(basePos.x + forward.x * groundAheadOffset, basePos.y - 0.05f, basePos.z);
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(checkPos, groundCheckRadius);
     }
 }
