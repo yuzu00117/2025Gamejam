@@ -1,27 +1,32 @@
 using UnityEngine;
 
-public class EnemyBasic : MonoBehaviour
+public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
 
     private float health;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         health = status.maxHealth;
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
+    {
+        Move();
+    }
+
+    // 派生クラスに移動処理を任せる（抽象メソッド）
+    protected abstract void Move();
+
+    // 敵が削除される直前の処理（必要なら派生クラスでオーバーライド）
+    protected virtual void OnDestroy()
     {
         
     }
 
-    private void OnDestroy()
-    {
-        
-    }
 
     private void OnTriggerEnter(Collider other)
     {
