@@ -456,6 +456,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800640082a953ff43ad9b3a6603f7df2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainUI: {fileID: 0}
+  resultUI: {fileID: 0}
+  bonusInterval: 10
+  scoreInfo: {fileID: 0}
+  test: {fileID: 0}
   timeRemaining: 15
   timerIsRunning: 1
 --- !u!4 &1409703359
