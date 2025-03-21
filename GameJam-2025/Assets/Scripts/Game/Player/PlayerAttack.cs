@@ -19,6 +19,7 @@ public class PlayerAttack : MonoBehaviour
 
     private int playerLayer;
     private int enemyLayer;
+    private int dashPlatformLayer;
 
     private float chargeTime = 0.0f;
     private float chargePer = 0.0f;
@@ -46,19 +47,24 @@ public class PlayerAttack : MonoBehaviour
 
         playerLayer = LayerMask.NameToLayer("Player");
         enemyLayer = LayerMask.NameToLayer("Enemy");
+        dashPlatformLayer = LayerMask.NameToLayer("OneWayPlatform"); // 足場ブロックのレイヤー
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isCharging && !isAttacking) {
+        if (isCharging && !isAttacking)
+        {
             chargeTime += Time.deltaTime;
 
             chargePer = chargeTime / maxChargeTime;
 
-        } else if (!isAttacking) {
+        }
+        else if (!isAttacking)
+        {
 
-            if (chargeTime > maxChargeTime) {
+            if (chargeTime > maxChargeTime)
+            {
                 chargeTime = maxChargeTime;
             }
 
@@ -67,17 +73,23 @@ public class PlayerAttack : MonoBehaviour
             afterImageTime = 0.0f;
 
             // 最低チャージ時間を満たしているか
-            if (chargePer >= needChargePer) {
+            if (chargePer >= needChargePer)
+            {
                 isAttacking = true;
                 isFirstAttack = true;
-            } else {
+            }
+            else
+            {
                 isAttacking = false;
             }
-        } else {
+        }
+        else
+        {
             afterImageTime += Time.deltaTime;
 
             // 一定時間ごとに残像を生成
-            if (afterImageTime >= afterImageInterval) {
+            if (afterImageTime >= afterImageInterval)
+            {
                 GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
                 afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
 
@@ -94,7 +106,8 @@ public class PlayerAttack : MonoBehaviour
     private void FixedUpdate()
     {
         // 最初だげ動かす
-        if (isFirstAttack && isAttacking) {
+        if (isFirstAttack && isAttacking)
+        {
             // コントローラーの制御無効化
             controller.canControll = false;
             isFirstAttack = false;
@@ -104,11 +117,15 @@ public class PlayerAttack : MonoBehaviour
 
             // レイヤーを変更
             Physics.IgnoreLayerCollision(playerLayer, enemyLayer, true);
+            // 足場との衝突を無効化（すり抜け可能に）
+            Physics.IgnoreLayerCollision(playerLayer, dashPlatformLayer, true);
 
             // 攻撃判定を有効化
             attackObj.SetActive(true);
 
-        } else if(velocity.magnitude <= endVelocity && isAttacking) {
+        }
+        else if (velocity.magnitude <= endVelocity && isAttacking)
+        {
             controller.canControll = true;
             isAttacking = false;
             chargePer = 0.0f;
@@ -118,7 +135,8 @@ public class PlayerAttack : MonoBehaviour
 
             // レイヤーを元に戻す
             Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
-
+            // 足場との衝突を元に戻す（通常判定に）
+            Physics.IgnoreLayerCollision(playerLayer, dashPlatformLayer, false);
             // 攻撃判定を無効化
             attackObj.SetActive(false);
         }
@@ -126,7 +144,8 @@ public class PlayerAttack : MonoBehaviour
         // 減速
         velocity *= damping;
 
-        if(velocity.magnitude <= endVelocity) {
+        if (velocity.magnitude <= endVelocity)
+        {
             velocity = Vector3.zero;
         }
 
@@ -134,7 +153,8 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnMoveDirection(InputAction.CallbackContext context)
     {
-        if (context.control.device is Mouse) {
+        if (context.control.device is Mouse)
+        {
             Vector2 screenPos = Input.mousePosition;
             float distanceToCamera = Mathf.Abs(transform.position.z - Camera.main.transform.position.z);
 
@@ -142,7 +162,9 @@ public class PlayerAttack : MonoBehaviour
             worldPos.z = transform.position.z;
 
             direction = (worldPos - transform.position).normalized;
-        } else {
+        }
+        else
+        {
             Vector2 input = context.ReadValue<Vector2>();
             direction = new Vector3(input.x, input.y, 0).normalized;
         }
