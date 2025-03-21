@@ -9073,7 +9073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 3
+      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9479,7 +9479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 10
+      value: 40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16836,7 +16836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 7
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35305,7 +35305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 10
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35603,7 +35603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 10
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
