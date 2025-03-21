@@ -260,6 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
+  scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
   moveSpeed: 3
   groundCheckDistance: 1.5
   groundCheckOrigin: {fileID: 852850317844701460}

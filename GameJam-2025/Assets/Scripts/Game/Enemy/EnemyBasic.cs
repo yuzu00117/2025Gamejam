@@ -3,6 +3,7 @@ using UnityEngine;
 public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
+    public ScoreInfo scoreInfo;
 
     private float health;
 
@@ -24,7 +25,7 @@ public abstract class EnemyBasic : MonoBehaviour
     // 敵が削除される直前の処理（必要なら派生クラスでオーバーライド）
     protected virtual void OnDestroy()
     {
-        
+        GameManager.instance.AddScore(scoreInfo);
     }
 
 
