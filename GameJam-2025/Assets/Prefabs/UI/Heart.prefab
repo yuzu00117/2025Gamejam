@@ -88,6 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b488ee157e9c64bb0a163925cf0f1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  duration: 0.5
   fullHeart: {fileID: 21300000, guid: a2c8b945e8185634a98d19847347a935, type: 3}
   emptyHeart: {fileID: 21300000, guid: 7dce85625c2d1ba47bdce4d52d4b6555, type: 3}
   fullColor: {r: 1, g: 0, b: 0, a: 1}
