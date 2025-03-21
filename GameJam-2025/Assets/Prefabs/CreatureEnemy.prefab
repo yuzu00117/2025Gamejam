@@ -82,6 +82,11 @@ MonoBehaviour:
   jumpForce: 7
   groundCheckOrigin: {fileID: 4419211994724788146}
   groundCheckDistance: 1
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
   groundCheckRadius: 0.2
   groundAheadOffset: 4
   groundLayer:
@@ -99,7 +104,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a614070ca7449440be4f09bd5f52971, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< Updated upstream
   ball: {fileID: 0}
+=======
+  ball: {fileID: 287576278506665872, guid: d3113d6b5a50fb9409a2404f0efb4cb0, type: 3}
+>>>>>>> Stashed changes
 --- !u!1 &3231926074320720701
 GameObject:
   m_ObjectHideFlags: 0
@@ -145,6 +154,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ball: {fileID: 287576278506665872, guid: d3113d6b5a50fb9409a2404f0efb4cb0, type: 3}
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 --- !u!1 &7071318979314988703
 GameObject:
   m_ObjectHideFlags: 0
