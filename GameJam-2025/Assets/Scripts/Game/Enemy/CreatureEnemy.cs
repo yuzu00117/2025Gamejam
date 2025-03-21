@@ -67,10 +67,20 @@ public class CreatureEnemy : EnemyBasic
     {
         if (groundCheckOrigin == null) return false;
 
-        bool grounded = Physics.CheckSphere(groundCheckOrigin.position, groundCheckRadius, groundLayer);
-        Debug.DrawRay(groundCheckOrigin.position, Vector3.down * 0.1f, grounded ? Color.green : Color.red);
-        return grounded;
+        Collider[] colliders = Physics.OverlapSphere(groundCheckOrigin.position, groundCheckRadius);
+        foreach (Collider col in colliders)
+        {
+            if (col.CompareTag("Ground")) // ← タグが "Ground" のものだけを地面と判定
+            {
+                Debug.DrawRay(groundCheckOrigin.position, Vector3.down * 0.1f, Color.green);
+                return true;
+            }
+        }
+
+        Debug.DrawRay(groundCheckOrigin.position, Vector3.down * 0.1f, Color.red);
+        return false;
     }
+
 
     private bool IsGroundAhead()
     {

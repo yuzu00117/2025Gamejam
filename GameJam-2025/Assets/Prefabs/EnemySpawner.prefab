@@ -48,6 +48,6 @@ MonoBehaviour:
   mechanicalEnemyPrefab: {fileID: 8963351254038539252, guid: f6af7080d7c715545a7a2e7c3e092cc8, type: 3}
   spawnMode: 0
   spawnType: 0
-  spawnInterval: 2
+  spawnInterval: 3
   spawnOffsetX: 2
   spawnDelayBetweenPositions: 0.3
