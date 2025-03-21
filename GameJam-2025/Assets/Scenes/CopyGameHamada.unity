@@ -9073,7 +9073,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 25
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9479,7 +9479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 40
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16836,7 +16836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnInterval
-      value: 20
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24644,6 +24644,10 @@ PrefabInstance:
     - target: {fileID: 2361154038184348247, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: m_Name
       value: EnemySpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269457635880086420, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
+      propertyPath: spawnMode
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41131,6 +41135,10 @@ PrefabInstance:
       propertyPath: heartUIParent
       value: 
       objectReference: {fileID: 7535000935481109484}
+    - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: maxSpeed
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: afterImageInterval
       value: 0.05
