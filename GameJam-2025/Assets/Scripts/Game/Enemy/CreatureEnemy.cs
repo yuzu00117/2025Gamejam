@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CreatureEnemy : EnemyBasic
@@ -13,10 +14,18 @@ public class CreatureEnemy : EnemyBasic
     private int moveDirection = 1;              // 右: +1, 左: -1
     private float jumpTimer = 0.0f;
 
+    [SerializeField] private float groundCheckRadius = 0.2f;
+    [SerializeField] private float groundAheadOffset = 0.5f;
+    [SerializeField] private LayerMask groundLayer;
+
+    private float flipCooldown = 0.5f;          // 反転のクールタイム
+    private float lastFlipTime = -999f;
+
     protected override void Start()
     {
         base.Start();
         rb = GetComponent<Rigidbody>();
+        rb.sleepThreshold = 0f; // スリープ無効化
         rb.WakeUp();
     }
 
@@ -30,33 +39,48 @@ public class CreatureEnemy : EnemyBasic
             jumpTimer = 0f;
         }
 
-        // 足場がなければ反転
-        if (!IsGroundAhead())
+        // 地面にいるときだけ足場チェックして反転（クールタイム付き）
+        if (IsGrounded() && !IsGroundAhead() && Time.time - lastFlipTime >= flipCooldown)
         {
             Flip();
+            lastFlipTime = Time.time;
         }
     }
 
     private void Jump()
     {
         rb.WakeUp();
+        StartCoroutine(DelayedJump());
+    }
+
+    private IEnumerator DelayedJump()
+    {
+        yield return null; // 1フレーム待つ
+        rb.linearVelocity = Vector3.zero;
         Vector3 jumpDirection = (Vector3.right * moveDirection + Vector3.up).normalized;
-        rb.linearVelocity = Vector3.zero; // 一度速度をリセット（安定のため）
         rb.AddForce(jumpDirection * jumpForce, ForceMode.VelocityChange);
     }
 
     private bool IsGrounded()
     {
         if (groundCheckOrigin == null) return false;
-        return Physics.Raycast(groundCheckOrigin.position, Vector3.down, groundCheckDistance);
+
+        bool grounded = Physics.CheckSphere(groundCheckOrigin.position, groundCheckRadius, groundLayer);
+        Debug.DrawRay(groundCheckOrigin.position, Vector3.down * 0.1f, grounded ? Color.green : Color.red);
+        return grounded;
     }
 
     private bool IsGroundAhead()
     {
         if (groundCheckOrigin == null) return true;
-        Vector3 origin = groundCheckOrigin.position + Vector3.right * moveDirection * 0.5f;
-        Debug.DrawRay(origin, Vector3.down * groundCheckDistance, Color.green);
-        return Physics.Raycast(origin, Vector3.down, groundCheckDistance);
+
+        Vector3 forward = Vector3.right * moveDirection;
+        Vector3 basePos = groundCheckOrigin.position;
+        Vector3 checkPos = new Vector3(basePos.x + forward.x * groundAheadOffset, basePos.y - 0.05f, basePos.z);
+
+        bool hasGround = Physics.CheckSphere(checkPos, groundCheckRadius, groundLayer);
+        Debug.DrawRay(checkPos, Vector3.down * 0.1f, hasGround ? Color.cyan : Color.magenta);
+        return hasGround;
     }
 
     private void Flip()
@@ -65,5 +89,17 @@ public class CreatureEnemy : EnemyBasic
         Vector3 scale = transform.localScale;
         scale.x = Mathf.Abs(scale.x) * moveDirection;
         transform.localScale = scale;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (groundCheckOrigin == null) return;
+
+        Vector3 forward = Vector3.right * moveDirection;
+        Vector3 basePos = groundCheckOrigin.position;
+        Vector3 checkPos = new Vector3(basePos.x + forward.x * groundAheadOffset, basePos.y - 0.05f, basePos.z);
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(checkPos, groundCheckRadius);
     }
 }
