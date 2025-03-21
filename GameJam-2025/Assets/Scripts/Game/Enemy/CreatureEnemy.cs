@@ -56,9 +56,11 @@ public class CreatureEnemy : EnemyBasic
     private IEnumerator DelayedJump()
     {
         yield return null; // 1フレーム待つ
-        rb.linearVelocity = Vector3.zero;
-        Vector3 jumpDirection = (Vector3.right * moveDirection + Vector3.up).normalized;
-        rb.AddForce(jumpDirection * jumpForce, ForceMode.VelocityChange);
+
+        rb.linearVelocity = new Vector3(0f, 0f, 0f); // 安定させる
+        Vector3 jumpDirection = (Vector3.right * moveDirection * 0.5f + Vector3.up * 1.2f).normalized;
+
+        rb.AddForce(jumpDirection * jumpForce, ForceMode.Impulse); // VelocityChange → Impulse に変更
     }
 
     private bool IsGrounded()
