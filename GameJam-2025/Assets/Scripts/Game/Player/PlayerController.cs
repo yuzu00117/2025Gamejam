@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
         End
     }
 
+    [SerializeField] private GameObject model;
+    [SerializeField] private Animator animator;
     [SerializeField] private float speed = 5f;
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float maxJumpTime = 0.5f;
@@ -82,6 +84,10 @@ public class PlayerController : MonoBehaviour
         movement *= speed;
         movement.y = !canControll ? 0.0f : rb.linearVelocity.y - gravity;
 
+        animator.SetBool("IsWalking", move.x != 0.0f);
+
+        model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? -90.0f : 90.0f, 0.0f);
+
         rb.linearVelocity = movement + atkVel;
     }
 
@@ -99,6 +105,8 @@ public class PlayerController : MonoBehaviour
         } else {
             isOnGround = false;
         }
+
+        animator.SetBool("IsOnGround", isOnGround);
 
         // デバッグ用にレイを可視化
         Debug.DrawRay(ray.origin, ray.direction * groundRayDistance, Color.red);
@@ -118,7 +126,7 @@ public class PlayerController : MonoBehaviour
             case JumpState.Start:
                 JumpUpdate();
 
-                Ray ray = new Ray(transform.position, Vector3.up);
+                Ray ray = new Ray(transform.position + new Vector3(0.0f, transform.localScale.y * 0.5f, 0.0f), Vector3.up);
                 RaycastHit hit;
 
                 bool isHit = Physics.Raycast(ray, out hit, upRayDistance);
