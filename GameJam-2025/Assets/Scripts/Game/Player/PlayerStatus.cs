@@ -46,7 +46,8 @@ public class PlayerStatus : MonoBehaviour
         hearts = new UIHeart[maxHealth];
 
         // ハートの数だけUIHeartを生成
-        for (int i = 0; i < maxHealth; i++) {
+        for (int i = 0; i < maxHealth; i++)
+        {
             hearts[i] = heartUIParent.GetChild(i).GetComponent<UIHeart>();
         }
 
@@ -64,7 +65,8 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        for (int i = 0; i < maxHealth; i++) {
+        for (int i = 0; i < maxHealth; i++)
+        {
             hearts[i].SetColor(GetAbilityColor());
         }
     }
@@ -73,17 +75,20 @@ public class PlayerStatus : MonoBehaviour
     {
         health -= damage;
 
-        if (health <= 0) {
+        if (health <= 0)
+        {
             health = 0;
             isAlive = false;
             GameManager.instance.GameOver();
         }
 
-        for (int i = 0; i < health; i++) {
+        for (int i = 0; i < health; i++)
+        {
             hearts[i].SetFull(true);
         }
 
-        for (int i = health; i < maxHealth; i++) {
+        for (int i = health; i < maxHealth; i++)
+        {
             hearts[i].SetFull(false);
         }
 
@@ -94,15 +99,18 @@ public class PlayerStatus : MonoBehaviour
     {
         this.health += health;
 
-        if (this.health > maxHealth) {
+        if (this.health > maxHealth)
+        {
             this.health = maxHealth;
         }
 
-        for (int i = 0; i < this.health; i++) {
+        for (int i = 0; i < this.health; i++)
+        {
             hearts[i].SetFull(true);
         }
 
-        for (int i = this.health; i < maxHealth; i++) {
+        for (int i = this.health; i < maxHealth; i++)
+        {
             hearts[i].SetFull(false);
         }
 
@@ -116,14 +124,15 @@ public class PlayerStatus : MonoBehaviour
 
     public void SetAbility(Ability ability)
     {
-        if(playerAttack.IsAttacking()) return;
+        if (playerAttack.IsAttacking()) return;
 
         this.ability = ability;
     }
 
     public Color GetAbilityColor()
     {
-        switch (ability) {
+        switch (ability)
+        {
             case Ability.Skip:
                 return new Color(1.0f, 0.0f, 0.0f);
             case Ability.Rewind:
@@ -136,12 +145,18 @@ public class PlayerStatus : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
-{
-    if (other.CompareTag("EnemyAttack"))
     {
-        AddDamage(1); // 1ダメージを与える
+        if (other.CompareTag("EnemyAttack"))
+        {
+            // プレイヤーが攻撃中ならダメージを無効化
+            if (playerAttack != null && playerAttack.IsAttacking())
+            {
+                return;
+            }
+
+            AddDamage(1);
+        }
     }
-}
 }
 
 
