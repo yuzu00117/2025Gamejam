@@ -496,9 +496,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 309297067583886174, guid: 87e58507bc3568042a974de66035ac12, type: 3}
+      propertyPath: groundAheadOffset
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 309297067583886174, guid: 87e58507bc3568042a974de66035ac12, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 309297067583886174, guid: 87e58507bc3568042a974de66035ac12, type: 3}
+      propertyPath: groundCheckDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2026171844833009183, guid: 87e58507bc3568042a974de66035ac12, type: 3}
       propertyPath: m_Name
       value: CreatureEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419211994724788146, guid: 87e58507bc3568042a974de66035ac12, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4419211994724788146, guid: 87e58507bc3568042a974de66035ac12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.6
       objectReference: {fileID: 0}
     - target: {fileID: 7742766205432740281, guid: 87e58507bc3568042a974de66035ac12, type: 3}
       propertyPath: m_LocalPosition.x
@@ -506,7 +526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7742766205432740281, guid: 87e58507bc3568042a974de66035ac12, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 2.63
       objectReference: {fileID: 0}
     - target: {fileID: 7742766205432740281, guid: 87e58507bc3568042a974de66035ac12, type: 3}
       propertyPath: m_LocalPosition.z

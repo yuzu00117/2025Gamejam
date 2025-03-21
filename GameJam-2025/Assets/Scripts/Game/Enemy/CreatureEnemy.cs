@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CreatureEnemy : EnemyBasic
@@ -13,10 +14,15 @@ public class CreatureEnemy : EnemyBasic
     private int moveDirection = 1;              // 右: +1, 左: -1
     private float jumpTimer = 0.0f;
 
+    [SerializeField] private float groundCheckRadius = 0.2f;
+    [SerializeField] private float groundAheadOffset = 0.5f;
+    [SerializeField] private LayerMask groundLayer;
+
     protected override void Start()
     {
         base.Start();
         rb = GetComponent<Rigidbody>();
+        rb.sleepThreshold = 0f; // スリープ無効化
         rb.WakeUp();
     }
 
@@ -40,23 +46,35 @@ public class CreatureEnemy : EnemyBasic
     private void Jump()
     {
         rb.WakeUp();
-        Vector3 jumpDirection = (Vector3.right * moveDirection + Vector3.up).normalized;
-        rb.linearVelocity = Vector3.zero; // 一度速度をリセット（安定のため）
+        StartCoroutine(DelayedJump());
+    }
+
+    private IEnumerator DelayedJump()
+    {
+        yield return null; // 1フレーム待つ
+        rb.velocity = Vector3.zero;
+        Vector3 jumpDirection = (transform.right * moveDirection + Vector3.up).normalized;
         rb.AddForce(jumpDirection * jumpForce, ForceMode.VelocityChange);
     }
 
     private bool IsGrounded()
     {
         if (groundCheckOrigin == null) return false;
-        return Physics.Raycast(groundCheckOrigin.position, Vector3.down, groundCheckDistance);
+
+        bool grounded = Physics.CheckSphere(groundCheckOrigin.position, groundCheckRadius, groundLayer);
+        Debug.DrawRay(groundCheckOrigin.position, Vector3.down * 0.1f, grounded ? Color.green : Color.red);
+        return grounded;
     }
 
     private bool IsGroundAhead()
     {
         if (groundCheckOrigin == null) return true;
-        Vector3 origin = groundCheckOrigin.position + Vector3.right * moveDirection * 0.5f;
-        Debug.DrawRay(origin, Vector3.down * groundCheckDistance, Color.green);
-        return Physics.Raycast(origin, Vector3.down, groundCheckDistance);
+
+        Vector3 checkPosition = groundCheckOrigin.position + transform.right * moveDirection * groundAheadOffset;
+
+        bool hasGround = Physics.CheckSphere(checkPosition, groundCheckRadius, groundLayer);
+        Debug.DrawRay(checkPosition, Vector3.down * 0.1f, hasGround ? Color.cyan : Color.magenta);
+        return hasGround;
     }
 
     private void Flip()
