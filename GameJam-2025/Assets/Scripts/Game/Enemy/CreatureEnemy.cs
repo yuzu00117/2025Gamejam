@@ -90,10 +90,20 @@ public class CreatureEnemy : EnemyBasic
         Vector3 basePos = groundCheckOrigin.position;
         Vector3 checkPos = new Vector3(basePos.x + forward.x * groundAheadOffset, basePos.y - 0.05f, basePos.z);
 
-        bool hasGround = Physics.CheckSphere(checkPos, groundCheckRadius, groundLayer);
-        Debug.DrawRay(checkPos, Vector3.down * 0.1f, hasGround ? Color.cyan : Color.magenta);
-        return hasGround;
+        Collider[] colliders = Physics.OverlapSphere(checkPos, groundCheckRadius);
+        foreach (Collider col in colliders)
+        {
+            if (col.CompareTag("Ground")) // ← タグで判定
+            {
+                Debug.DrawRay(checkPos, Vector3.down * 0.1f, Color.cyan);
+                return true;
+            }
+        }
+
+        Debug.DrawRay(checkPos, Vector3.down * 0.1f, Color.magenta);
+        return false;
     }
+
 
     private void Flip()
     {

@@ -134,4 +134,14 @@ public class PlayerStatus : MonoBehaviour
                 return new Color(0.0f, 0.0f, 0.0f);
         }
     }
+
+    private void OnTriggerEnter(Collider other)
+{
+    if (other.CompareTag("EnemyAttack"))
+    {
+        AddDamage(1); // 1ƒ_ƒ[ƒW‚ğ—^‚¦‚é
+    }
 }
+}
+
+

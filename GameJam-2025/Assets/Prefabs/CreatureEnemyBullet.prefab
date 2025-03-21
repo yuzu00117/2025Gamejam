@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -7494826127763902524}
   m_Layer: 0
   m_Name: CreatureEnemyBullet
-  m_TagString: Untagged
+  m_TagString: EnemyAttack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -149,10 +149,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b27a62183ee2a41b2c465d870d88fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 6594544667908705891, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-  velocity: {x: 1, y: 1, z: 1}
-  position: {x: 10, y: 10, z: 10}
-  period: 0.5
-  maxAcceleration: 100
-  randomPower: 0
-  randomPeriod: 0

@@ -17,7 +17,7 @@ public class CreatureBullet : MonoBehaviour
     // なにかにぶつかったら消す
     void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.CompareTag("Enemy")) // 敵以外に当たったら
+        if (other.gameObject.CompareTag("Player")) // プレイヤーにあたったら
         {
             Destroy(gameObject); // 弾を消す
         }

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 705821082278924106}
   - component: {fileID: 8786350846889670286}
   - component: {fileID: 309297067583886174}
+  - component: {fileID: -5812016479477716929}
   m_Layer: 7
   m_Name: CreatureEnemy
   m_TagString: Enemy
@@ -162,6 +163,19 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &-5812016479477716929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026171844833009183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a614070ca7449440be4f09bd5f52971, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ball: {fileID: 0}
 --- !u!1 &3231926074320720701
 GameObject:
   m_ObjectHideFlags: 0

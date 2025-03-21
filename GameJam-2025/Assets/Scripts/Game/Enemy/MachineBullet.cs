@@ -18,14 +18,17 @@ public class MachineBullet : MonoBehaviour
         {
             transform.LookAt(player.transform);
             // 弾をプレイヤーに向かって進める
-            transform.position += transform.forward * 0.05f;
+            transform.position += transform.forward * 0.02f;
         }
+
+        // 5秒後に消す
+        Destroy(gameObject, 5.0f);
     }
 
     // なにかにぶつかったら消す
     void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.CompareTag("Enemy")) // 敵以外に当たったら
+        if (other.gameObject.CompareTag("Player")) // プレイヤーにあたったら
         {
             Destroy(gameObject); // 弾を消す
         }
