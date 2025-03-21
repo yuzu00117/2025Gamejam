@@ -67,11 +67,6 @@ public class PlayerStatus : MonoBehaviour
         for (int i = 0; i < maxHealth; i++) {
             hearts[i].SetColor(GetAbilityColor());
         }
-
-        // テスト用
-        if (Input.GetKeyDown(KeyCode.J)) {
-            AddDamage(1);
-        }
     }
 
     public void AddDamage(int damage)

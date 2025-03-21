@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    [SerializeField] private Animator animator;
     [SerializeField] private float maxSpeed = 10.0f;
     [SerializeField] private float damping = 0.9f;
     [SerializeField] private float maxChargeTime = 1.5f;
@@ -16,6 +17,7 @@ public class PlayerAttack : MonoBehaviour
     private InputSystemActions inputActions;
     private PlayerController controller;
     private PlayerStatus playerStatus;
+    private BoneAfterImage boneAfterImage;
 
     private int playerLayer;
     private int enemyLayer;
@@ -48,6 +50,8 @@ public class PlayerAttack : MonoBehaviour
         playerLayer = LayerMask.NameToLayer("Player");
         enemyLayer = LayerMask.NameToLayer("Enemy");
         dashPlatformLayer = LayerMask.NameToLayer("OneWayPlatform"); // 足場ブロックのレイヤー
+
+        boneAfterImage = GetComponent<BoneAfterImage>();
     }
 
     // Update is called once per frame
@@ -90,17 +94,21 @@ public class PlayerAttack : MonoBehaviour
             // 一定時間ごとに残像を生成
             if (afterImageTime >= afterImageInterval)
             {
-                GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
-                afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
+                //GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
+                //afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
 
-                // 残像の色を設定
-                MeshRenderer meshRenderer = afterImage.GetComponent<MeshRenderer>();
-                meshRenderer.material.color = playerStatus.GetAbilityColor();
-                meshRenderer.material.SetColor("_EmissionColor", playerStatus.GetAbilityColor());
+                //// 残像の色を設定
+                //MeshRenderer meshRenderer = afterImage.GetComponent<MeshRenderer>();
+                //meshRenderer.material.color = playerStatus.GetAbilityColor();
+                //meshRenderer.material.SetColor("_EmissionColor", playerStatus.GetAbilityColor());
+
+                boneAfterImage.Create();
 
                 afterImageTime = 0.0f;
             }
         }
+
+        animator.SetBool("IsAttack", isAttacking);
     }
 
     private void FixedUpdate()
@@ -141,11 +149,13 @@ public class PlayerAttack : MonoBehaviour
             attackObj.SetActive(false);
         }
 
+        // アニメーションの再生時間を設定
+        animator.SetFloat("AttackPer", Mathf.Clamp01(endVelocity / velocity.magnitude - 0.3f));
+
         // 減速
         velocity *= damping;
 
-        if (velocity.magnitude <= endVelocity)
-        {
+        if(velocity.magnitude <= endVelocity) {
             velocity = Vector3.zero;
         }
 

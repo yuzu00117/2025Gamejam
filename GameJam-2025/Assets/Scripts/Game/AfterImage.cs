@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AfterImage : MonoBehaviour
 {
-    [SerializeField] private float maxAfterImageTime;
+    [SerializeField] private float maxAfterImageTime = 0.5f;
 
     private MeshRenderer meshRenderer;
     private float afterImageTime = 0.0f;
