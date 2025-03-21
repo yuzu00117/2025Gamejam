@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 3766591438884305061}
   m_Layer: 6
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1920,6 +1920,10 @@ PrefabInstance:
     - target: {fileID: 8864814058962304380, guid: b2985bee0b468224a81390147964d7f6, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8864814058962304380, guid: b2985bee0b468224a81390147964d7f6, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8866268010844039585, guid: b2985bee0b468224a81390147964d7f6, type: 3}
       propertyPath: m_Layer
