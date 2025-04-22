@@ -4,6 +4,7 @@ public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
     public ScoreInfo scoreInfo;
+    PlayerStatus player;
 
     private float health;
 
@@ -11,6 +12,7 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void Start()
     {
         health = status.maxHealth;
+        player = GamePlayManager.instance.GetPlayer().GetComponent<PlayerStatus>();
     }
 
     // Update is called once per frame
@@ -26,6 +28,11 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+
+
+        if (player != null) {
+            player.AddHealth(status.healPlayer);
+        }
     }
 
 

@@ -13,4 +13,5 @@ public class EnemyStatus : ScriptableObject
     public float attackKnockback = 3.0f;            // 攻撃ノックバック
     public float attackKnockbackTime = 3.0f;       // 攻撃ノックバック時間
     public float score = 10.0f;            // スコア
+    public float healPlayer = 3.0f;
 }
