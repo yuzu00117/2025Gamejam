@@ -48,7 +48,10 @@ public class EnemySpawner : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(spawnInterval);
-            StartCoroutine(SpawnEnemyGroupWithDelay());
+
+            //StartCoroutine(SpawnEnemyGroupWithDelay());
+
+            SpawnEnemyAtPosition(spawnCenter);
         }
     }
 
