@@ -31,7 +31,7 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private float uiVibration = 0.1f;
 
     private float health = 10.0f;
-    public readonly float maxHealth = 10.0f;
+    public  float maxHealth = 10.0f;
 
     private bool isAlive = true;
 

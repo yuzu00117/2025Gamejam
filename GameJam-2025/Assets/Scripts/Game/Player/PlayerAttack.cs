@@ -1,9 +1,12 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    public List<Vector3> attackPoints = new List<Vector3>();
+
     [SerializeField] private Animator animator;
     [SerializeField] private float maxSpeed = 10.0f;
     [SerializeField] private float damping = 0.9f;
@@ -66,7 +69,6 @@ public class PlayerAttack : MonoBehaviour
         }
         else if (!isAttacking)
         {
-
             if (chargeTime > maxChargeTime)
             {
                 chargeTime = maxChargeTime;
@@ -94,14 +96,7 @@ public class PlayerAttack : MonoBehaviour
             // 一定時間ごとに残像を生成
             if (afterImageTime >= afterImageInterval)
             {
-                //GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
-                //afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
-
-                //// 残像の色を設定
-                //MeshRenderer meshRenderer = afterImage.GetComponent<MeshRenderer>();
-                //meshRenderer.material.color = playerStatus.GetAbilityColor();
-                //meshRenderer.material.SetColor("_EmissionColor", playerStatus.GetAbilityColor());
-
+                // 残像を生成
                 boneAfterImage.Create();
 
                 afterImageTime = 0.0f;
@@ -129,7 +124,9 @@ public class PlayerAttack : MonoBehaviour
             Physics.IgnoreLayerCollision(playerLayer, dashPlatformLayer, true);
 
             // 攻撃判定を有効化
-            attackObj.SetActive(true);
+            //attackObj.SetActive(true);
+
+            attackPoints.Add(transform.position);
 
         }
         else if (velocity.magnitude <= endVelocity && isAttacking)
@@ -137,6 +134,14 @@ public class PlayerAttack : MonoBehaviour
             controller.canControll = true;
             isAttacking = false;
             chargePer = 0.0f;
+
+            // デバッグ用
+            //foreach(var point in attackPoints)
+            //{
+            //    Debug.Log(point);
+            //}
+
+            attackPoints.Clear();
 
             // スピードを方向に合わせて設定
             velocity = direction * velocity.magnitude;
@@ -148,9 +153,15 @@ public class PlayerAttack : MonoBehaviour
             // 攻撃判定を無効化
             attackObj.SetActive(false);
         }
+        else if (isAttacking)
+        {
+            attackPoints.Add(transform.position);
+        }
 
         // アニメーションの再生時間を設定
         animator.SetFloat("AttackPer", Mathf.Clamp01(endVelocity / velocity.magnitude - 0.3f));
+
+
 
         // 減速
         velocity *= damping;
