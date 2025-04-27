@@ -124,7 +124,7 @@ public class PlayerAttack : MonoBehaviour
             Physics.IgnoreLayerCollision(playerLayer, dashPlatformLayer, true);
 
             // UŒ‚”»’è‚ğ—LŒø‰»
-            //attackObj.SetActive(true);
+            attackObj.SetActive(true);
 
             attackPoints.Add(transform.position);
 
