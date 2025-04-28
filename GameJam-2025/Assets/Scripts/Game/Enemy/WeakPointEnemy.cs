@@ -203,6 +203,7 @@ public class WeakPointEnemy : MonoBehaviour
         // 不要なコンポーネントを削除
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
         Destroy(gameObject.GetComponent<LineRenderer>());
+        Destroy(gameObject.GetComponent<EnemyBasic>());
 
         // デフォルトレイヤーに変更
         gameObject.layer = LayerMask.NameToLayer("Default");
