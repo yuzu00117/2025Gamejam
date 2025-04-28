@@ -4,13 +4,17 @@ public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
     public ScoreInfo scoreInfo;
+    PlayerStatus player;
 
     private float health;
+    [SerializeField] protected Mesh sharedMash;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         health = status.maxHealth;
+        player = GamePlayManager.instance.GetPlayer().GetComponent<PlayerStatus>();
+        sharedMash = GetComponent<MeshFilter>().sharedMesh;
     }
 
     // Update is called once per frame
@@ -26,13 +30,18 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+
+
+        if (player != null) {
+            player.AddHealth(status.healPlayer);
+        }
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag == "Attack") {
-            AddDamage(status.maxHealth);
+        if (other.tag == "Attack") {
+            //AddDamage(status.)
         }
     }
 
@@ -43,5 +52,14 @@ public abstract class EnemyBasic : MonoBehaviour
         if (health <= 0.0f) {
             Destroy(gameObject);
         }
+    }
+
+    public virtual Mesh GetMesh()
+    {
+        if (sharedMash == null) {
+            sharedMash = GetComponent<MeshFilter>().sharedMesh;
+        }
+
+        return sharedMash;
     }
 }
