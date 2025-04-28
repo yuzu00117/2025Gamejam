@@ -170,6 +170,7 @@ public class WeakPointEnemy : MonoBehaviour
 
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
         Destroy(gameObject.GetComponent<LineRenderer>());
+        Destroy(gameObject.GetComponent<EnemyBasic>());
 
         gameObject.layer = LayerMask.NameToLayer("Default"); // “G‚ÌƒŒƒCƒ„[‚Éİ’è
     }
