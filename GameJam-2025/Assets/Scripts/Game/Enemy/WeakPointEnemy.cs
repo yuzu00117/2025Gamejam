@@ -3,120 +3,142 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// 弱点ラインを持つ敵クラス
+/// プレイヤーの攻撃がラインに沿っているかを判定し、ヒット時にメッシュをカットする
+/// </summary>
 public class WeakPointEnemy : MonoBehaviour
 {
+    // ラインの中心からのオフセット
     public Vector3 offset = Vector3.zero;
+    // ラインの傾き（角度）
     public float angle = 0.0f;
+    // ラインの長さ
     public float lineLength = 3.0f;
     
-    public float allowedAngle = 10.0f; // 許容角度
-    public float allowedDistance =10.0f; // 許容距離
+    // 許容される攻撃角度
+    public float allowedAngle = 10.0f;
+    // ラインからの許容距離
+    public float allowedDistance = 10.0f;
 
-    public float lineWidth = 3.0f; // 線の幅
+    // ラインの幅（太さ）
+    public float lineWidth = 3.0f;
 
-    [SerializeField] private float lineThreshold = 1e-16f; // 線の長さの閾値
-    [SerializeField] private float matchRate = 0.5f;
-    [SerializeField] private List<GameObject> meshObjects;
+    [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
+    [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
+    [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
 
+    private Vector3 startPoint; // ラインの始点
+    private Vector3 endPoint;   // ラインの終点
 
-    private Vector3 startPoint;
-    private Vector3 endPoint;
+    private LineRenderer lineRenderer; // ラインを描画するコンポーネント
+    private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
+    private EnemyBasic basic;           // 敵の基本情報
 
-    private LineRenderer lineRenderer;
-    private PlayerAttack playerAttack;
-    private EnemyBasic basic;
+    private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
 
-    private bool isHited = false;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /// <summary>
+    /// 初期化処理
+    /// </summary>
     void Start()
     {
         basic = GetComponent<EnemyBasic>();
 
+        // ラインレンダラーの設定
         lineRenderer = GetComponent<LineRenderer>();
-
         lineRenderer.positionCount = 2;
         lineRenderer.startWidth = 0.1f;
         lineRenderer.endWidth = 0.1f;
-
         lineRenderer.startColor = Color.red;
         lineRenderer.endColor = Color.red;
-
         lineRenderer.useWorldSpace = true;
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
-
         lineRenderer.material = basic.status.lineMaterial;
 
-    GameObject player = GameObject.Find("Player");
+        // プレイヤー情報取得
+        GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
     }
 
-    // Update is called once per frame
+    /// <summary>
+    /// 毎フレーム呼ばれる更新処理
+    /// </summary>
     void Update()
     {
+        // ラインの位置を更新
         startPoint = transform.position + offset + Quaternion.Euler(0, 0, angle) * Vector3.right * lineLength * 0.5f;
         endPoint = transform.position + offset - Quaternion.Euler(0, 0, angle) * Vector3.right * lineLength * 0.5f;
 
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
 
+        // プレイヤー攻撃中の判定は、トリガー内イベントで行う
         //PlayerAttackingUpdate();
     }
 
+    /// <summary>
+    /// プレイヤーの攻撃判定を行う
+    /// </summary>
     private void PlayerAttackingUpdate()
     {
         if (!playerAttack.IsAttacking()) return;
-        if(playerAttack.attackPoints.Count == 0) return;
+        if (playerAttack.attackPoints.Count == 0) return;
 
-        // プレイヤーの攻撃の開始位置と終了位置
+        // プレイヤーの攻撃軌跡（開始点・終了点）
         Vector2 playerStartPos = playerAttack.attackPoints[0];
         Vector2 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
 
         Debug.DrawLine(playerStartPos, playerEndPos, Color.red);
 
-        // 平行判定
+        // ラインとの角度差チェック
         float dot = Vector2.Dot((endPoint - startPoint).normalized, (playerEndPos - playerStartPos).normalized);
         float angle = Mathf.Acos(Mathf.Abs(dot)) * Mathf.Rad2Deg;
 
-        if (angle < allowedAngle)  {
-
+        if (angle < allowedAngle) {
             Debug.Log("Angle");
 
+            // ラインと攻撃の距離チェック
             float distance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
             if (distance < allowedDistance) {
-                // 攻撃ヒット
                 Debug.Log("Hit!");
-
                 isHited = true;
             }
         }
     }
 
+    /// <summary>
+    /// プレイヤーの攻撃がトリガーに触れている間呼ばれる
+    /// </summary>
     private void OnTriggerStay(Collider collider)
     {
         if (collider.tag != "Attack") return;
-
         PlayerAttackingUpdate();
     }
 
+    /// <summary>
+    /// プレイヤーの攻撃がトリガーから抜けたときに呼ばれる
+    /// </summary>
     private void OnTriggerExit(Collider collider)
     {
         if (collider.tag != "Attack") return;
         if (!isHited) return;
 
+        // メッシュのカット処理
         Mesh mesh = basic.GetMesh();
-
         Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
 
         foreach (var meshObj in meshObjects) {
-            var cutObjcts = MeshCut.CutMesh(meshObj, startPoint, attackNormal);
+            var cutObjects = MeshCut.CutMesh(meshObj, startPoint, attackNormal);
 
-            SetUpCuttedObject(cutObjcts.original_anitiNormalside);
-            SetUpCuttedObject(cutObjcts.copy_normalside);
+            SetUpCuttedObject(cutObjects.original_anitiNormalside);
+            SetUpCuttedObject(cutObjects.copy_normalside);
         }
     }
 
+    /// <summary>
+    /// エディタ上でラインを表示する
+    /// </summary>
     private void OnDrawGizmos()
     {
         startPoint = transform.position + offset + Quaternion.Euler(0, 0, angle) * Vector3.right * lineLength * 0.5f;
@@ -126,14 +148,19 @@ public class WeakPointEnemy : MonoBehaviour
         Gizmos.DrawLine(startPoint, endPoint);
     }
 
+    /// <summary>
+    /// 線と線分間の最短距離を求める
+    /// </summary>
     private float DistanceBetweenLineAndSegment(Vector2 lineA, Vector2 lineB, Vector2 segA, Vector2 segB)
     {
-        // 線（lineA-lineB）に、移動開始点と終了点（segA, segB）を落とした距離の最小値を使う
         float d1 = DistancePointToLine(segA, lineA, lineB);
         float d2 = DistancePointToLine(segB, lineA, lineB);
         return Mathf.Min(d1, d2);
     }
 
+    /// <summary>
+    /// 点と線の最短距離を求める
+    /// </summary>
     private float DistancePointToLine(Vector2 point, Vector2 lineStart, Vector2 lineEnd)
     {
         Vector2 line = lineEnd - lineStart;
@@ -143,6 +170,9 @@ public class WeakPointEnemy : MonoBehaviour
         return Vector2.Distance(point, projection);
     }
 
+    /// <summary>
+    /// カット後のオブジェクトにコライダーや剛体を付与して設定する
+    /// </summary>
     private void SetUpCuttedObject(GameObject gameObject)
     {
         Collider collision = gameObject.GetComponent<Collider>();
@@ -164,13 +194,17 @@ public class WeakPointEnemy : MonoBehaviour
         rb.useGravity = true;
         rb.constraints = RigidbodyConstraints.None | RigidbodyConstraints.FreezePositionZ;
 
+        // プレイヤーの攻撃に応じて初速を与える
         rb.AddForce(playerAttack.GetComponent<Rigidbody>().linearVelocity * 0.5f, ForceMode.Impulse);
 
+        // 時間経過で縮小・消滅するコンポーネント追加
         gameObject.AddComponent<ShrinkOnFall>();
 
+        // 不要なコンポーネントを削除
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
         Destroy(gameObject.GetComponent<LineRenderer>());
 
-        gameObject.layer = LayerMask.NameToLayer("Default"); // 敵のレイヤーに設定
+        // デフォルトレイヤーに変更
+        gameObject.layer = LayerMask.NameToLayer("Default");
     }
 }
