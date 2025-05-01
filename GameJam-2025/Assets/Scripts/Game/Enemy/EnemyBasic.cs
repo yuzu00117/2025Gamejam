@@ -14,7 +14,7 @@ public abstract class EnemyBasic : MonoBehaviour
     {
         health = status.maxHealth;
         player = GamePlayManager.instance.GetPlayer().GetComponent<PlayerStatus>();
-        sharedMash = GetComponent<MeshFilter>().sharedMesh;
+        //sharedMash = GetComponent<MeshFilter>().sharedMesh;
     }
 
     // Update is called once per frame

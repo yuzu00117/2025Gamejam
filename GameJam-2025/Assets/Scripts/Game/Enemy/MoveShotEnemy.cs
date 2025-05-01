@@ -34,7 +34,7 @@ public class MoveShotEnemy : EnemyBasic
         switch(state)
         {
             case State.Moving:
-                ProvePlayer();
+                //ProvePlayer();
                 break;
 
             case State.Attack:
@@ -47,6 +47,17 @@ public class MoveShotEnemy : EnemyBasic
         Quaternion quat = Quaternion.LookRotation(toPlayer) * Quaternion.Euler(0.0f, -90.0f, 0.0f);
 
         transform.rotation = Quaternion.Slerp(transform.rotation, quat, Time.deltaTime * lookSpeed);
+    }
+
+    private void FixedUpdate()
+    {
+        switch(state) {
+            case State.Moving:
+                ProvePlayer();
+                break;
+            case State.Attack:
+                break;
+        }
     }
 
     private void Attack()

@@ -292,6 +292,19 @@ public class MeshCut : MonoBehaviour
     /// <returns></returns>
     public static (GameObject copy_normalside, GameObject original_anitiNormalside) CutMesh(GameObject targetGameObject, Vector3 planeAnchorPoint, Vector3 planeNormalDirection, bool makeCutSurface = true, Material cutSurfaceMaterial = null)
     {
+        // スキンメッシュだったときの変換処理
+        if (targetGameObject.GetComponent<SkinnedMeshRenderer>()) {
+            var skinMesh = targetGameObject.GetComponent<SkinnedMeshRenderer>();
+            Mesh m = new Mesh();
+            skinMesh.BakeMesh(m);
+
+            // コンポーネントの追加
+            targetGameObject.AddComponent<MeshFilter>().mesh = m;
+            targetGameObject.AddComponent<MeshRenderer>().materials = skinMesh.materials;
+
+            Destroy(skinMesh);
+        }
+
         if (!targetGameObject.GetComponent<MeshFilter>()) {
             Debug.LogError("引数のオブジェクトにはMeshFilterをアタッチしろ!");
             return (null, null);
