@@ -195,6 +195,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        move = context.ReadValue<Vector2>();
+        //move = context.ReadValue<Vector2>();
     }
 }

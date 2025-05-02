@@ -36,6 +36,8 @@ public class WeakPointEnemy : MonoBehaviour
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
     private EnemyBasic basic;           // 敵の基本情報
+    private Collider collider; // コライダー
+
 
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
 
@@ -45,6 +47,7 @@ public class WeakPointEnemy : MonoBehaviour
     void Start()
     {
         basic = GetComponent<EnemyBasic>();
+        collider = GetComponent<Collider>();
 
         // ラインレンダラーの設定
         lineRenderer = GetComponent<LineRenderer>();
@@ -88,21 +91,29 @@ public class WeakPointEnemy : MonoBehaviour
         if (playerAttack.attackPoints.Count == 0) return;
 
         // プレイヤーの攻撃軌跡（開始点・終了点）
-        Vector2 playerStartPos = playerAttack.attackPoints[0];
-        Vector2 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
-
+        Vector3 playerStartPos = playerAttack.attackPoints[0];
+        Vector3 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
         Debug.DrawLine(playerStartPos, playerEndPos, Color.red);
 
+        Vector3 attackDir = playerEndPos - playerStartPos;
+
+        // 攻撃ラインがコリジョンを貫通しているかの判定
+        bool startOutside = collider.bounds.Contains(playerStartPos);
+        bool endOutside = collider.bounds.Contains(playerEndPos);
+
+        if (startOutside && endOutside) return;
+        if (!collider.bounds.IntersectRay(new Ray(playerStartPos, attackDir.normalized), out float distance) && distance <= attackDir.magnitude) return;
+
         // ラインとの角度差チェック
-        float dot = Vector2.Dot((endPoint - startPoint).normalized, (playerEndPos - playerStartPos).normalized);
+        float dot = Vector2.Dot((endPoint - startPoint).normalized, attackDir.normalized);
         float angle = Mathf.Acos(Mathf.Abs(dot)) * Mathf.Rad2Deg;
 
         if (angle < allowedAngle) {
             Debug.Log("Angle");
 
             // ラインと攻撃の距離チェック
-            float distance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
-            if (distance < allowedDistance) {
+            float lineDistance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
+            if (lineDistance < allowedDistance) {
                 Debug.Log("Hit!");
                 isHited = true;
             }
@@ -134,11 +145,6 @@ public class WeakPointEnemy : MonoBehaviour
         if (meshObjects.Count > 1) {
             bool isEqaulOriginal = false;
 
-            Debug.Log("メッシュ結合開始");
-            System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
-
-            stopwatch.Start();
-
             CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
             Material[] materials = null;
 
@@ -152,14 +158,15 @@ public class WeakPointEnemy : MonoBehaviour
                 Transform parent = obj.transform.parent;
 
                 var smr = obj.GetComponent<SkinnedMeshRenderer>();
+
+                // スケールと移動を一旦原点に戻す
+                Vector3 originalScale = smr.transform.localScale;
+
+                smr.transform.localScale = Vector3.one;
+
                 if (smr != null) {
                     mesh = new Mesh();
-
-                    // いったんスケールを(1,1,1)にしてBakeする
-                    Vector3 originalScale = smr.transform.localScale;
-                    smr.transform.localScale = Vector3.one;
                     smr.BakeMesh(mesh);
-                    smr.transform.localScale = originalScale;
 
                     if (materials == null)
                         materials = smr.sharedMaterials;
@@ -170,20 +177,24 @@ public class WeakPointEnemy : MonoBehaviour
                         materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
                 }
 
-                //mesh.RecalculateBounds();
+                // スケールと移動を元に戻す
+                smr.transform.localScale = originalScale;
 
                 combineInstance[i].mesh = mesh;
                 combineInstance[i].transform = obj.transform.localToWorldMatrix;
+                //combineInstance[i].transform = Matrix4x4.identity;
             }
 
             Mesh combinedMesh = new Mesh();
-            combinedMesh.CombineMeshes(combineInstance, true, true);
+            combinedMesh.CombineMeshes(combineInstance, true, false);
 
             // 新しい結合後のメッシュを生成
             GameObject cutMeshObject = new GameObject("CutMeshObject");
             cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
             cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
-            cutMeshObject.transform.localScale = transform.localScale;
+            cutMeshObject.transform.position = transform.position;
+            cutMeshObject.transform.rotation = transform.rotation;
+            //cutMeshObject.transform.localScale = transform.localScale;
 
             cutObject = cutMeshObject;
 
@@ -192,23 +203,12 @@ public class WeakPointEnemy : MonoBehaviour
                 Destroy(obj);
             }
 
-            stopwatch.Stop();
-            Debug.Log("メッシュ結合完了");
-            Debug.Log("メッシュ結合時間: " + stopwatch.ElapsedMilliseconds + "ms");
-
             if (!isEqaulOriginal) {
                 Destroy(gameObject);
             }
         }
 
-        Debug.Log("メッシュカット開始");
-        System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
-        sw.Start();
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
-        sw.Stop();
-
-        Debug.Log("メッシュカット完了");
-        Debug.Log("メッシュカット時間: " + sw.ElapsedMilliseconds + "ms");
 
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);

@@ -261,7 +261,7 @@ MonoBehaviour:
   endVelocity: 10
   attackObj: {fileID: 8295427069996708660}
   afterImageObj: {fileID: 4593617392404902489, guid: 5b19d474885d16f42afa0e65ff03d90e, type: 3}
-  afterImageInterval: 0.1
+  afterImageInterval: 1
 --- !u!114 &3766591438884305061
 MonoBehaviour:
   m_ObjectHideFlags: 0

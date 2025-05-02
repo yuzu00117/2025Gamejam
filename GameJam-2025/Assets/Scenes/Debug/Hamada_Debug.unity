@@ -42428,7 +42428,7 @@ Transform:
   m_GameObject: {fileID: 1447530142282845318}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 19.557, y: 1.2889, z: -0.17323}
+  m_LocalPosition: {x: 24.03, y: 5.32, z: -0.17}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -43674,8 +43674,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 288a07622b0dcd140a076187e4a5180f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offset: {x: 0, y: 0.95, z: 0}
-  angle: 0
+  offset: {x: 0, y: 2, z: 0}
+  angle: 45.01
   lineLength: 3
   allowedAngle: 10
   allowedDistance: 10
@@ -43753,7 +43753,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 120
