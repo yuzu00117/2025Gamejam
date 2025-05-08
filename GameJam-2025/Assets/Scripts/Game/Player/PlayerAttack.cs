@@ -35,8 +35,11 @@ public class PlayerAttack : MonoBehaviour
 
     private float afterImageTime = 0.0f;
 
-    Vector2 direction = new Vector3(1.0f, 0.0f, 0.0f);
-    Vector3 velocity = Vector3.zero;
+    private Vector2 direction = new Vector3(1.0f, 0.0f, 0.0f);
+    private Vector3 velocity = Vector3.zero;
+
+    private Vector3 lastAfterImagePos = Vector3.zero;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -91,15 +94,25 @@ public class PlayerAttack : MonoBehaviour
         }
         else
         {
-            afterImageTime += Time.deltaTime;
+            //afterImageTime += Time.deltaTime;
 
-            // 一定時間ごとに残像を生成
-            if (afterImageTime >= afterImageInterval)
-            {
+            //// 一定時間ごとに残像を生成
+            //if (afterImageTime >= afterImageInterval)
+            //{
+            //    // 残像を生成
+            //    boneAfterImage.Create();
+
+            //    afterImageTime = 0.0f;
+            //}
+
+
+            Vector3 afterDir = transform.position - lastAfterImagePos;
+
+            // 一定距離ごとに残像を生成
+            if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
                 // 残像を生成
                 boneAfterImage.Create();
-
-                afterImageTime = 0.0f;
+                lastAfterImagePos = transform.position;
             }
         }
 

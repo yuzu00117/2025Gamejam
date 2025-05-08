@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 1486267336458804825}
   - component: {fileID: 6457597833398527195}
   - component: {fileID: 1511431249457966118}
-  - component: {fileID: 1156934958192690960}
   - component: {fileID: 2457569916227612264}
   - component: {fileID: 689911390116933348}
   m_Layer: 0
@@ -111,18 +110,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1156934958192690960
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1201144104966343323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28cb3597f76b74b39b40b102825752e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!54 &2457569916227612264
 Rigidbody:
   m_ObjectHideFlags: 0

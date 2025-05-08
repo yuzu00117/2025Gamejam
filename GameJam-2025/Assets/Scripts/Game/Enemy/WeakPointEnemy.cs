@@ -28,12 +28,16 @@ public class WeakPointEnemy : MonoBehaviour
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
     [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
 
+    [SerializeField] private float cutForce = 5.0f; // カット後のオブジェクトに与える力
+
     private Vector3 startPoint; // ラインの始点
     private Vector3 endPoint;   // ラインの終点
 
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
     private EnemyBasic basic;           // 敵の基本情報
+    private Collider collider; // コライダー
+
 
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
 
@@ -43,6 +47,7 @@ public class WeakPointEnemy : MonoBehaviour
     void Start()
     {
         basic = GetComponent<EnemyBasic>();
+        collider = GetComponent<Collider>();
 
         // ラインレンダラーの設定
         lineRenderer = GetComponent<LineRenderer>();
@@ -86,21 +91,29 @@ public class WeakPointEnemy : MonoBehaviour
         if (playerAttack.attackPoints.Count == 0) return;
 
         // プレイヤーの攻撃軌跡（開始点・終了点）
-        Vector2 playerStartPos = playerAttack.attackPoints[0];
-        Vector2 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
-
+        Vector3 playerStartPos = playerAttack.attackPoints[0];
+        Vector3 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
         Debug.DrawLine(playerStartPos, playerEndPos, Color.red);
 
+        Vector3 attackDir = playerEndPos - playerStartPos;
+
+        // 攻撃ラインがコリジョンを貫通しているかの判定
+        bool startOutside = collider.bounds.Contains(playerStartPos);
+        bool endOutside = collider.bounds.Contains(playerEndPos);
+
+        if (startOutside && endOutside) return;
+        if (!collider.bounds.IntersectRay(new Ray(playerStartPos, attackDir.normalized), out float distance) && distance <= attackDir.magnitude) return;
+
         // ラインとの角度差チェック
-        float dot = Vector2.Dot((endPoint - startPoint).normalized, (playerEndPos - playerStartPos).normalized);
+        float dot = Vector2.Dot((endPoint - startPoint).normalized, attackDir.normalized);
         float angle = Mathf.Acos(Mathf.Abs(dot)) * Mathf.Rad2Deg;
 
         if (angle < allowedAngle) {
             Debug.Log("Angle");
 
             // ラインと攻撃の距離チェック
-            float distance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
-            if (distance < allowedDistance) {
+            float lineDistance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
+            if (lineDistance < allowedDistance) {
                 Debug.Log("Hit!");
                 isHited = true;
             }
@@ -125,15 +138,80 @@ public class WeakPointEnemy : MonoBehaviour
         if (!isHited) return;
 
         // メッシュのカット処理
-        Mesh mesh = basic.GetMesh();
         Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
+        GameObject cutObject = meshObjects[0];
 
-        foreach (var meshObj in meshObjects) {
-            var cutObjects = MeshCut.CutMesh(meshObj, startPoint, attackNormal);
+        // メッシュが複数あった場合はメッシュを一つにする処理をする
+        if (meshObjects.Count > 1) {
+            bool isEqaulOriginal = false;
 
-            SetUpCuttedObject(cutObjects.original_anitiNormalside);
-            SetUpCuttedObject(cutObjects.copy_normalside);
+            CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
+            Material[] materials = null;
+
+            for (int i = 0; i < meshObjects.Count; i++) {
+                Mesh mesh;
+
+                var obj = meshObjects[i];
+
+                if (obj == gameObject) isEqaulOriginal = true;
+
+                Transform parent = obj.transform.parent;
+
+                var smr = obj.GetComponent<SkinnedMeshRenderer>();
+
+                // スケールと移動を一旦原点に戻す
+                Vector3 originalScale = smr.transform.localScale;
+
+                smr.transform.localScale = Vector3.one;
+
+                if (smr != null) {
+                    mesh = new Mesh();
+                    smr.BakeMesh(mesh);
+
+                    if (materials == null)
+                        materials = smr.sharedMaterials;
+
+                } else {
+                    mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
+                    if (materials == null)
+                        materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
+                }
+
+                // スケールと移動を元に戻す
+                smr.transform.localScale = originalScale;
+
+                combineInstance[i].mesh = mesh;
+                combineInstance[i].transform = obj.transform.localToWorldMatrix;
+                //combineInstance[i].transform = Matrix4x4.identity;
+            }
+
+            Mesh combinedMesh = new Mesh();
+            combinedMesh.CombineMeshes(combineInstance, true, false);
+
+            // 新しい結合後のメッシュを生成
+            GameObject cutMeshObject = new GameObject("CutMeshObject");
+            cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
+            cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
+            cutMeshObject.transform.position = transform.position;
+            cutMeshObject.transform.rotation = transform.rotation;
+            //cutMeshObject.transform.localScale = transform.localScale;
+
+            cutObject = cutMeshObject;
+
+            // 全部終わったあとでDestroy
+            foreach (var obj in meshObjects) {
+                Destroy(obj);
+            }
+
+            if (!isEqaulOriginal) {
+                Destroy(gameObject);
+            }
         }
+
+        var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
+
+        SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
+        SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
     }
 
     /// <summary>
@@ -173,17 +251,14 @@ public class WeakPointEnemy : MonoBehaviour
     /// <summary>
     /// カット後のオブジェクトにコライダーや剛体を付与して設定する
     /// </summary>
-    private void SetUpCuttedObject(GameObject gameObject)
+    private void SetUpCuttedObject(GameObject gameObject, Vector3 normal)
     {
+        System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         Collider collision = gameObject.GetComponent<Collider>();
 
         if (collision != null) {
             Destroy(collision);
         }
-
-        var meshCollider = gameObject.AddComponent<MeshCollider>();
-        meshCollider.convex = true;
-        meshCollider.sharedMesh = gameObject.GetComponent<MeshFilter>().sharedMesh;
 
         var rb = gameObject.GetComponent<Rigidbody>();
 
@@ -195,10 +270,10 @@ public class WeakPointEnemy : MonoBehaviour
         rb.constraints = RigidbodyConstraints.None | RigidbodyConstraints.FreezePositionZ;
 
         // プレイヤーの攻撃に応じて初速を与える
-        rb.AddForce(playerAttack.GetComponent<Rigidbody>().linearVelocity * 0.5f, ForceMode.Impulse);
+        rb.AddForce(playerAttack.GetComponent<Rigidbody>().linearVelocity * 0.5f + normal * cutForce, ForceMode.Impulse);
 
         // 時間経過で縮小・消滅するコンポーネント追加
-        gameObject.AddComponent<ShrinkOnFall>();
+        //gameObject.AddComponent<ShrinkOnFall>();
 
         // 不要なコンポーネントを削除
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
