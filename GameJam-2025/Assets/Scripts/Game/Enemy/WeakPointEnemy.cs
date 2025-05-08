@@ -49,8 +49,16 @@ public class WeakPointEnemy : MonoBehaviour
         basic = GetComponent<EnemyBasic>();
         collider = GetComponent<Collider>();
 
+        // Emptyオブジェクトを生成
+        GameObject emptyObject = new GameObject("LineObject");
+        emptyObject.transform.position = transform.position;
+        emptyObject.transform.rotation = transform.rotation;
+        emptyObject.transform.localScale = transform.localScale;
+        emptyObject.transform.parent = transform;
+
+        lineRenderer = emptyObject.AddComponent<LineRenderer>();
+
         // ラインレンダラーの設定
-        lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.positionCount = 2;
         lineRenderer.startWidth = 0.1f;
         lineRenderer.endWidth = 0.1f;
@@ -80,6 +88,15 @@ public class WeakPointEnemy : MonoBehaviour
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
         //PlayerAttackingUpdate();
+    }
+
+    private void OnDestroy()
+    {
+        // ラインレンダラーのオブジェクトを削除
+        if (lineRenderer != null)
+        {
+            Destroy(lineRenderer.gameObject);
+        }
     }
 
     /// <summary>
@@ -208,8 +225,11 @@ public class WeakPointEnemy : MonoBehaviour
             }
         }
 
-        var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
+        // ラインを削除
+        Destroy(lineRenderer.gameObject);
 
+        // カット処理
+        var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
     }
@@ -279,6 +299,13 @@ public class WeakPointEnemy : MonoBehaviour
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
         Destroy(gameObject.GetComponent<LineRenderer>());
         Destroy(gameObject.GetComponent<EnemyBasic>());
+
+        // もし子オブジェクトにLineObjectがあれば削除
+        Transform lineObject = gameObject.transform.Find("LineObject");
+        if (lineObject != null)
+        {
+            Destroy(lineObject.gameObject);
+        }
 
         // デフォルトレイヤーに変更
         gameObject.layer = LayerMask.NameToLayer("Default");
