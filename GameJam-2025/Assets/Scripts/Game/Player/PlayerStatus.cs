@@ -19,20 +19,19 @@ public class PlayerStatus : MonoBehaviour
         Pause,          // ˆê’â~Œø‰Ê
     }
 
+    [Tooltip("‚P•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê‚ğ‘‚¢‚Ä‚ËI")]
+    [SerializeField] private float damagePerSecond = 1.0f; // 1•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê
+
     [SerializeField] private Ability ability = Ability.Skip;
 
     [SerializeField] private Transform heartUIParent;
-    [SerializeField] private int maxHealth = 3;
     [SerializeField] private UIShake shake;
     [SerializeField] private float uiDuration = 0.5f;
     [SerializeField] private float uiMagnitude = 0.1f;
     [SerializeField] private float uiVibration = 0.1f;
-    [SerializeField] private float uiPopTime = 0.5f;
 
-    private UIPop pop;
-
-    private int health = 3;
-    private UIHeart[] hearts;
+    private float health = 10.0f;
+    public  float maxHealth = 10.0f;
 
     private bool isAlive = true;
 
@@ -43,15 +42,6 @@ public class PlayerStatus : MonoBehaviour
     void Start()
     {
         health = maxHealth;
-        hearts = new UIHeart[maxHealth];
-
-        // ƒn[ƒg‚Ì”‚¾‚¯UIHeart‚ğ¶¬
-        for (int i = 0; i < maxHealth; i++)
-        {
-            hearts[i] = heartUIParent.GetChild(i).GetComponent<UIHeart>();
-        }
-
-        pop = heartUIParent.GetComponent<UIPop>();
 
         playerAttack = GetComponent<PlayerAttack>();
 
@@ -65,13 +55,10 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        for (int i = 0; i < maxHealth; i++)
-        {
-            hearts[i].SetColor(GetAbilityColor());
-        }
+        AddDamage(damagePerSecond * Time.deltaTime);
     }
 
-    public void AddDamage(int damage)
+    public void AddDamage(float damage)
     {
         health -= damage;
 
@@ -82,20 +69,10 @@ public class PlayerStatus : MonoBehaviour
             GameManager.instance.GameOver();
         }
 
-        for (int i = 0; i < health; i++)
-        {
-            hearts[i].SetFull(true);
-        }
-
-        for (int i = health; i < maxHealth; i++)
-        {
-            hearts[i].SetFull(false);
-        }
-
-        shake.StartShake(uiDuration, uiMagnitude, uiVibration);
+        // shake.StartShake(uiDuration, uiMagnitude, uiVibration);
     }
 
-    public void AddHealth(int health)
+    public void AddHealth(float health)
     {
         this.health += health;
 
@@ -103,18 +80,6 @@ public class PlayerStatus : MonoBehaviour
         {
             this.health = maxHealth;
         }
-
-        for (int i = 0; i < this.health; i++)
-        {
-            hearts[i].SetFull(true);
-        }
-
-        for (int i = this.health; i < maxHealth; i++)
-        {
-            hearts[i].SetFull(false);
-        }
-
-        pop.StartPop(uiPopTime);
     }
 
     public Ability GetAbility()
@@ -156,6 +121,11 @@ public class PlayerStatus : MonoBehaviour
 
             AddDamage(1);
         }
+    }
+
+    public float GetHealth()
+    {
+        return health;
     }
 }
 
