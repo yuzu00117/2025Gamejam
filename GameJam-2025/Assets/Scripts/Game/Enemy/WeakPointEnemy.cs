@@ -68,6 +68,7 @@ public class WeakPointEnemy : MonoBehaviour
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
         lineRenderer.material = basic.status.lineMaterial;
+        lineRenderer.gameObject.layer = LayerMask.NameToLayer("ColorOnly"); // Layer‚ğColorOnly‚Éİ’è
 
         // ƒvƒŒƒCƒ„[î•ñæ“¾
         GameObject player = GameObject.Find("Player");
