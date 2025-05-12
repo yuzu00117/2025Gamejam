@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,8 +14,9 @@ public class OniEnemy : EnemyBasic
     [SerializeField] private float groundRayDistance = 0.5f; // 地面のRayの長さ
     [SerializeField] private float playerYDiff = 5.0f; // 設定したメートル差がある場合ジャンプする
     [SerializeField] private float allowance = 2.0f; // ジャンプするときにどれくらい余裕を持たせるか
+    [SerializeField] private float maxJumpHeight = 5.0f; // ジャンプの最大高さ
 
-    
+
 
 
     protected override void Start()
@@ -55,13 +57,13 @@ public class OniEnemy : EnemyBasic
             isOnGround = false;
         }
 
-        // プレイヤーがエネミーより上にいる場合
+        // プレイヤーがエネミーより上にいる場合のジャンプ処理
         if (playerEnemyYDiff >= playerYDiff && isOnGround)
         {
 
             // 上の障害物があった場合
             GameObject upObject = null;
-            if (Physics.Raycast(transform.position, Vector3.up, out RaycastHit hit2))
+            if (Physics.Raycast(transform.position, Vector3.up, out RaycastHit hit2, maxJumpHeight))
             {
                 upObject = hit2.collider.gameObject;
 
@@ -69,10 +71,7 @@ public class OniEnemy : EnemyBasic
                 float jumpVelocity = Mathf.Sqrt(2 * Mathf.Abs(Physics.gravity.y) * (playerYDiff + allowance));
                 rb.AddForce(Vector3.up * jumpVelocity * rb.mass, ForceMode.Impulse);
             }
-        } else if(playerEnemyYDiff <= playerYDiff && isOnGround) { // エネミーがプレイヤーより上にいる
-
-
-
+        } else if(player.position.y - transform.position.y < 0.0f && isOnGround) { // エネミーがプレイヤーより上にいる
             // 降りる
             if (rb.linearVelocity.sqrMagnitude < status.moveSpeed * status.moveSpeed)
             {

@@ -35031,6 +35031,7 @@ MonoBehaviour:
   groundRayDistance: 1.5
   playerYDiff: 5
   allowance: 10
+  maxJumpHeight: 5
 --- !u!114 &1785504130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35051,7 +35052,8 @@ MonoBehaviour:
   lineWidth: 3
   lineThreshold: 1e-16
   matchRate: 0.5
-  meshObjects: []
+  meshObjects:
+  - {fileID: 1785504128}
   cutForce: 5
 --- !u!54 &1785504131
 Rigidbody:
