@@ -2,13 +2,22 @@ using UnityEngine;
 
 public class StateManager
 {
-    private StateBase currentState;
+    internal StateBase currentState;
     private StateBase nextState;
+    private StateBase previousState;
+
+    public StateManager()
+    {
+        // 初期状態を設定
+        currentState = null;
+        nextState = null;
+        previousState = null;
+    }
 
     public StateManager(StateBase firstState)
     {
         // 初期状態を設定
-        nextState = firstState;
+        currentState = firstState;
     }
 
     ~StateManager() 
@@ -28,7 +37,12 @@ public class StateManager
 
         // 次のステートが設定されている場合、現在のステートを終了し、新しいステートを開始します
         if (nextState != null) {
+            if (currentState != null) {
+                Debug.LogFormat("StateManager: ステートを変更します。(現在のステート: {0} -> 次のステート: {1})", currentState.GetType().Name, nextState.GetType().Name);
+            }
+
             currentState?.Exit();
+            previousState = currentState;
             currentState = nextState;
             currentState.Enter();
             nextState = null;
@@ -47,7 +61,7 @@ public class StateManager
     /// ステートを変更します
     /// </summary>
     /// <param name="newState">次に移るステート</param>
-    public void ChangeState(StateBase newState)
+    internal void ChangeState(StateBase newState)
     {
 #if DEBUG
         if(nextState != null) {
@@ -57,5 +71,32 @@ public class StateManager
 
         // 次のステートを設定します
         nextState = newState;
+    }
+
+    /// <summary>
+    /// 現在のステートを取得します
+    /// </summary>
+    /// <returns>現在のステート</returns>
+    public StateBase GetCurrentState()
+    {
+        return currentState;
+    }
+
+    /// <summary>
+    /// 次のステートを取得します。
+    /// </summary>
+    /// <returns>次のステート</returns>
+    public StateBase GetNextState()
+    {
+        return nextState;
+    }
+
+    /// <summary>
+    /// 前のステートを取得します。
+    /// </summary>
+    /// <returns>前のステート</returns>
+    public StateBase GetPreviousState()
+    {
+        return previousState;
     }
 }
