@@ -4,23 +4,22 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     // スポーンのモード（1回のみ or 一定間隔でスポーン）
-    public enum SpawnMode { Once, Seconds }
-
-    // スポーンするエネミーの種類（ランダム・生物のみ・機械のみ）
-    public enum SpawnType { Random, BiologicalOnly, MechanicalOnly }
+    public enum SpawnMode { Once, Multiple }
 
     [Header("エネミーのプレハブ")]
-    [SerializeField] private GameObject biologicalEnemyPrefab; // 生物エネミーのプレハブ
-    [SerializeField] private GameObject mechanicalEnemyPrefab; // 機械エネミーのプレハブ
+
+    // スポーンするエネミーのプレハブを指定
+    [SerializeField] private GameObject EnemyType1; 
+    [SerializeField] private GameObject EnemyType2; 
+    [SerializeField] private GameObject EnemyType3;
 
     [Header("スポーン設定")]
-    [SerializeField] private SpawnMode spawnMode = SpawnMode.Seconds; // スポーンモード選択
-    [SerializeField] private SpawnType spawnType = SpawnType.Random; // スポーン方式の選択
-    [SerializeField] private float spawnInterval = 2.0f; // スポーン間隔（秒）
+    [SerializeField] private SpawnMode spawnMode = SpawnMode.Multiple; 
+    [SerializeField, Tooltip("スポーン間隔（秒）")] private float spawnInterval = 2.0f; // スポーン間隔（秒）
 
     [Header("スポーン位置の設定")]
-    [SerializeField] private float spawnOffsetX = 2.0f; // 左右のスポーンオフセット距離
-    [SerializeField] private float spawnDelayBetweenPositions = 0.3f; // 各スポーン位置間のディレイ時間
+    [SerializeField, Tooltip("スポーンオフセット距離（左右）")] private float spawnOffsetX = 2.0f; // 左右のスポーンオフセット距離
+    [SerializeField, Tooltip("各スポーン位置間のディレイ時間（秒）")] private float spawnDelayBetweenPositions = 0.3f; // 各スポーン位置間のディレイ時間
 
     private Vector3 spawnCenter; // スポーンの中心座標（ワールド座標）
     private bool spawnOnce = false; // 一回だけスポーンしたかの判定（SpawnMode.Once用）
@@ -32,7 +31,7 @@ public class EnemySpawner : MonoBehaviour
         Debug.Log($"[EnemySpawner] Spawn Center Position: {spawnCenter}");
 
         // スポーンモードに応じて処理を開始
-        if (spawnMode == SpawnMode.Seconds)
+        if (spawnMode == SpawnMode.Multiple) 
         {
             StartCoroutine(SpawnEnemiesLoop()); // 一定間隔でスポーンを繰り返す
         }
@@ -92,20 +91,26 @@ public class EnemySpawner : MonoBehaviour
     // エネミーをスポーンさせる
     private void SpawnEnemyAtPosition(Vector3 worldPosition)
     {
-        // スポーンタイプに応じたエネミーの選択
-        GameObject enemyPrefab = spawnType switch
+        // ランダムにエネミーを選択
+        GameObject[] enemyPrefabs = { EnemyType1, EnemyType2, EnemyType3 };
+        GameObject enemyPrefab = null;
+
+        // 有効なプレハブが選択されるまで繰り返す
+        for (int i = 0; i < enemyPrefabs.Length; i++)
         {
-            SpawnType.Random => Random.Range(0, 2) == 0 ? biologicalEnemyPrefab : mechanicalEnemyPrefab,
-            SpawnType.BiologicalOnly => biologicalEnemyPrefab,
-            SpawnType.MechanicalOnly => mechanicalEnemyPrefab,
-            _ => null
-        };
+            enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+            if (enemyPrefab != null) break; // 有効なプレハブが見つかったら終了
+        }
 
         // 選択されたエネミーが存在すればスポーン
         if (enemyPrefab != null)
         {
             GameObject spawnedEnemy = Instantiate(enemyPrefab, worldPosition, Quaternion.identity);
             spawnedEnemy.transform.SetParent(null, true); // 親を解除しワールド座標に固定
+        }
+        else
+        {
+            Debug.LogWarning("No valid enemy prefab found to spawn.");
         }
     }
 }
