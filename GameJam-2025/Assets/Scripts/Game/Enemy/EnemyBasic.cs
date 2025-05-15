@@ -1,10 +1,16 @@
 using UnityEngine;
 
+using CriWare; // CRIWARE名前空間
+
 public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
     public ScoreInfo scoreInfo;
     PlayerStatus player;
+
+    public string cueSheetName = "CueSheet_1"; // 自分のCueSheet名
+    public string attackCueName = "ken";  // 攻撃時のSE名
+
 
     private float health;
     [SerializeField] protected Mesh sharedMash;
@@ -35,6 +41,28 @@ public abstract class EnemyBasic : MonoBehaviour
         if (player != null) {
             player.AddHealth(status.healPlayer);
         }
+
+        
+        AttackSE();
+
+            void AttackSE()
+        {
+            // 攻撃処理（ここにアニメーション再生などを入れる）
+            Debug.Log("Player Attack!");
+
+            // 攻撃音をCRI Atomで再生
+            CriAtomSource atomSource = GetComponent<CriAtomSource>();
+            if (atomSource != null)
+            {
+                atomSource.cueSheet = cueSheetName;
+                atomSource.Play(attackCueName);
+            }
+            else
+            {
+                Debug.LogWarning("CriAtomSourceがアタッチされていません。");
+            }
+        }
+        
     }
 
 
@@ -62,4 +90,5 @@ public abstract class EnemyBasic : MonoBehaviour
 
         return sharedMash;
     }
+
 }
