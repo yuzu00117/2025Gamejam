@@ -62,4 +62,9 @@ public abstract class EnemyBasic : MonoBehaviour
 
         return sharedMash;
     }
+
+    public PlayerStatus GetPlayerStatus()
+    {
+        return player;
+    }
 }
