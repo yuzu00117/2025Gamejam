@@ -34,6 +34,7 @@ public class PlayerController : MonoBehaviour
     private bool isJumpButton = false;
     private float jumpTime = 0.0f;
     private JumpState jumpState = JumpState.None;
+    private GameObject groundObject = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -101,9 +102,11 @@ public class PlayerController : MonoBehaviour
         if (isHit) {
             if (hit.collider.tag == "Ground") {
                 isOnGround = true;
+                groundObject = hit.collider.gameObject;
             }
         } else {
             isOnGround = false;
+            groundObject = null;
         }
 
         animator.SetBool("IsOnGround", isOnGround);
@@ -196,5 +199,10 @@ public class PlayerController : MonoBehaviour
     private void OnMove(InputAction.CallbackContext context)
     {
         //move = context.ReadValue<Vector2>();
+    }
+
+    public GameObject GetGroundObject()
+    {
+        return groundObject;
     }
 }

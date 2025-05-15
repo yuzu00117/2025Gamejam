@@ -37,6 +37,7 @@ public class WeakPointEnemy : MonoBehaviour
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
     private EnemyBasic basic;           // 敵の基本情報
     private Collider collider; // コライダー
+    private bool isCut = false; // カットされたかどうかのフラグ
 
 
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
@@ -86,6 +87,10 @@ public class WeakPointEnemy : MonoBehaviour
 
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
+
+        if(isCut) {
+            Cut();
+        }
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
         //PlayerAttackingUpdate();
@@ -154,85 +159,86 @@ public class WeakPointEnemy : MonoBehaviour
     {
         if (collider.tag != "Attack") return;
         if (!isHited) return;
+        isCut = true;
 
-        // メッシュのカット処理
-        Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
-        GameObject cutObject = meshObjects[0];
+        //// メッシュのカット処理
+        //Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
+        //GameObject cutObject = meshObjects[0];
 
-        // メッシュが複数あった場合はメッシュを一つにする処理をする
-        if (meshObjects.Count > 1) {
-            bool isEqaulOriginal = false;
+        //// メッシュが複数あった場合はメッシュを一つにする処理をする
+        //if (meshObjects.Count > 1) {
+        //    bool isEqaulOriginal = false;
 
-            CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
-            Material[] materials = null;
+        //    CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
+        //    Material[] materials = null;
 
-            for (int i = 0; i < meshObjects.Count; i++) {
-                Mesh mesh;
+        //    for (int i = 0; i < meshObjects.Count; i++) {
+        //        Mesh mesh;
 
-                var obj = meshObjects[i];
+        //        var obj = meshObjects[i];
 
-                if (obj == gameObject) isEqaulOriginal = true;
+        //        if (obj == gameObject) isEqaulOriginal = true;
 
-                Transform parent = obj.transform.parent;
+        //        Transform parent = obj.transform.parent;
 
-                var smr = obj.GetComponent<SkinnedMeshRenderer>();
+        //        var smr = obj.GetComponent<SkinnedMeshRenderer>();
 
-                // スケールと移動を一旦原点に戻す
-                Vector3 originalScale = smr.transform.localScale;
+        //        // スケールと移動を一旦原点に戻す
+        //        Vector3 originalScale = smr.transform.localScale;
 
-                smr.transform.localScale = Vector3.one;
+        //        smr.transform.localScale = Vector3.one;
 
-                if (smr != null) {
-                    mesh = new Mesh();
-                    smr.BakeMesh(mesh);
+        //        if (smr != null) {
+        //            mesh = new Mesh();
+        //            smr.BakeMesh(mesh);
 
-                    if (materials == null)
-                        materials = smr.sharedMaterials;
+        //            if (materials == null)
+        //                materials = smr.sharedMaterials;
 
-                } else {
-                    mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
-                    if (materials == null)
-                        materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
-                }
+        //        } else {
+        //            mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
+        //            if (materials == null)
+        //                materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
+        //        }
 
-                // スケールと移動を元に戻す
-                smr.transform.localScale = originalScale;
+        //        // スケールと移動を元に戻す
+        //        smr.transform.localScale = originalScale;
 
-                combineInstance[i].mesh = mesh;
-                combineInstance[i].transform = obj.transform.localToWorldMatrix;
-                //combineInstance[i].transform = Matrix4x4.identity;
-            }
+        //        combineInstance[i].mesh = mesh;
+        //        combineInstance[i].transform = obj.transform.localToWorldMatrix;
+        //        //combineInstance[i].transform = Matrix4x4.identity;
+        //    }
 
-            Mesh combinedMesh = new Mesh();
-            combinedMesh.CombineMeshes(combineInstance, true, false);
+        //    Mesh combinedMesh = new Mesh();
+        //    combinedMesh.CombineMeshes(combineInstance, true, false);
 
-            // 新しい結合後のメッシュを生成
-            GameObject cutMeshObject = new GameObject("CutMeshObject");
-            cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
-            cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
-            cutMeshObject.transform.position = transform.position;
-            cutMeshObject.transform.rotation = transform.rotation;
-            //cutMeshObject.transform.localScale = transform.localScale;
+        //    // 新しい結合後のメッシュを生成
+        //    GameObject cutMeshObject = new GameObject("CutMeshObject");
+        //    cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
+        //    cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
+        //    cutMeshObject.transform.position = transform.position;
+        //    cutMeshObject.transform.rotation = transform.rotation;
+        //    //cutMeshObject.transform.localScale = transform.localScale;
 
-            cutObject = cutMeshObject;
+        //    cutObject = cutMeshObject;
 
-            // 全部終わったあとでDestroy
-            foreach (var obj in meshObjects) {
-                Destroy(obj);
-            }
+        //    // 全部終わったあとでDestroy
+        //    foreach (var obj in meshObjects) {
+        //        Destroy(obj);
+        //    }
 
-            if (!isEqaulOriginal) {
-                Destroy(gameObject);
-            }
-        }
+        //    if (!isEqaulOriginal) {
+        //        Destroy(gameObject);
+        //    }
+        //}
 
-        // ラインを削除
-        Destroy(lineRenderer.gameObject);
+        //// ラインを削除
+        ////Destroy(lineRenderer.gameObject);
 
-        // カット処理
-        var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
-        SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
-        SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
+        //// カット処理
+        //var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
+        //SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
+        //SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
     }
 
     /// <summary>
@@ -310,5 +316,105 @@ public class WeakPointEnemy : MonoBehaviour
 
         // デフォルトレイヤーに変更
         gameObject.layer = LayerMask.NameToLayer("Default");
+    }
+
+    private void Cut()
+    {
+        // メッシュのカット処理
+        Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
+        GameObject cutObject = meshObjects[0];
+
+        // メッシュが複数あった場合はメッシュを一つにする処理をする
+        if (meshObjects.Count > 1) {
+            bool isEqaulOriginal = false;
+
+            CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
+            Material[] materials = null;
+
+            for (int i = 0; i < meshObjects.Count; i++) {
+                Mesh mesh;
+
+                var obj = meshObjects[i];
+
+                if (obj == gameObject) isEqaulOriginal = true;
+
+                Transform parent = obj.transform.parent;
+
+                var smr = obj.GetComponent<SkinnedMeshRenderer>();
+
+                // スケールと移動を一旦原点に戻す
+                Vector3 originalScale = smr.transform.localScale;
+
+                smr.transform.localScale = Vector3.one;
+
+                if (smr != null) {
+                    mesh = new Mesh();
+                    smr.BakeMesh(mesh);
+
+                    if (materials == null)
+                        materials = smr.sharedMaterials;
+
+                } else {
+                    mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
+                    if (materials == null)
+                        materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
+                }
+
+                // スケールと移動を元に戻す
+                smr.transform.localScale = originalScale;
+
+                combineInstance[i].mesh = mesh;
+                combineInstance[i].transform = obj.transform.localToWorldMatrix;
+                //combineInstance[i].transform = Matrix4x4.identity;
+            }
+
+            Mesh combinedMesh = new Mesh();
+            combinedMesh.CombineMeshes(combineInstance, true, false);
+
+            // 新しい結合後のメッシュを生成
+            GameObject cutMeshObject = new GameObject("CutMeshObject");
+            cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
+            cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
+            cutMeshObject.transform.position = transform.position;
+            cutMeshObject.transform.rotation = transform.rotation;
+            //cutMeshObject.transform.localScale = transform.localScale;
+
+            cutObject = cutMeshObject;
+
+            // 全部終わったあとでDestroy
+            foreach (var obj in meshObjects) {
+                Destroy(obj);
+            }
+
+            if (!isEqaulOriginal) {
+                Destroy(gameObject);
+            }
+        } else {
+            SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
+            if (smr != null) {
+                Mesh mesh = new Mesh();
+                smr.BakeMesh(mesh);
+                cutObject.AddComponent<MeshFilter>().mesh = mesh;
+                cutObject.AddComponent<MeshRenderer>().materials = smr.sharedMaterials;
+
+                smr.transform.SetParent(null);
+                smr.transform.localScale = Vector3.one;
+
+                if (smr.gameObject != gameObject) {
+                    Destroy(gameObject);
+                }
+
+                DestroyImmediate(smr);
+            }
+        }
+
+        // ラインを削除
+        //Destroy(lineRenderer.gameObject);
+
+        // カット処理
+        var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
+        SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
+        SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
+
     }
 }
