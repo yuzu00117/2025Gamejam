@@ -7,11 +7,13 @@ public class OniChaseState : OniStateBase
     private float jumpHeight = 0.0f;
     private bool isJumping = false;
     private Collider collider;
+    private PlayerAttack playerAttack;
 
     protected override void Enter()
     {
         base.Enter();
         collider = oni.GetComponent<Collider>();
+        playerAttack = player.GetComponent<PlayerAttack>();
     }
 
     protected override void FixedUpdate()
@@ -28,7 +30,7 @@ public class OniChaseState : OniStateBase
         float currentSpeed = velocity.sqrMagnitude;
 
         // 距離によって速度を減衰する
-        float xDiff = Mathf.Abs(toPlayer.x);
+        float xDiff = Mathf.Abs(toPlayer.x) + oni.status.attackRange;
         float t = Mathf.Clamp01(1f - (xDiff / oni.slowRange)); // slowRangeは減速開始距離
         float speedFactor = 1f - t; // 近づくほど 0 に近づく
 
@@ -73,8 +75,19 @@ public class OniChaseState : OniStateBase
 
         if(-playerEnemyYDiff > oni.playerYDiff && oni.isOnGround && !isJumping) {
             ChangeState(new OniFallState());
+            return;
         }
 
+        #endregion
+
+        #region 攻撃処理
+        // プレイヤーとの距離が攻撃範囲よりも近い
+        if (toPlayer.sqrMagnitude <= oni.status.attackRange * oni.status.attackRange && !playerAttack.IsAttacking() && 
+            oni.isOnGround && !isJumping)
+        {
+            ChangeState(new OniAttackState());
+            return;
+        }
         #endregion
     }
 }

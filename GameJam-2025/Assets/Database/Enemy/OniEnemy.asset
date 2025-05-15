@@ -15,10 +15,10 @@ MonoBehaviour:
   enemyName: Oni
   maxHealth: 20
   attackPower: 5
-  attackSpeed: 3
+  attackSpeed: 1
   moveSpeed: 3.28
-  attackRange: 3
-  attackInterval: 1.5
+  attackRange: 10.24
+  attackInterval: 3
   attackKnockback: 3
   attackKnockbackTime: 3
   score: 10
