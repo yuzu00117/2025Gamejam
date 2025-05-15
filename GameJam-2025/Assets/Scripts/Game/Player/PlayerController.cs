@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
     public Vector2 direction { get; private set; } = Vector2.right;
     public bool canControll = true;
 
+    private Vector3 KnockBack;
     private Vector2 move;
     private bool isJumping;
     private bool isOnGround = true;
@@ -34,7 +35,6 @@ public class PlayerController : MonoBehaviour
     private bool isJumpButton = false;
     private float jumpTime = 0.0f;
     private JumpState jumpState = JumpState.None;
-    private GameObject groundObject = null;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -89,7 +89,15 @@ public class PlayerController : MonoBehaviour
 
         model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? -90.0f : 90.0f, 0.0f);
 
-        rb.linearVelocity = movement + atkVel;
+        rb.linearVelocity = movement + atkVel + KnockBack;//ノックバックベロシティを０
+        KnockBack *= 0.9f;
+    }
+
+
+
+    public void KnokBack(Vector3 KnockBack)
+    {
+                this.KnockBack += KnockBack;
     }
 
     private void Ground()
@@ -102,11 +110,9 @@ public class PlayerController : MonoBehaviour
         if (isHit) {
             if (hit.collider.tag == "Ground") {
                 isOnGround = true;
-                groundObject = hit.collider.gameObject;
             }
         } else {
             isOnGround = false;
-            groundObject = null;
         }
 
         animator.SetBool("IsOnGround", isOnGround);
@@ -199,10 +205,5 @@ public class PlayerController : MonoBehaviour
     private void OnMove(InputAction.CallbackContext context)
     {
         //move = context.ReadValue<Vector2>();
-    }
-
-    public GameObject GetGroundObject()
-    {
-        return groundObject;
     }
 }
