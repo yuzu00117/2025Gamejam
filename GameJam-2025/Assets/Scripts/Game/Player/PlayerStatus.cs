@@ -11,12 +11,13 @@ public class PlayerStatus : MonoBehaviour
         Dead,
     }
 
+
     public enum Ability
     {
         None,
-        Skip,           // ƒXƒLƒbƒvŒø‰Ê
-        Rewind,         // Šª‚«–ß‚µŒø‰Ê
-        Pause,          // ˆê’â~Œø‰Ê
+        Skip,           // ã‚¹ã‚­ãƒƒãƒ—åŠ¹æœ
+        Rewind,         // å·»ãæˆ»ã—åŠ¹æœ
+        Pause,          // ä¸€æ™‚åœæ­¢åŠ¹æœ
     }
 
     [SerializeField] private Ability ability = Ability.Skip;
@@ -45,17 +46,20 @@ public class PlayerStatus : MonoBehaviour
         health = maxHealth;
         hearts = new UIHeart[maxHealth];
 
-        // ƒn[ƒg‚Ì”‚¾‚¯UIHeart‚ğ¶¬
+        // ãƒãƒ¼ãƒˆã®æ•°ã ã‘UIHeartã‚’ç”Ÿæˆ
         for (int i = 0; i < maxHealth; i++)
         {
             hearts[i] = heartUIParent.GetChild(i).GetComponent<UIHeart>();
         }
 
+
+
+
         pop = heartUIParent.GetComponent<UIPop>();
 
         playerAttack = GetComponent<PlayerAttack>();
 
-        // ƒvƒŒƒCƒ„[‚Ì“ü—ÍƒAƒNƒVƒ‡ƒ“‚Ì‰Šú‰»ˆ—
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–å‡¦ç†
         inputAction = GetComponent<PlayerInputAction>();
         inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
         inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
@@ -78,8 +82,12 @@ public class PlayerStatus : MonoBehaviour
         if (health <= 0)
         {
             health = 0;
+
+
             isAlive = false;
             GameManager.instance.GameOver();
+
+
         }
 
         for (int i = 0; i < health; i++)
@@ -148,7 +156,7 @@ public class PlayerStatus : MonoBehaviour
     {
         if (other.CompareTag("EnemyAttack"))
         {
-            // ƒvƒŒƒCƒ„[‚ªUŒ‚’†‚È‚çƒ_ƒ[ƒW‚ğ–³Œø‰»
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
             if (playerAttack != null && playerAttack.IsAttacking())
             {
                 return;
@@ -157,6 +165,7 @@ public class PlayerStatus : MonoBehaviour
             AddDamage(1);
         }
     }
+
 }
 
 

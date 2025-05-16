@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Debug/Ryuu.unity
     guid: 0371c98429ac35c44b4ce21e9fc11758
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 9a83a1a8345c2244abfa55b163459f4b
   - enabled: 0
