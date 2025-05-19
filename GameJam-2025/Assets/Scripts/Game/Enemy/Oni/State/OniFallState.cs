@@ -15,9 +15,10 @@ public class OniFallState : OniStateBase
     protected override void FixedUpdate()
     {
         Vector3 toPlayer = player.position - transform.position;
+        float xDir = toPlayer.x < 0 ? -1 : 1;
 
         // エネミーがプレイヤーよりも上か
-        if(-toPlayer.y < 0) {
+        if (-toPlayer.y < 0) {
             ChangeState(new OniChaseState());
             return;
         }
@@ -31,8 +32,17 @@ public class OniFallState : OniStateBase
         //    rb.linearVelocity = agent.velocity;
         //}
 
+        const float attackFov = 45.0f; // 攻撃の視野角
+        float besideDot = Vector2.Dot(Vector2.right * xDir, toPlayer.normalized);
+        bool isBeside = Mathf.Abs(besideDot) > Mathf.Cos(Mathf.Deg2Rad * attackFov * 0.5f);
+
+        if (isBeside) {
+            ChangeState(new OniAttackState());
+            return;
+        }
+
         //// 目標を設定
-        if(oni.isOnGround) agent.SetDestination(player.position);
+        if (oni.isOnGround) agent.SetDestination(player.position);
 
         //previouslyOnGround = oni.isOnGround;
     }

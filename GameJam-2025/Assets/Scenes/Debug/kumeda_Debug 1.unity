@@ -35269,8 +35269,22 @@ MonoBehaviour:
     - 0
     - 0
     - 0
-  _cueName: 
-  _cueSheet: 
+  _cueName: ken
+  _cueSheet: CueSheet_1
+--- !u!114 &1777605447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995628060}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a53b064eb06f5042a7c2e93a537bc2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cueSheetName: CueSheet_1
+  attackCueName: ken
 --- !u!1 &1782286174
 GameObject:
   m_ObjectHideFlags: 0
@@ -35439,6 +35453,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
+  cueSheetName: CueSheet_1
+  attackCueName: ken
   sharedMash: {fileID: 0}
 --- !u!54 &1791175830
 Rigidbody:
@@ -37096,12 +37112,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playOnStart: 1
+  _playOnStart: 0
   _regionOnStart: {fileID: 0}
   _listenerOnStart: {fileID: 0}
   _use3dPositioning: 1
   _freezeOrientation: 0
-  _loop: 1
+  _loop: 0
   _volume: 1
   _pitch: 0
   _androidUseLowLatencyVoicePool: 0
@@ -41069,6 +41085,7 @@ GameObject:
   - component: {fileID: 2119373174}
   - component: {fileID: 2119373179}
   - component: {fileID: 2119373181}
+  - component: {fileID: 2119373182}
   m_Layer: 7
   m_Name: TestObject
   m_TagString: Enemy
@@ -41230,6 +41247,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
+  cueSheetName: CueSheet_1
+  attackCueName: ken
   sharedMash: {fileID: 0}
   maxSpeed: 3
   moveAttenuation: 0.5
@@ -41240,6 +41259,39 @@ MonoBehaviour:
   attackDuration: 0.5
   bulletObject: {fileID: 1201144104966343323, guid: 8ae16f820095d9248b83b5607494c596, type: 3}
   muzzle: {fileID: 1947991550}
+--- !u!114 &2119373182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119373172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: ken
+  _cueSheet: CueSheet_1
 --- !u!1 &2121420915
 GameObject:
   m_ObjectHideFlags: 0
@@ -42536,6 +42588,7 @@ GameObject:
   - component: {fileID: 5313496072616479817}
   - component: {fileID: 5313496072616479816}
   - component: {fileID: 5313496072616479815}
+  - component: {fileID: 5313496072616479819}
   m_Layer: 7
   m_Name: Ch33_nonPBR@Zombie Idle
   m_TagString: Enemy
@@ -44057,6 +44110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
+  cueSheetName: CueSheet_1
+  attackCueName: ken
   sharedMash: {fileID: 0}
 --- !u!136 &5313496072616479817
 CapsuleCollider:
@@ -44108,6 +44163,39 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 120
   m_CollisionDetection: 0
+--- !u!114 &5313496072616479819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447530142282845318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: ken
+  _cueSheet: CueSheet_1
 --- !u!1001 &5314990330495390272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44324,6 +44412,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1777605446}
+    - targetCorrespondingSourceObject: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1777605447}
   m_SourcePrefab: {fileID: 100100000, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
 --- !u!1 &5633620768229618086
 GameObject:

@@ -1,10 +1,16 @@
 using UnityEngine;
 
+using CriWare; // CRIWAREåå‰ç©ºé–“
+
 public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
     public ScoreInfo scoreInfo;
     PlayerStatus player;
+
+    public string cueSheetName = "CueSheet_1"; // è‡ªåˆ†ã®CueSheetå
+    public string attackCueName = "ken";  // æ”»æ’ƒæ™‚ã®SEå
+
 
     private float health;
     [SerializeField] protected Mesh sharedMash;
@@ -23,10 +29,10 @@ public abstract class EnemyBasic : MonoBehaviour
         Move();
     }
 
-    // ”h¶ƒNƒ‰ƒX‚ÉˆÚ“®ˆ—‚ğ”C‚¹‚éi’ŠÛƒƒ\ƒbƒhj
+    // æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã«ç§»å‹•å‡¦ç†ã‚’ä»»ã›ã‚‹ï¼ˆæŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰ï¼‰
     protected abstract void Move();
 
-    // “G‚ªíœ‚³‚ê‚é’¼‘O‚Ìˆ—i•K—v‚È‚ç”h¶ƒNƒ‰ƒX‚ÅƒI[ƒo[ƒ‰ƒCƒhj
+    // æ•µãŒå‰Šé™¤ã•ã‚Œã‚‹ç›´å‰ã®å‡¦ç†ï¼ˆå¿…è¦ãªã‚‰æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§ã‚ªãƒ¼ãƒãƒ¼ãƒ©ã‚¤ãƒ‰ï¼‰
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
@@ -37,13 +43,33 @@ public abstract class EnemyBasic : MonoBehaviour
             player.AddHealth(status.healPlayer);
         }
         
-        // EnemyDestroyNotifier‚ªƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚ê‚Î’Ê’m
-        // ƒGƒlƒ~[‚ªDestroy‚³‚ê‚½‚±‚Æ‚ğ’Ê’m‚·‚é•â•ƒRƒ“ƒ|[ƒlƒ“ƒgB
-        // ƒXƒ|ƒi[‚ªƒGƒlƒ~[‚ÌÁ–Å‚ğŒŸ’m‚·‚é‚½‚ß‚É—˜—pB
+        // EnemyDestroyNotifierï¿½ï¿½ï¿½Aï¿½^ï¿½bï¿½`ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½Î’Ê’m
+        // ï¿½Gï¿½lï¿½~ï¿½[ï¿½ï¿½Destroyï¿½ï¿½ï¿½ê‚½ï¿½ï¿½ï¿½Æ‚ï¿½Ê’mï¿½ï¿½ï¿½ï¿½â•ï¿½Rï¿½ï¿½ï¿½|ï¿½[ï¿½lï¿½ï¿½ï¿½gï¿½B
+        // ï¿½Xï¿½|ï¿½iï¿½[ï¿½ï¿½ï¿½Gï¿½lï¿½~ï¿½[ï¿½Ìï¿½ï¿½Å‚ï¿½ï¿½ï¿½ï¿½mï¿½ï¿½ï¿½é‚½ï¿½ß‚É—ï¿½ï¿½pï¿½B
         var notifier = GetComponent<EnemyDestroyNotifier>();
         if (notifier != null)
         {
             notifier.OnDestroyed?.Invoke();
+        }
+        
+        AttackSE();
+
+            void AttackSE()
+        {
+            // æ”»æ’ƒå‡¦ç†ï¼ˆã“ã“ã«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿãªã©ã‚’å…¥ã‚Œã‚‹ï¼‰
+            Debug.Log("Player Attack!");
+
+            // æ”»æ’ƒéŸ³ã‚’CRI Atomã§å†ç”Ÿ
+            CriAtomSource atomSource = GetComponent<CriAtomSource>();
+            if (atomSource != null)
+            {
+                atomSource.cueSheet = cueSheetName;
+                atomSource.Play(attackCueName);
+            }
+            else
+            {
+                Debug.LogWarning("CriAtomSourceãŒã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
+            }
         }
     }
 
@@ -75,7 +101,7 @@ public abstract class EnemyBasic : MonoBehaviour
 
         return sharedMash;
     }
-
+    
     public PlayerStatus GetPlayerStatus()
     {
         return player;

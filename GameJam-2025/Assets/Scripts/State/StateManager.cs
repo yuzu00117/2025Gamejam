@@ -58,6 +58,50 @@ public class StateManager
     }
 
     /// <summary>
+    /// トリガーに入ったときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="other">ぶつかったときのコライダー</param>
+    public void OnTriggerEnter(Collider other)
+        => currentState?.OnTriggerEnter(other);
+
+    /// <summary>
+    /// トリガーに入ってるときに呼び出されるメソッドです。
+    /// </summary>
+    /// <param name="other">ぶつかったときのコライダー</param>
+    public void OnTriggerStay(Collider other)
+        => currentState?.OnTriggerStay(other);
+
+    /// <summary>
+    /// トリガーから出たときに呼ばれるメソッドです。
+    /// <paramref name="other"/>ぶつかったときのコライダー</param>
+    public void OnTriggerExit(Collider other)
+        => currentState?.OnTriggerExit(other);
+
+    /// <summary>
+    /// コライダーに衝突したときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    public void OnCollisionEnter(Collision collision)
+        => currentState?.OnCollisionEnter(collision);
+
+    /// <summary>
+    /// コライダーに衝突しているときに呼び出されるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    public void OnCollisionStay(Collision collision)
+        => currentState?.OnCollisionStay(collision);
+
+    /// <summary>
+    /// コライダーから出たときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    public void OnCollisionExit(Collision collision)
+        => currentState?.OnCollisionExit(collision);
+
+    public void UpdateWindow()
+        => currentState?.UpdateWindow();
+
+    /// <summary>
     /// ステートを変更します
     /// </summary>
     /// <param name="newState">次に移るステート</param>
