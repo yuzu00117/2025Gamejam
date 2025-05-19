@@ -47,7 +47,7 @@ public class PlayerAttack : MonoBehaviour
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
         playerStatus = GetComponent<PlayerStatus>();
-
+       
         inputActions.Player.Look.performed += OnMoveDirection;
 
         inputActions.Player.StartCharge.performed += (context) => { isCharging = true; };
@@ -91,6 +91,8 @@ public class PlayerAttack : MonoBehaviour
             {
                 isAttacking = false;
             }
+
+            
         }
         else
         {
@@ -176,8 +178,6 @@ public class PlayerAttack : MonoBehaviour
 
         // アニメーションの再生時間を設定
         animator.SetFloat("AttackPer", Mathf.Clamp01(endVelocity / velocity.magnitude - 0.3f));
-
-
 
         // 減速
         velocity *= damping;
