@@ -1,10 +1,16 @@
 using UnityEngine;
 
+using CriWare; // CRIWAREåå‰ç©ºé–“
+
 public abstract class EnemyBasic : MonoBehaviour
 {
     public EnemyStatus status;
     public ScoreInfo scoreInfo;
     PlayerStatus player;
+
+    public string cueSheetName = "CueSheet_1"; // è‡ªåˆ†ã®CueSheetå
+    public string attackCueName = "ken";  // æ”»æ’ƒæ™‚ã®SEå
+
 
     private float health;
     [SerializeField] protected Mesh sharedMash;
@@ -23,10 +29,10 @@ public abstract class EnemyBasic : MonoBehaviour
         Move();
     }
 
-    // ”h¶ƒNƒ‰ƒX‚ÉˆÚ“®ˆ—‚ğ”C‚¹‚éi’ŠÛƒƒ\ƒbƒhj
+    // æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã«ç§»å‹•å‡¦ç†ã‚’ä»»ã›ã‚‹ï¼ˆæŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰ï¼‰
     protected abstract void Move();
 
-    // “G‚ªíœ‚³‚ê‚é’¼‘O‚Ìˆ—i•K—v‚È‚ç”h¶ƒNƒ‰ƒX‚ÅƒI[ƒo[ƒ‰ƒCƒhj
+    // æ•µãŒå‰Šé™¤ã•ã‚Œã‚‹ç›´å‰ã®å‡¦ç†ï¼ˆå¿…è¦ãªã‚‰æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§ã‚ªãƒ¼ãƒãƒ¼ãƒ©ã‚¤ãƒ‰ï¼‰
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
@@ -35,6 +41,28 @@ public abstract class EnemyBasic : MonoBehaviour
         if (player != null) {
             player.AddHealth(status.healPlayer);
         }
+
+        
+        AttackSE();
+
+            void AttackSE()
+        {
+            // æ”»æ’ƒå‡¦ç†ï¼ˆã“ã“ã«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿãªã©ã‚’å…¥ã‚Œã‚‹ï¼‰
+            Debug.Log("Player Attack!");
+
+            // æ”»æ’ƒéŸ³ã‚’CRI Atomã§å†ç”Ÿ
+            CriAtomSource atomSource = GetComponent<CriAtomSource>();
+            if (atomSource != null)
+            {
+                atomSource.cueSheet = cueSheetName;
+                atomSource.Play(attackCueName);
+            }
+            else
+            {
+                Debug.LogWarning("CriAtomSourceãŒã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
+            }
+        }
+        
     }
 
 
@@ -61,5 +89,10 @@ public abstract class EnemyBasic : MonoBehaviour
         }
 
         return sharedMash;
+    }
+    
+    public PlayerStatus GetPlayerStatus()
+    {
+        return player;
     }
 }

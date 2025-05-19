@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
     public Vector2 direction { get; private set; } = Vector2.right;
     public bool canControll = true;
 
+    private Vector3 KnockBack;
     private Vector2 move;
     private bool isJumping;
     private bool isOnGround = true;
@@ -88,7 +89,15 @@ public class PlayerController : MonoBehaviour
 
         model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? -90.0f : 90.0f, 0.0f);
 
-        rb.linearVelocity = movement + atkVel;
+        rb.linearVelocity = movement + atkVel + KnockBack;//ノックバックベロシティを０
+        KnockBack *= 0.9f;
+    }
+
+
+
+    public void KnokBack(Vector3 KnockBack)
+    {
+                this.KnockBack += KnockBack;
     }
 
     private void Ground()
