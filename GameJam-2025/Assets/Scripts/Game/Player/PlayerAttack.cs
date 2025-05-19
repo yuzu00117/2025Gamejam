@@ -16,6 +16,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject attackObj;
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
+    [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -69,6 +70,9 @@ public class PlayerAttack : MonoBehaviour
 
             chargePer = chargeTime / maxChargeTime;
 
+            // チャージ毎に0.5倍速を目標にTimeScaleを設定
+            Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
+            Time.fixedDeltaTime = Time.timeScale * 0.02f;
         }
         else if (!isAttacking)
         {
@@ -93,9 +97,17 @@ public class PlayerAttack : MonoBehaviour
             }
 
             
-        }
-        else
-        {
+        } else {
+            float velPer = GetEndVelocity() / GetVelocity().magnitude;
+            velPer = Mathf.Clamp01(velPer - 0.3f);
+
+            Time.timeScale = 1.0f;
+            Time.fixedDeltaTime = Time.timeScale * 0.02f;
+
+            // チャージ毎に0.5倍速を目標にTimeScaleを設定
+            //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
+            //Time.fixedDeltaTime = Time.timeScale * 0.02f;
+
             //afterImageTime += Time.deltaTime;
 
             //// 一定時間ごとに残像を生成
