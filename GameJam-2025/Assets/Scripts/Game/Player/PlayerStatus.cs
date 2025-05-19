@@ -11,34 +11,27 @@ public class PlayerStatus : MonoBehaviour
         Dead,
     }
 
-
     public enum Ability
     {
         None,
-        Skip,           // ã‚¹ã‚­ãƒƒãƒ—åŠ¹æœ
-        Rewind,         // å·»ãæˆ»ã—åŠ¹æœ
-        Pause,          // ä¸€æ™‚åœæ­¢åŠ¹æœ
+        Skip,           // ƒXƒLƒbƒvŒø‰Ê
+        Rewind,         // Šª‚«–ß‚µŒø‰Ê
+        Pause,          // ˆê’â~Œø‰Ê
     }
+
+    [Tooltip("‚P•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê‚ğ‘‚¢‚Ä‚ËI")]
+    [SerializeField] private float damagePerSecond = 1.0f; // 1•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê
 
     [SerializeField] private Ability ability = Ability.Skip;
 
     [SerializeField] private Transform heartUIParent;
-    [SerializeField] private int maxHealth = 3;
     [SerializeField] private UIShake shake;
     [SerializeField] private float uiDuration = 0.5f;
     [SerializeField] private float uiMagnitude = 0.1f;
     [SerializeField] private float uiVibration = 0.1f;
-    [SerializeField] private float uiPopTime = 0.5f;
 
-    private PlayerController pc;
-    private UIPop pop;
-
-    //æ–°è¿½åŠ 
-    [SerializeField] private GameOverManager gom;
-    /////////////////////////////////////////////////////
-
-    private int health = 3;
-    private UIHeart[] hearts;
+    private float health = 10.0f;
+    public  float maxHealth = 10.0f;
 
     private bool isAlive = true;
 
@@ -49,25 +42,10 @@ public class PlayerStatus : MonoBehaviour
     void Start()
     {
         health = maxHealth;
-        hearts = new UIHeart[maxHealth];
-        //æ–°è¿½åŠ 
-        if (gom == null)
-            gom = FindObjectOfType<GameOverManager>();
-        //////////////////////////////////////////////////////////////////////////////////////////////////////////
-        // ãƒãƒ¼ãƒˆã®æ•°ã ã‘UIHeartã‚’ç”Ÿæˆ
-        for (int i = 0; i < maxHealth; i++)
-        {
-            hearts[i] = heartUIParent.GetChild(i).GetComponent<UIHeart>();
-        }
-
-        pc = GetComponent<PlayerController>();
-
-
-        pop = heartUIParent.GetComponent<UIPop>();
 
         playerAttack = GetComponent<PlayerAttack>();
 
-        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–å‡¦ç†
+        // ƒvƒŒƒCƒ„[‚Ì“ü—ÍƒAƒNƒVƒ‡ƒ“‚Ì‰Šú‰»ˆ—
         inputAction = GetComponent<PlayerInputAction>();
         inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
         inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
@@ -77,36 +55,24 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        for (int i = 0; i < maxHealth; i++)
-        {
-            hearts[i].SetColor(GetAbilityColor());
-        }
+        AddDamage(damagePerSecond * Time.deltaTime);
     }
 
-    public void AddDamage(int damage)
+    public void AddDamage(float damage)
     {
+        health -= damage;
 
-        Debug.Log($"ğŸ¾ AddDamage å‰ health={health}");
-        health = Mathf.Max(health - damage, 0);
-        Debug.Log($"ğŸ¾ AddDamage å health={health}");
-
-        //UIè¿½åŠ ãƒãƒ¼ãƒ‰
-        for (int i = 0; i < maxHealth; i++)
-            hearts[i].SetFull(i < health);
-        shake.StartShake(uiDuration, uiMagnitude, uiVibration);
-        if (health == 0 && isAlive)
+        if (health <= 0)
         {
-            Debug.Log("ğŸ¾ health=0ï¼Œè°ƒç”¨ ShowGameOver");
-            isAlive = false;              // å…ˆå…³æ ‡å¿—ï¼Œé˜²æ­¢é‡å¤è¿›æ¥
-            if (pc != null) pc.canControll = false;
-            gom.ShowGameOver();           // åªè°ƒç”¨è¿™ä¸€ä¸ª
+            health = 0;
+            isAlive = false;
+            GameManager.instance.GameOver();
         }
 
+        // shake.StartShake(uiDuration, uiMagnitude, uiVibration);
     }
 
-
-
-    public void AddHealth(int health)
+    public void AddHealth(float health)
     {
         this.health += health;
 
@@ -114,18 +80,6 @@ public class PlayerStatus : MonoBehaviour
         {
             this.health = maxHealth;
         }
-
-        for (int i = 0; i < this.health; i++)
-        {
-            hearts[i].SetFull(true);
-        }
-
-        for (int i = this.health; i < maxHealth; i++)
-        {
-            hearts[i].SetFull(false);
-        }
-
-        pop.StartPop(uiPopTime);
     }
 
     public Ability GetAbility()
@@ -155,31 +109,24 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
-    //private void OnTriggerEnter(Collider other)
-    //{
-    //    if (other.CompareTag("EnemyAttack"))
-    //    {
-    //        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
-    //        if (playerAttack != null && playerAttack.IsAttacking())
-    //        {
-    //            return;
-    //        }
-
-    //        AddDamage(1);
-    //    }
-    //}
-    //æ–°è¿½åŠ 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"ğŸ¾ ç¢°æ’åˆ° {other.name} (tag={other.tag})");
         if (other.CompareTag("EnemyAttack"))
         {
-            Debug.Log("ğŸ¾ è°ƒç”¨ AddDamage");
+            // ƒvƒŒƒCƒ„[‚ªUŒ‚’†‚È‚çƒ_ƒ[ƒW‚ğ–³Œø‰»
+            if (playerAttack != null && playerAttack.IsAttacking())
+            {
+                return;
+            }
+
             AddDamage(1);
         }
     }
 
-    //////////////////////////////////////////////////////
+    public float GetHealth()
+    {
+        return health;
+    }
 }
 
 

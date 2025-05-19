@@ -1,9 +1,12 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    public List<Vector3> attackPoints = new List<Vector3>();
+
     [SerializeField] private Animator animator;
     [SerializeField] private float maxSpeed = 10.0f;
     [SerializeField] private float damping = 0.9f;
@@ -13,6 +16,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject attackObj;
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
+    [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -32,8 +36,11 @@ public class PlayerAttack : MonoBehaviour
 
     private float afterImageTime = 0.0f;
 
-    Vector2 direction = new Vector3(1.0f, 0.0f, 0.0f);
-    Vector3 velocity = Vector3.zero;
+    private Vector2 direction = new Vector3(1.0f, 0.0f, 0.0f);
+    private Vector3 velocity = Vector3.zero;
+
+    private Vector3 lastAfterImagePos = Vector3.zero;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,7 +48,7 @@ public class PlayerAttack : MonoBehaviour
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
         playerStatus = GetComponent<PlayerStatus>();
-
+       
         inputActions.Player.Look.performed += OnMoveDirection;
 
         inputActions.Player.StartCharge.performed += (context) => { isCharging = true; };
@@ -63,10 +70,12 @@ public class PlayerAttack : MonoBehaviour
 
             chargePer = chargeTime / maxChargeTime;
 
+            // チャージ毎に0.5倍速を目標にTimeScaleを設定
+            Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
+            Time.fixedDeltaTime = Time.timeScale * 0.02f;
         }
         else if (!isAttacking)
         {
-
             if (chargeTime > maxChargeTime)
             {
                 chargeTime = maxChargeTime;
@@ -86,26 +95,42 @@ public class PlayerAttack : MonoBehaviour
             {
                 isAttacking = false;
             }
-        }
-        else
-        {
-            afterImageTime += Time.deltaTime;
 
-            // 一定時間ごとに残像を生成
-            if (afterImageTime >= afterImageInterval)
-            {
-                //GameObject afterImage = Instantiate(afterImageObj, transform.position, transform.rotation);
-                //afterImage.GetComponent<MeshFilter>().mesh = GetComponent<MeshFilter>().mesh;
+            
+        } else {
+            float velPer = GetEndVelocity() / GetVelocity().magnitude;
+            velPer = Mathf.Clamp01(velPer - 0.3f);
 
-                //// 残像の色を設定
-                //MeshRenderer meshRenderer = afterImage.GetComponent<MeshRenderer>();
-                //meshRenderer.material.color = playerStatus.GetAbilityColor();
-                //meshRenderer.material.SetColor("_EmissionColor", playerStatus.GetAbilityColor());
+            Time.timeScale = 1.0f;
+            Time.fixedDeltaTime = Time.timeScale * 0.02f;
 
-                boneAfterImage.Create();
+            // チャージ毎に0.5倍速を目標にTimeScaleを設定
+            //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
+            //Time.fixedDeltaTime = Time.timeScale * 0.02f;
 
-                afterImageTime = 0.0f;
-            }
+            //afterImageTime += Time.deltaTime;
+
+            //// 一定時間ごとに残像を生成
+            //if (afterImageTime >= afterImageInterval)
+            //{
+            //    // 残像を生成
+            //    boneAfterImage.Create();
+
+            //    afterImageTime = 0.0f;
+            //}
+
+
+            // 残像生成処理を一時的に無効化中
+            // 居合エフェクトの作成の関係上、残像が邪魔になるため
+
+            // Vector3 afterDir = transform.position - lastAfterImagePos;
+
+            // // 一定距離ごとに残像を生成
+            // if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
+            //     // 残像を生成
+            //     boneAfterImage.Create();
+            //     lastAfterImagePos = transform.position;
+            // }
         }
 
         animator.SetBool("IsAttack", isAttacking);
@@ -131,12 +156,22 @@ public class PlayerAttack : MonoBehaviour
             // 攻撃判定を有効化
             attackObj.SetActive(true);
 
+            attackPoints.Add(transform.position);
+
         }
         else if (velocity.magnitude <= endVelocity && isAttacking)
         {
             controller.canControll = true;
             isAttacking = false;
             chargePer = 0.0f;
+
+            // デバッグ用
+            //foreach(var point in attackPoints)
+            //{
+            //    Debug.Log(point);
+            //}
+
+            attackPoints.Clear();
 
             // スピードを方向に合わせて設定
             velocity = direction * velocity.magnitude;
@@ -148,6 +183,10 @@ public class PlayerAttack : MonoBehaviour
             // 攻撃判定を無効化
             attackObj.SetActive(false);
         }
+        else if (isAttacking)
+        {
+            attackPoints.Add(transform.position);
+        }
 
         // アニメーションの再生時間を設定
         animator.SetFloat("AttackPer", Mathf.Clamp01(endVelocity / velocity.magnitude - 0.3f));
@@ -155,7 +194,8 @@ public class PlayerAttack : MonoBehaviour
         // 減速
         velocity *= damping;
 
-        if(velocity.magnitude <= endVelocity) {
+        if (velocity.magnitude <= endVelocity)
+        {
             velocity = Vector3.zero;
         }
 

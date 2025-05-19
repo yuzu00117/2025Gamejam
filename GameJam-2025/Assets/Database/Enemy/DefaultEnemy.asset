@@ -22,3 +22,5 @@ MonoBehaviour:
   attackKnockback: 3
   attackKnockbackTime: 3
   score: 10
+  healPlayer: 10
+  lineMaterial: {fileID: 2100000, guid: 0a138576046de614e894501a2894d377, type: 2}
