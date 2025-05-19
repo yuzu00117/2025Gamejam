@@ -108,14 +108,17 @@ public class PlayerAttack : MonoBehaviour
             //}
 
 
-            Vector3 afterDir = transform.position - lastAfterImagePos;
+            // 残像生成処理を一時的に無効化中
+            // 居合エフェクトの作成の関係上、残像が邪魔になるため
 
-            // 一定距離ごとに残像を生成
-            if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
-                // 残像を生成
-                boneAfterImage.Create();
-                lastAfterImagePos = transform.position;
-            }
+            // Vector3 afterDir = transform.position - lastAfterImagePos;
+
+            // // 一定距離ごとに残像を生成
+            // if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
+            //     // 残像を生成
+            //     boneAfterImage.Create();
+            //     lastAfterImagePos = transform.position;
+            // }
         }
 
         animator.SetBool("IsAttack", isAttacking);
@@ -179,7 +182,8 @@ public class PlayerAttack : MonoBehaviour
         // 減速
         velocity *= damping;
 
-        if(velocity.magnitude <= endVelocity) {
+        if (velocity.magnitude <= endVelocity)
+        {
             velocity = Vector3.zero;
         }
 

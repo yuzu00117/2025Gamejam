@@ -1,6 +1,6 @@
 using UnityEngine;
 
-using CriWare; // CRIWARE–¼‘O‹óŠÔ
+using CriWare; // CRIWAREåå‰ç©ºé–“
 
 public abstract class EnemyBasic : MonoBehaviour
 {
@@ -8,8 +8,8 @@ public abstract class EnemyBasic : MonoBehaviour
     public ScoreInfo scoreInfo;
     PlayerStatus player;
 
-    public string cueSheetName = "CueSheet_1"; // ©•ª‚ÌCueSheet–¼
-    public string attackCueName = "ken";  // UŒ‚‚ÌSE–¼
+    public string cueSheetName = "CueSheet_1"; // è‡ªåˆ†ã®CueSheetå
+    public string attackCueName = "ken";  // æ”»æ’ƒæ™‚ã®SEå
 
 
     private float health;
@@ -29,10 +29,10 @@ public abstract class EnemyBasic : MonoBehaviour
         Move();
     }
 
-    // ”h¶ƒNƒ‰ƒX‚ÉˆÚ“®ˆ—‚ğ”C‚¹‚éi’ŠÛƒƒ\ƒbƒhj
+    // æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã«ç§»å‹•å‡¦ç†ã‚’ä»»ã›ã‚‹ï¼ˆæŠ½è±¡ãƒ¡ã‚½ãƒƒãƒ‰ï¼‰
     protected abstract void Move();
 
-    // “G‚ªíœ‚³‚ê‚é’¼‘O‚Ìˆ—i•K—v‚È‚ç”h¶ƒNƒ‰ƒX‚ÅƒI[ƒo[ƒ‰ƒCƒhj
+    // æ•µãŒå‰Šé™¤ã•ã‚Œã‚‹ç›´å‰ã®å‡¦ç†ï¼ˆå¿…è¦ãªã‚‰æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§ã‚ªãƒ¼ãƒãƒ¼ãƒ©ã‚¤ãƒ‰ï¼‰
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
@@ -47,10 +47,10 @@ public abstract class EnemyBasic : MonoBehaviour
 
             void AttackSE()
         {
-            // UŒ‚ˆ—i‚±‚±‚ÉƒAƒjƒ[ƒVƒ‡ƒ“Ä¶‚È‚Ç‚ğ“ü‚ê‚éj
+            // æ”»æ’ƒå‡¦ç†ï¼ˆã“ã“ã«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿãªã©ã‚’å…¥ã‚Œã‚‹ï¼‰
             Debug.Log("Player Attack!");
 
-            // UŒ‚‰¹‚ğCRI Atom‚ÅÄ¶
+            // æ”»æ’ƒéŸ³ã‚’CRI Atomã§å†ç”Ÿ
             CriAtomSource atomSource = GetComponent<CriAtomSource>();
             if (atomSource != null)
             {
@@ -59,7 +59,7 @@ public abstract class EnemyBasic : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("CriAtomSource‚ªƒAƒ^ƒbƒ`‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
+                Debug.LogWarning("CriAtomSourceãŒã‚¢ã‚¿ãƒƒãƒã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
             }
         }
         
@@ -90,5 +90,9 @@ public abstract class EnemyBasic : MonoBehaviour
 
         return sharedMash;
     }
-
+    
+    public PlayerStatus GetPlayerStatus()
+    {
+        return player;
+    }
 }
