@@ -6,12 +6,21 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Game.unity
+    guid: b44d2e0f82627ca43b5c793fd21e6efa
+  - enabled: 1
+    path: Assets/Scenes/Debug/Ryuu.unity
+    guid: 0371c98429ac35c44b4ce21e9fc11758
+  - enabled: 0
+    path: Assets/Scenes/EndlessScreen.unity
+    guid: 9be198a6fd40bb541b8615be370fdd11
+  - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 9a83a1a8345c2244abfa55b163459f4b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CopyGameHamada.unity
     guid: 7647e973707e1d94f86a447f062ab7f6
   m_configObjects:
