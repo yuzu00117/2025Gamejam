@@ -30,7 +30,12 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private float uiVibration = 0.1f;
     [SerializeField] private float uiPopTime = 0.5f;
 
+    private PlayerController pc;
     private UIPop pop;
+
+    //新追加
+    [SerializeField] private GameOverManager gom;
+    /////////////////////////////////////////////////////
 
     private int health = 3;
     private UIHeart[] hearts;
@@ -45,14 +50,17 @@ public class PlayerStatus : MonoBehaviour
     {
         health = maxHealth;
         hearts = new UIHeart[maxHealth];
-
+        //新追加
+        if (gom == null)
+            gom = FindObjectOfType<GameOverManager>();
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////
         // ハートの数だけUIHeartを生成
         for (int i = 0; i < maxHealth; i++)
         {
             hearts[i] = heartUIParent.GetChild(i).GetComponent<UIHeart>();
         }
 
-
+        pc = GetComponent<PlayerController>();
 
 
         pop = heartUIParent.GetComponent<UIPop>();
@@ -77,31 +85,26 @@ public class PlayerStatus : MonoBehaviour
 
     public void AddDamage(int damage)
     {
-        health -= damage;
 
-        if (health <= 0)
-        {
-            health = 0;
+        Debug.Log($"🐾 AddDamage 前 health={health}");
+        health = Mathf.Max(health - damage, 0);
+        Debug.Log($"🐾 AddDamage 后 health={health}");
 
-
-            isAlive = false;
-            GameManager.instance.GameOver();
-
-
-        }
-
-        for (int i = 0; i < health; i++)
-        {
-            hearts[i].SetFull(true);
-        }
-
-        for (int i = health; i < maxHealth; i++)
-        {
-            hearts[i].SetFull(false);
-        }
-
+        //UI追加ハード
+        for (int i = 0; i < maxHealth; i++)
+            hearts[i].SetFull(i < health);
         shake.StartShake(uiDuration, uiMagnitude, uiVibration);
+        if (health == 0 && isAlive)
+        {
+            Debug.Log("🐾 health=0，调用 ShowGameOver");
+            isAlive = false;              // 先关标志，防止重复进来
+            if (pc != null) pc.canControll = false;
+            gom.ShowGameOver();           // 只调用这一个
+        }
+
     }
+
+
 
     public void AddHealth(int health)
     {
@@ -152,20 +155,31 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.CompareTag("EnemyAttack"))
+    //    {
+    //        // プレイヤーが攻撃中ならダメージを無効化
+    //        if (playerAttack != null && playerAttack.IsAttacking())
+    //        {
+    //            return;
+    //        }
+
+    //        AddDamage(1);
+    //    }
+    //}
+    //新追加
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log($"🐾 碰撞到 {other.name} (tag={other.tag})");
         if (other.CompareTag("EnemyAttack"))
         {
-            // プレイヤーが攻撃中ならダメージを無効化
-            if (playerAttack != null && playerAttack.IsAttacking())
-            {
-                return;
-            }
-
+            Debug.Log("🐾 调用 AddDamage");
             AddDamage(1);
         }
     }
 
+    //////////////////////////////////////////////////////
 }
 
 

@@ -9,11 +9,11 @@ EditorBuildSettings:
     path: Assets/Game.unity
     guid: b44d2e0f82627ca43b5c793fd21e6efa
   - enabled: 1
-    path: Assets/Scenes/EndlessScreen.unity
-    guid: 9be198a6fd40bb541b8615be370fdd11
-  - enabled: 1
     path: Assets/Scenes/Debug/Ryuu.unity
     guid: 0371c98429ac35c44b4ce21e9fc11758
+  - enabled: 0
+    path: Assets/Scenes/EndlessScreen.unity
+    guid: 9be198a6fd40bb541b8615be370fdd11
   - enabled: 1
     path: Assets/Scenes/Title.unity
     guid: 9a83a1a8345c2244abfa55b163459f4b
