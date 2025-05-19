@@ -35192,7 +35192,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.1
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: b94f4426505530648bfd48660094d24f, type: 2}
   m_BuildHeightMesh: 0
@@ -35283,8 +35283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a53b064eb06f5042a7c2e93a537bc2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cueSheetName: CueSheet_1
-  attackCueName: ken
 --- !u!1 &1782286174
 GameObject:
   m_ObjectHideFlags: 0
@@ -36961,6 +36959,71 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 833785672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1876890404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1876890406}
+  - component: {fileID: 1876890405}
+  m_Layer: 0
+  m_Name: Attack_Random(CriAtomSource)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1876890405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876890404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: Attack_Random
+  _cueSheet: Attack_Random_01
+--- !u!4 &1876890406
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1876890404}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1888970522
 GameObject:
@@ -41247,8 +41310,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
-  cueSheetName: CueSheet_1
-  attackCueName: ken
+  cueSheetName: Attack_Random_01
+  attackCueName: Attack_Random
   sharedMash: {fileID: 0}
   maxSpeed: 3
   moveAttenuation: 0.5
@@ -41290,8 +41353,8 @@ MonoBehaviour:
     - 0
     - 0
     - 0
-  _cueName: ken
-  _cueSheet: CueSheet_1
+  _cueName: Attack_Random
+  _cueSheet: Attack_Random
 --- !u!1 &2121420915
 GameObject:
   m_ObjectHideFlags: 0
@@ -44865,6 +44928,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: CRI Object
       objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[2].name
+      value: Attack_Random_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[2].acbFile
+      value: Public/GameJam_SE/Public/WorkUnit_0/Attack_Random_01.acb
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45615,3 +45690,4 @@ SceneRoots:
   - {fileID: 1158722839}
   - {fileID: 1914420351}
   - {fileID: 468367888}
+  - {fileID: 1876890406}
