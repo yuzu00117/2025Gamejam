@@ -3,33 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ƒGƒlƒ~[‚ğ©“®“I‚ÉƒXƒ|[ƒ“‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒgB
+/// ã‚¨ãƒãƒŸãƒ¼ã‚’è‡ªå‹•çš„ã«ã‚¹ãƒãƒ¼ãƒ³ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚
 /// </summary>
 /// <remarks>
-/// <para><b>ŠT—v:</b></para>
-/// <para>E3í—Ş‚ÌƒGƒlƒ~[ƒvƒŒƒnƒuiEnemyType1, EnemyType2, EnemyType3j‚ğInspector‚Åw’è‰Â”\B</para>
-/// <para>EƒXƒ|[ƒ“ŠÔŠuAƒXƒ|[ƒ“ˆÊ’u‚ÌƒIƒtƒZƒbƒgAprivate IEnumerator SpawnEnemiesLoop()‚ğİ’è‰Â”\B</para>
-/// <para>EƒXƒ|[ƒ“‚Í¶E’†‰›E‰E‚Ì3‰ÓŠ‚É‡”Ô‚ÉƒGƒlƒ~[‚ğoŒ»‚³‚¹‚éB</para>
-/// <para>EƒXƒ|[ƒ“‚µ‚½ƒGƒlƒ~[‚ª‚·‚×‚Ä“|‚³‚ê‚é‚Ü‚ÅAŸ‚ÌƒGƒlƒ~[‚ÍƒXƒ|[ƒ“‚µ‚È‚¢B</para>
-/// <para>EƒvƒŒƒnƒu‚ª–¢İ’è‚Ìê‡‚ÍŒx‚ğo—ÍB</para>
+/// <para><b>æ¦‚è¦:</b></para>
+/// <para>ãƒ»3ç¨®é¡ã®ã‚¨ãƒãƒŸãƒ¼ãƒ—ãƒ¬ãƒãƒ–ï¼ˆEnemyType1, EnemyType2, EnemyType3ï¼‰ã‚’Inspectorã§æŒ‡å®šå¯èƒ½ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³é–“éš”ã€ã‚¹ãƒãƒ¼ãƒ³ä½ç½®ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã€private IEnumerator SpawnEnemiesLoop()ã‚’è¨­å®šå¯èƒ½ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³æ™‚ã¯å·¦ãƒ»ä¸­å¤®ãƒ»å³ã®3ç®‡æ‰€ã«é †ç•ªã«ã‚¨ãƒãƒŸãƒ¼ã‚’å‡ºç¾ã•ã›ã‚‹ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³ã—ãŸã‚¨ãƒãƒŸãƒ¼ãŒã™ã¹ã¦å€’ã•ã‚Œã‚‹ã¾ã§ã€æ¬¡ã®ã‚¨ãƒãƒŸãƒ¼ã¯ã‚¹ãƒãƒ¼ãƒ³ã—ãªã„ã€‚</para>
+/// <para>ãƒ»ãƒ—ãƒ¬ãƒãƒ–ãŒæœªè¨­å®šã®å ´åˆã¯è­¦å‘Šã‚’å‡ºåŠ›ã€‚</para>
 /// </remarks>
 
 
 public class EnemySpawner : MonoBehaviour
 {
-    [Header("ƒGƒlƒ~[‚ÌƒvƒŒƒnƒu")]
+    [Header("ã‚¨ãƒãƒŸãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–")]
 
-    // ƒXƒ|[ƒ“‚·‚éƒGƒlƒ~[‚ÌƒvƒŒƒnƒu‚ğw’è
+    // ã‚¹ãƒãƒ¼ãƒ³ã™ã‚‹ã‚¨ãƒãƒŸãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–ã‚’æŒ‡å®š
     [SerializeField] private GameObject EnemyType1; 
     [SerializeField] private GameObject EnemyType2; 
     [SerializeField] private GameObject EnemyType3;
 
-    [Header("ƒXƒ|[ƒ“ˆÊ’u‚Ìİ’è")]
-    [SerializeField, Tooltip("ƒXƒ|[ƒ“ƒIƒtƒZƒbƒg‹——£i¶‰Ej")] private float spawnOffsetX = 2.0f; // ¶‰E‚ÌƒXƒ|[ƒ“ƒIƒtƒZƒbƒg‹——£
-    [SerializeField, Tooltip("ŠeƒXƒ|[ƒ“ˆÊ’uŠÔ‚ÌƒfƒBƒŒƒCŠÔi•bj")] private float spawnDelayBetweenPositions = 0.3f; // ŠeƒXƒ|[ƒ“ˆÊ’uŠÔ‚ÌƒfƒBƒŒƒCŠÔ
+    [Header("ã‚¹ãƒãƒ¼ãƒ³ä½ç½®ã®è¨­å®š")]
+    [SerializeField, Tooltip("ã‚¹ãƒãƒ¼ãƒ³ã‚ªãƒ•ã‚»ãƒƒãƒˆè·é›¢ï¼ˆå·¦å³ï¼‰")] private float spawnOffsetX = 2.0f; // å·¦å³ã®ã‚¹ãƒãƒ¼ãƒ³ã‚ªãƒ•ã‚»ãƒƒãƒˆè·é›¢
+    [SerializeField, Tooltip("å„ã‚¹ãƒãƒ¼ãƒ³ä½ç½®é–“ã®ãƒ‡ã‚£ãƒ¬ã‚¤æ™‚é–“ï¼ˆç§’ï¼‰")] private float spawnDelayBetweenPositions = 0.3f; // å„ã‚¹ãƒãƒ¼ãƒ³ä½ç½®é–“ã®ãƒ‡ã‚£ãƒ¬ã‚¤æ™‚é–“
 
-    [Header("ƒXƒ|[ƒ“‰ñ”İ’è")]
-    [SerializeField, Tooltip("ƒXƒ|[ƒ“‚³‚¹‚éÅ‘å‰ñ”i0ˆÈ‰º‚ÍƒXƒ|[ƒ“‚µ‚È‚¢j")]
+    [Header("ã‚¹ãƒãƒ¼ãƒ³å›æ•°è¨­å®š")]
+    [SerializeField, Tooltip("ã‚¹ãƒãƒ¼ãƒ³ã•ã›ã‚‹æœ€å¤§å›æ•°ï¼ˆ0ä»¥ä¸‹ã¯ã‚¹ãƒãƒ¼ãƒ³ã—ãªã„ï¼‰")]
     private int maxSpawnCount = 1;
 
     private int currentSpawnCount = 0;
