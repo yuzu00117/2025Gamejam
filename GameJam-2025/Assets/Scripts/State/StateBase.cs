@@ -40,6 +40,43 @@ public class StateBase
     protected internal virtual void FixedUpdate() { }
 
     /// <summary>
+    /// トリガーに入ったときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="other">ぶつかったときのコライダー</param>
+    protected internal virtual void OnTriggerEnter(Collider other) { }
+
+    /// <summary>
+    /// トリガーに入ってるときに呼び出されるメソッドです。
+    /// </summary>
+    /// <param name="other">ぶつかったときのコライダー</param>
+    protected internal virtual void OnTriggerStay(Collider other) { }
+
+    /// <summary>
+    /// トリガーから出たときに呼ばれるメソッドです。
+    /// <paramref name="other"/>ぶつかったときのコライダー</param>
+    protected internal virtual void OnTriggerExit(Collider other) { }
+
+    /// <summary>
+    /// コライダーに衝突したときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    protected internal virtual void OnCollisionEnter(Collision collision) { }
+
+    /// <summary>
+    /// コライダーに衝突しているときに呼び出されるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    protected internal virtual void OnCollisionStay(Collision collision) { }
+
+    /// <summary>
+    /// コライダーから出たときに呼ばれるメソッドです。
+    /// </summary>
+    /// <param name="collision">ぶつかったときのコライダー</param>
+    protected internal virtual void OnCollisionExit(Collision collision) { }
+
+    protected internal virtual void UpdateWindow() { }
+
+    /// <summary>
     /// ステートが終了する際に呼ばれるメソッドです。
     /// </summary>
     protected internal virtual void Exit()

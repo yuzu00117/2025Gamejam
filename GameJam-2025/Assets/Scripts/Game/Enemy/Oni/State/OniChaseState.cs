@@ -81,9 +81,14 @@ public class OniChaseState : OniStateBase
         #endregion
 
         #region UŒ‚ˆ—
+        const float attackFov = 45.0f; // UŒ‚‚Ì‹–ìŠp
+        float besideDot = Vector2.Dot(Vector2.right * xDir, toPlayer.normalized);
+        bool isBeside = Mathf.Abs(besideDot) > Mathf.Cos(Mathf.Deg2Rad * attackFov * 0.5f);
+
+
         // ƒvƒŒƒCƒ„[‚Æ‚Ì‹——£‚ªUŒ‚”ÍˆÍ‚æ‚è‚à‹ß‚¢
         if (toPlayer.sqrMagnitude <= oni.status.attackRange * oni.status.attackRange && !playerAttack.IsAttacking() && 
-            oni.isOnGround && !isJumping)
+            oni.isOnGround && !isJumping && isBeside)
         {
             ChangeState(new OniAttackState());
             return;

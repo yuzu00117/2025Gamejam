@@ -85,4 +85,14 @@ public class OniEnemy : EnemyBasic
     {
         return rb;
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        stateManager.OnTriggerEnter(other);
+    }
+
+    private void OnGUI()
+    {
+        stateManager.UpdateWindow();
+    }
 }
