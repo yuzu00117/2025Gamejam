@@ -32,15 +32,26 @@ public abstract class EnemyBasic : MonoBehaviour
         GameManager.instance.AddScore(scoreInfo);
 
 
-        if (player != null) {
+        if (player != null)
+        {
             player.AddHealth(status.healPlayer);
+        }
+        
+        // EnemyDestroyNotifierがアタッチされていれば通知
+        // エネミーがDestroyされたことを通知する補助コンポーネント。
+        // スポナーがエネミーの消滅を検知するために利用。
+        var notifier = GetComponent<EnemyDestroyNotifier>();
+        if (notifier != null)
+        {
+            notifier.OnDestroyed?.Invoke();
         }
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Attack") {
+        if (other.tag == "Attack")
+        {
             //AddDamage(status.)
         }
     }
@@ -49,14 +60,16 @@ public abstract class EnemyBasic : MonoBehaviour
     {
         health -= damage;
 
-        if (health <= 0.0f) {
+        if (health <= 0.0f)
+        {
             Destroy(gameObject);
         }
     }
 
     public virtual Mesh GetMesh()
     {
-        if (sharedMash == null) {
+        if (sharedMash == null)
+        {
             sharedMash = GetComponent<MeshFilter>().sharedMesh;
         }
 
