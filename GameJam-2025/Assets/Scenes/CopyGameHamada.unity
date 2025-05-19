@@ -3195,6 +3195,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ResultCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 636273693266384923, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3695459597596617117, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
       propertyPath: m_Pivot.x
       value: 0
