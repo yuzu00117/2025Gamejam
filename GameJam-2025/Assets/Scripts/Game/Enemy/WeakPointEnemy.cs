@@ -61,8 +61,8 @@ public class WeakPointEnemy : MonoBehaviour
 
         // ƒ‰ƒCƒ“ƒŒƒ“ƒ_ƒ‰[‚Ìİ’è
         lineRenderer.positionCount = 2;
-        lineRenderer.startWidth = 0.1f;
-        lineRenderer.endWidth = 0.1f;
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth = lineWidth;
         lineRenderer.startColor = Color.red;
         lineRenderer.endColor = Color.red;
         lineRenderer.useWorldSpace = true;
