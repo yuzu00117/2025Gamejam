@@ -3573,7 +3573,8 @@ MonoBehaviour:
   isOnGround: 0
   slowRange: 8
   currentStateName: 
-  groundRayDistance: 0.5
+  groundRayOffset: {x: 0, y: 0.5, z: 0}
+  groundRayDistance: 0.6
   playerYDiff: 5
   allowance: 2
   maxJumpHeight: 5
@@ -15800,7 +15801,7 @@ MonoBehaviour:
   m_SerializedVersion: 1
   m_AgentTypeID: 0
   m_StartPoint: {x: -0.6044369, y: -1.3512111, z: 0}
-  m_EndPoint: {x: -14.108437, y: 9.03654, z: 0}
+  m_EndPoint: {x: -14.108437, y: 8.6417, z: 0}
   m_StartTransform: {fileID: 0}
   m_EndTransform: {fileID: 0}
   m_Activated: 1
@@ -22523,7 +22524,7 @@ MonoBehaviour:
   m_SerializedVersion: 1
   m_AgentTypeID: 0
   m_StartPoint: {x: 2.1573458, y: -1.3512111, z: 0}
-  m_EndPoint: {x: -3.3441715, y: 15.301385, z: 0}
+  m_EndPoint: {x: -3.3441715, y: 14.727319, z: 0}
   m_StartTransform: {fileID: 0}
   m_EndTransform: {fileID: 0}
   m_Activated: 1
@@ -24855,7 +24856,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_SerializedVersion: 0
   m_AgentTypeID: 0
-  m_CollectObjects: 0
+  m_CollectObjects: 2
   m_Size: {x: 10, y: 10, z: 10}
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
