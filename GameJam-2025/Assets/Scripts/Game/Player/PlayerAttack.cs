@@ -17,6 +17,16 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
     [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
+    [SerializeField] private float Hajikimagnitude = 0.8f;//弾きの入力の強さ
+    //[SerializeField] private Vector2 Hajikimagnitude = new(0.2f, 0.2f);//弾きの入力の強さ
+
+    //弾き処理用
+    private float StartHajikiTime = 0.0f;
+    private float lastHajikiTime = 1000.0f;//弾き入力の間隔時間
+    private bool isHajiki = false;
+    private bool isHajikiActive = false;
+    private bool isHajikiStart = false;
+    private Vector2 HajikiDirection;        //スティックの入力量
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -30,9 +40,12 @@ public class PlayerAttack : MonoBehaviour
     private float chargeTime = 0.0f;
     private float chargePer = 0.0f;
 
+
+    
     private bool isCharging = false;
     private bool isAttacking = false;
     private bool isFirstAttack = false;
+   
 
     private float afterImageTime = 0.0f;
 
@@ -48,13 +61,16 @@ public class PlayerAttack : MonoBehaviour
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
         playerStatus = GetComponent<PlayerStatus>();
-       
+
         inputActions.Player.Look.performed += OnMoveDirection;
+        inputActions.Player.hajikey.performed += OnHajiki;
 
         inputActions.Player.StartCharge.performed += (context) => { isCharging = true; };
         inputActions.Player.StartCharge.canceled += (context) => { isCharging = false; };
+        //inputActions.Player.hajikey.performed += (context) => { isHajiki = true; };
+        //inputActions.Player.hajikey.canceled += (context) => { isHajiki = false; };
 
-        playerLayer = LayerMask.NameToLayer("Player");
+    playerLayer = LayerMask.NameToLayer("Player");
         enemyLayer = LayerMask.NameToLayer("Enemy");
         dashPlatformLayer = LayerMask.NameToLayer("OneWayPlatform"); // 足場ブロックのレイヤー
 
@@ -64,7 +80,7 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isCharging && !isAttacking)
+        if (isCharging && !isAttacking)//押しているときかつ攻撃中ではないとき
         {
             chargeTime += Time.deltaTime;
 
@@ -74,30 +90,8 @@ public class PlayerAttack : MonoBehaviour
             Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
             Time.fixedDeltaTime = Time.timeScale * 0.02f;
         }
-        else if (!isAttacking)
+        else
         {
-            if (chargeTime > maxChargeTime)
-            {
-                chargeTime = maxChargeTime;
-            }
-
-            chargePer = chargeTime / maxChargeTime;
-            chargeTime = 0.0f;
-            afterImageTime = 0.0f;
-
-            // 最低チャージ時間を満たしているか
-            if (chargePer >= needChargePer)
-            {
-                isAttacking = true;
-                isFirstAttack = true;
-            }
-            else
-            {
-                isAttacking = false;
-            }
-
-            
-        } else {
             float velPer = GetEndVelocity() / GetVelocity().magnitude;
             velPer = Mathf.Clamp01(velPer - 0.3f);
 
@@ -131,6 +125,32 @@ public class PlayerAttack : MonoBehaviour
             //     boneAfterImage.Create();
             //     lastAfterImagePos = transform.position;
             // }
+        }
+
+        Hajikijudge();
+
+        if (isHajikiActive)
+        {
+            if (chargeTime > maxChargeTime)
+            {
+                chargeTime = maxChargeTime;
+            }
+
+            chargePer = chargeTime / maxChargeTime;
+            chargeTime = 0.0f;
+            afterImageTime = 0.0f;
+
+            // 最低チャージ時間を満たしているか
+            if (chargePer >= needChargePer)
+            {
+
+                isAttacking = true;
+                isFirstAttack = true;
+            }
+            else
+            {
+                isAttacking = false;
+            }
         }
 
         animator.SetBool("IsAttack", isAttacking);
@@ -174,8 +194,10 @@ public class PlayerAttack : MonoBehaviour
             attackPoints.Clear();
 
             // スピードを方向に合わせて設定
-            velocity = direction * velocity.magnitude;
-
+            if (isHajikiActive)
+            {
+                velocity = direction * velocity.magnitude;
+            }
             // レイヤーを元に戻す
             Physics.IgnoreLayerCollision(playerLayer, enemyLayer, false);
             // 足場との衝突を元に戻す（通常判定に）
@@ -197,6 +219,7 @@ public class PlayerAttack : MonoBehaviour
         if (velocity.magnitude <= endVelocity)
         {
             velocity = Vector3.zero;
+            isHajikiActive = false;
         }
 
     }
@@ -217,6 +240,29 @@ public class PlayerAttack : MonoBehaviour
         {
             Vector2 input = context.ReadValue<Vector2>();
             direction = new Vector3(input.x, input.y, 0).normalized;
+        }
+    }
+
+    private  void OnHajiki(InputAction.CallbackContext context)
+    {
+        Vector2 inputhajiki = context.ReadValue<Vector2>();
+        HajikiDirection = inputhajiki;
+    }
+
+    private void Hajikijudge()
+    {
+       if(HajikiDirection.magnitude <= Hajikimagnitude&&!isHajikiStart)
+        {
+            isHajikiStart = true;
+            StartHajikiTime += Time.deltaTime;
+        }
+
+       if(StartHajikiTime <= lastHajikiTime&&isHajikiStart)
+        {
+            isHajikiStart = false;
+            StartHajikiTime = 0.0f;
+            isHajikiActive = true;
+            //isAttacking = true;
         }
     }
 

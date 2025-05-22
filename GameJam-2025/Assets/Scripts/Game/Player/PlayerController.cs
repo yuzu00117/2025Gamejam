@@ -39,12 +39,12 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìæ“¾
+        // ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å–å¾—
         rb = GetComponent<Rigidbody>();
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         attack = GetComponent<PlayerAttack>();
 
-        // ƒCƒ“ƒvƒbƒgƒAƒNƒVƒ‡ƒ“‚Ìİ’è
+        // ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®è¨­å®š
         inputActions.Player.Move.started += OnMove;
         inputActions.Player.Move.performed += OnMove;
         inputActions.Player.Move.canceled += OnMove;
@@ -58,18 +58,18 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // ˆÚ“®ˆ—
+        // ç§»å‹•å‡¦ç†
         Movement();
 
         if (!canControll) return;
 
-        // ’n–Ê”»’è
+        // åœ°é¢åˆ¤å®š
         Ground();
 
-        // ƒWƒƒƒ“ƒvˆ—
+        // ã‚¸ãƒ£ãƒ³ãƒ—å‡¦ç†
         Jump();
 
-        // ˆÚ“®•ûŒü‚Ìİ’è
+        // ç§»å‹•æ–¹å‘ã®è¨­å®š
         if (move.x > 0.0f) {
             direction = Vector2.right;
         } else if (move.x < 0.0f) {
@@ -89,7 +89,7 @@ public class PlayerController : MonoBehaviour
 
         model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? -90.0f : 90.0f, 0.0f);
 
-        rb.linearVelocity = movement + atkVel + KnockBack;//ƒmƒbƒNƒoƒbƒNƒxƒƒVƒeƒB‚ğ‚O
+        rb.linearVelocity = movement + atkVel + KnockBack;//ãƒãƒƒã‚¯ãƒãƒƒã‚¯ãƒ™ãƒ­ã‚·ãƒ†ã‚£ã‚’ï¼
         KnockBack *= 0.9f;
     }
 
@@ -117,7 +117,7 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("IsOnGround", isOnGround);
 
-        // ƒfƒoƒbƒO—p‚ÉƒŒƒC‚ğ‰Â‹‰»
+        // ãƒ‡ãƒãƒƒã‚°ç”¨ã«ãƒ¬ã‚¤ã‚’å¯è¦–åŒ–
         Debug.DrawRay(ray.origin, ray.direction * groundRayDistance, Color.red);
     }
 
@@ -142,7 +142,7 @@ public class PlayerController : MonoBehaviour
 
                 Debug.DrawRay(ray.origin, ray.direction * upRayDistance, Color.blue);
 
-                // “ªã‚É’n–Ê‚ª‚ ‚Á‚½‚çƒWƒƒƒ“ƒvˆ—‚ğ~‚ß‚é
+                // é ­ä¸Šã«åœ°é¢ãŒã‚ã£ãŸã‚‰ã‚¸ãƒ£ãƒ³ãƒ—å‡¦ç†ã‚’æ­¢ã‚ã‚‹
                 if (isHit) {
                     if (hit.collider.tag == "Ground") {
                         JumpEnd();
@@ -185,11 +185,11 @@ public class PlayerController : MonoBehaviour
 
     private void JumpUpdate()
     {
-        // ƒWƒƒƒ“ƒv’†‚©‚ÂƒWƒƒƒ“ƒvƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚Ä‚¢‚éê‡
+        // ã‚¸ãƒ£ãƒ³ãƒ—ä¸­ã‹ã¤ã‚¸ãƒ£ãƒ³ãƒ—ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹å ´åˆ
         if (isJumpButton && isJumping) {
             jumpTime += Time.fixedDeltaTime;
 
-            // ƒŠƒ~ƒbƒgŠÔ“à‚Å‚ ‚ê‚ÎƒWƒƒƒ“ƒv
+            // ãƒªãƒŸãƒƒãƒˆæ™‚é–“å†…ã§ã‚ã‚Œã°ã‚¸ãƒ£ãƒ³ãƒ—
             if (jumpTime < maxJumpTime) {
                 //rb.AddForce(Vector3.up * (jumpForce), ForceMode.Impulse);
                 rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);

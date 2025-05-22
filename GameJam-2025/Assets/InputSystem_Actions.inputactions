@@ -130,6 +130,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "hajikey",
+                    "type": "Value",
+                    "id": "df532038-3349-4d84-a544-cfd38350c9db",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -625,6 +634,17 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "AbilityRewind",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c034b3f8-f66d-4aa3-9c55-cf8f046c7fc4",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "hajikey",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
