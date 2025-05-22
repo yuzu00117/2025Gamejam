@@ -22,7 +22,7 @@ public class WeakPointEnemy : MonoBehaviour
     public float allowedDistance = 10.0f;
 
     // ラインの幅（太さ）
-    public float lineWidth = 3.0f;
+    public float lineWidth = 1.0f;
 
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
