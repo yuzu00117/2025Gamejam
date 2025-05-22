@@ -10,6 +10,8 @@ public class OniFallState : OniStateBase
 
         agent.enabled = true;
         rb.isKinematic = true;
+
+        agent.SetDestination(player.position);
     }
 
     protected override void FixedUpdate()
@@ -40,9 +42,6 @@ public class OniFallState : OniStateBase
             ChangeState(new OniAttackState());
             return;
         }
-
-        //// –Ú•W‚ğİ’è
-        if (oni.isOnGround) agent.SetDestination(player.position);
 
         //previouslyOnGround = oni.isOnGround;
     }
