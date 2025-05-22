@@ -390,6 +390,7 @@ public class WeakPointEnemy : MonoBehaviour
                 Destroy(gameObject);
             }
         } else {
+            // スキンメッシュだったらfilterとrendererを生成
             SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
             if (smr != null) {
                 Mesh mesh = new Mesh();
@@ -406,6 +407,12 @@ public class WeakPointEnemy : MonoBehaviour
 
                 DestroyImmediate(smr);
             }
+
+            // カットオブジェクトが自分自身の子供だったら、親を削除
+            if (IsParentMe(cutObject.transform.parent)) {
+                cutObject.transform.SetParent(null);
+                Destroy(gameObject);
+            }
         }
 
         // ラインを削除
@@ -416,5 +423,12 @@ public class WeakPointEnemy : MonoBehaviour
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
 
+    }
+
+    bool IsParentMe(Transform parent)
+    {
+        if (parent == null) return false;
+        if (parent == transform) return true;
+        return IsParentMe(parent.parent);
     }
 }
