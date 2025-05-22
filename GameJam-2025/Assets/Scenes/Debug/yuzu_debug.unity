@@ -24288,7 +24288,7 @@ MonoBehaviour:
   lineLength: 3
   allowedAngle: 10
   allowedDistance: 10
-  lineWidth: 3
+  lineWidth: 1
   lineThreshold: 1e-16
   matchRate: 0.5
   meshObjects:
@@ -24308,6 +24308,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
+  cueSheetName: CueSheet_1
+  attackCueName: ken
   sharedMash: {fileID: 0}
 --- !u!136 &978721394
 CapsuleCollider:
@@ -41637,7 +41639,7 @@ MonoBehaviour:
   lineLength: 8.24
   allowedAngle: 10
   allowedDistance: 1.5
-  lineWidth: 3
+  lineWidth: 1
   lineThreshold: 1e-16
   matchRate: 0.5
   meshObjects:
@@ -41657,6 +41659,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
+  cueSheetName: CueSheet_1
+  attackCueName: ken
   sharedMash: {fileID: 0}
 --- !u!54 &1791175830
 Rigidbody:
@@ -48969,7 +48973,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6594544667908705891, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -88.98
+      value: 7.1
       objectReference: {fileID: 0}
     - target: {fileID: 6594544667908705891, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_LocalPosition.y
@@ -49064,6 +49068,10 @@ PrefabInstance:
     - target: {fileID: 7101126970389243525, guid: 97546e9bc6a204c4b8b674ccb76c7004, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -33.678
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644543532489571326, guid: 97546e9bc6a204c4b8b674ccb76c7004, type: 3}
+      propertyPath: lineWidth
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8860941254764310459, guid: 97546e9bc6a204c4b8b674ccb76c7004, type: 3}
       propertyPath: m_Name
