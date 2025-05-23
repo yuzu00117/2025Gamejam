@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class UIPlayerHPGage2 : MonoBehaviour
 {
+    [SerializeField] private float scaleSpeed = 1.0f; // Scale speed
     private PlayerStatus playerStatus;
     private Vector3 firstScale;
 
@@ -21,8 +22,10 @@ public class UIPlayerHPGage2 : MonoBehaviour
         // 割合を求める
         float per = health / maxHealth;
 
+        float scaleX = Mathf.Lerp(transform.localScale.x, firstScale.x * per, scaleSpeed * Time.deltaTime);
+
         // スケールを変更する
-        Vector3 scale = new Vector3(firstScale.x * per, firstScale.y, firstScale.z);
+        Vector3 scale = new Vector3(scaleX, firstScale.y, firstScale.z);
         transform.localScale = scale;
     }
 }
