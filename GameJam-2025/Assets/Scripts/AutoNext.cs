@@ -9,5 +9,5 @@ public class AutoNext : MonoBehaviour
         Invoke(nameof(LoadGame), 2f);
     }
 
-    void LoadGame() => SceneManager.LoadScene("Ryuu");  
+    void LoadGame() => SceneManager.LoadScene("Ryuu1");  
 }
