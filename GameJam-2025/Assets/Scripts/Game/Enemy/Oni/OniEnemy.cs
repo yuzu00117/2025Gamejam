@@ -18,7 +18,7 @@ public class OniEnemy : EnemyBasic
 
     public float slowRange = 8.0f; // 距離減衰を始める範囲
 
-    [ReadOnly] public string currentStateName; // 現在のステート名
+    //[ReadOnly] public string currentStateName; // 現在のステート名
     [SerializeField] private Vector3 groundRayOffset = new Vector3(0.0f, 0.5f, 0.0f); // 地面のRayのオフセット
     [SerializeField] private float groundRayDistance = 0.5f; // 地面のRayの長さ
     [SerializeField] public float playerYDiff = 5.0f; // 設定したメートル差がある場合ジャンプする
