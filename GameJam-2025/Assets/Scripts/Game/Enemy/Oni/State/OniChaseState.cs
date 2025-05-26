@@ -4,8 +4,11 @@ using UnityEngine;
 
 public class OniChaseState : OniStateBase
 {
+    const float jumpCoolTimeMax = 0.5f; // ジャンプのクールタイム
+
     private float jumpHeight = 0.0f;
     private bool isJumping = false;
+    private float jumpCoolTime = 0.0f;
     private Collider collider;
     private PlayerAttack playerAttack;
 
@@ -14,6 +17,14 @@ public class OniChaseState : OniStateBase
         base.Enter();
         collider = oni.GetComponent<Collider>();
         playerAttack = player.GetComponent<PlayerAttack>();
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if(oni.isOnGround) jumpCoolTime += Time.deltaTime;
+        else jumpCoolTime = 0.0f;
     }
 
     protected override void FixedUpdate()
@@ -45,7 +56,7 @@ public class OniChaseState : OniStateBase
         float playerEnemyYDiff = player.position.y - transform.position.y;
 
         // 設定された差分よりも大きくてジャンプしてない
-        if(playerEnemyYDiff > oni.playerYDiff && oni.isOnGround && !isJumping) {
+        if(playerEnemyYDiff > oni.playerYDiff && oni.isOnGround && !isJumping && jumpCoolTime > jumpCoolTimeMax) {
             Vector2 playerDiff = new Vector2(player.position.x - transform.position.x, player.position.y - transform.position.y);
             Vector2 dir2 = playerDiff.normalized;
 
@@ -59,6 +70,7 @@ public class OniChaseState : OniStateBase
                 rb.AddForce(Vector3.up * jumpVelocity, ForceMode.Impulse);
 
                 isJumping = true;
+                jumpCoolTime = 0.0f;
 
                 // ジャンプするときに床をすり抜けるよに
                 collider.isTrigger = true;
@@ -94,5 +106,23 @@ public class OniChaseState : OniStateBase
             return;
         }
         #endregion
+    }
+
+    protected override void UpdateWindow()
+    {
+        base.UpdateWindow();
+
+        base.UpdateWindow();
+
+        // フォントサイズを大きくする
+        GUIStyle style = new GUIStyle(GUI.skin.label);
+        style.fontSize = 20;
+        style.normal.textColor = Color.white;
+        GUI.skin.label = style;
+
+
+        GUI.Label(new Rect(0, 0, 800, 400), "Chase State");
+        GUI.Label(new Rect(0, 50, 800, 400), "Jump Cool Time: " + jumpCoolTime);
+        GUI.Label(new Rect(0, 70, 800, 400), "Jump Height: " + jumpHeight);
     }
 }

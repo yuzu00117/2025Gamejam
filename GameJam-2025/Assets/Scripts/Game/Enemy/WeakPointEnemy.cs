@@ -22,7 +22,7 @@ public class WeakPointEnemy : MonoBehaviour
     public float allowedDistance = 10.0f;
 
     // ラインの幅（太さ）
-    public float lineWidth = 3.0f;
+    public float lineWidth = 1.0f;
 
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
@@ -61,8 +61,8 @@ public class WeakPointEnemy : MonoBehaviour
 
         // ラインレンダラーの設定
         lineRenderer.positionCount = 2;
-        lineRenderer.startWidth = 0.1f;
-        lineRenderer.endWidth = 0.1f;
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth = lineWidth;
         lineRenderer.startColor = Color.red;
         lineRenderer.endColor = Color.red;
         lineRenderer.useWorldSpace = true;
@@ -390,6 +390,7 @@ public class WeakPointEnemy : MonoBehaviour
                 Destroy(gameObject);
             }
         } else {
+            // スキンメッシュだったらfilterとrendererを生成
             SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
             if (smr != null) {
                 Mesh mesh = new Mesh();
@@ -406,6 +407,12 @@ public class WeakPointEnemy : MonoBehaviour
 
                 DestroyImmediate(smr);
             }
+
+            // カットオブジェクトが自分自身の子供だったら、親を削除
+            if (IsParentMe(cutObject.transform.parent)) {
+                cutObject.transform.SetParent(null);
+                Destroy(gameObject);
+            }
         }
 
         // ラインを削除
@@ -416,5 +423,12 @@ public class WeakPointEnemy : MonoBehaviour
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
 
+    }
+
+    bool IsParentMe(Transform parent)
+    {
+        if (parent == null) return false;
+        if (parent == transform) return true;
+        return IsParentMe(parent.parent);
     }
 }
