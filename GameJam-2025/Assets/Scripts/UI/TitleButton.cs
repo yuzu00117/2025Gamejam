@@ -15,7 +15,7 @@ public class TitleButton : MonoBehaviour
     void Update()
     {
         if(fade.IsEnd() && isStart) {
-            SceneManager.LoadScene("Game");
+            SceneManager.LoadScene("Title");
             Time.timeScale = 1;
         }
     }
