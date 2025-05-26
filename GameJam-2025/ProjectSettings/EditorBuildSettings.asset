@@ -6,9 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game.unity
+    path: Assets/Scenes/Title.unity
     guid: b44d2e0f82627ca43b5c793fd21e6efa
   - enabled: 1
+    path: Assets/Scenes/Stage1.unity
+    guid: 505ffb8e33b7ea94785048f89fed3d5d
+  - enabled: 0
     path: Assets/Scenes/Debug/Ryuu1.unity
     guid: 62d011aa9c7d51a4d8654bf4801b29bb
   - enabled: 0
@@ -17,9 +20,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/EndlessScreen.unity
     guid: 9be198a6fd40bb541b8615be370fdd11
-  - enabled: 1
-    path: Assets/Scenes/Title.unity
-    guid: 9a83a1a8345c2244abfa55b163459f4b
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05

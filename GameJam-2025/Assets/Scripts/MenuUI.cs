@@ -57,7 +57,7 @@ public class MenuUI : MonoBehaviour
 
         //SceneManager.LoadScene("EndlessScreen");
         //SceneManager.LoadScene("EndlessScreen", LoadSceneMode.Single);
-        SceneManager.LoadScene("Ryuu1", LoadSceneMode.Single);
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
 
         // Invoke(nameof(LoadGameScene), 2f);
     }
@@ -76,7 +76,7 @@ public class MenuUI : MonoBehaviour
 
     void LoadGameScene()
     {
-        SceneManager.LoadScene("Ryuu1", LoadSceneMode.Single);
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
     }
 
 }
