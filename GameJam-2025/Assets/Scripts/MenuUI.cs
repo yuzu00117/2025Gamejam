@@ -54,7 +54,7 @@ public class MenuUI : MonoBehaviour
     {
        
         GameSettings.Mode = GameMode.Endless;
-
+        GameManager.instance.GameStart();
         //SceneManager.LoadScene("EndlessScreen");
         //SceneManager.LoadScene("EndlessScreen", LoadSceneMode.Single);
         SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
@@ -76,6 +76,8 @@ public class MenuUI : MonoBehaviour
 
     void LoadGameScene()
     {
+        Debug.Log("Loading Game Scene with Difficulty: " + GameSettings.Diff);
+        GameManager.instance.GameStart();
         SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
     }
 
