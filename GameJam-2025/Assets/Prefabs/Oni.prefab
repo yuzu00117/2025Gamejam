@@ -270,7 +270,8 @@ MonoBehaviour:
   isOnGround: 0
   slowRange: 8
   currentStateName: 
-  groundRayDistance: 0.5
+  groundRayOffset: {x: 0, y: 0.55, z: 0}
+  groundRayDistance: 0.7
   playerYDiff: 5
   allowance: 2
   maxJumpHeight: 5
