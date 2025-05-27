@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,7 +16,13 @@ public class WeakPointEnemy : MonoBehaviour
     public float angle = 0.0f;
     // ラインの長さ
     public float lineLength = 3.0f;
-    
+
+    // ラインをランダムに分割するかどうかのフラグ
+    public bool isRandomDivide = true;
+
+    // ラインの角度の種類
+    public List<float> randAngles = new List<float> { 0.0f, 45.0f, 90.0f, 135.0f, 180.0f };
+
     // 許容される攻撃角度
     public float allowedAngle = 10.0f;
     // ラインからの許容距離
@@ -74,6 +81,12 @@ public class WeakPointEnemy : MonoBehaviour
         // プレイヤー情報取得
         GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
+
+
+        // ランダムでラインを分割する場合
+        if(isRandomDivide && randAngles.Count > 0) {
+            angle = randAngles[Random.Range(0, randAngles.Count)];
+        }
     }
 
     /// <summary>
