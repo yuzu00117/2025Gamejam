@@ -269,7 +269,6 @@ MonoBehaviour:
   jumpAngleRange: 45
   isOnGround: 0
   slowRange: 8
-  currentStateName: 
   groundRayOffset: {x: 0, y: 0.55, z: 0}
   groundRayDistance: 0.7
   playerYDiff: 5
@@ -290,6 +289,8 @@ MonoBehaviour:
   offset: {x: 0, y: 0.92, z: 0}
   angle: 0
   lineLength: 3
+  isRandomDivide: 1
+  randomDivide: 4
   allowedAngle: 10
   allowedDistance: 10
   lineWidth: 0.5

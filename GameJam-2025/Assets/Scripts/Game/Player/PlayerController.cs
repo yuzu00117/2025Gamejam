@@ -102,7 +102,7 @@ public class PlayerController : MonoBehaviour
 
     private void Ground()
     {
-        Ray ray = new Ray(transform.position, Vector3.down);
+        Ray ray = new Ray(transform.position + new Vector3(0.0f, 0.5f), Vector3.down);
         RaycastHit hit;
 
         bool isHit = Physics.Raycast(ray, out hit, groundRayDistance);
