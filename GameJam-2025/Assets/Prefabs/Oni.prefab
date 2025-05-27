@@ -290,9 +290,14 @@ MonoBehaviour:
   angle: 0
   lineLength: 3
   isRandomDivide: 1
-  randomDivide: 4
-  allowedAngle: 10
-  allowedDistance: 10
+  randAngles:
+  - 0
+  - 45
+  - 90
+  - 135
+  - 180
+  allowedAngle: 20
+  allowedDistance: 20
   lineWidth: 0.5
   lineThreshold: 1e-16
   matchRate: 0.5
