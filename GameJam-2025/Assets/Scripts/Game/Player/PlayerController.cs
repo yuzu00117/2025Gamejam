@@ -222,7 +222,7 @@ public class PlayerController : MonoBehaviour
     {
         // ゆるやかに重力を有効化するためにイージングをかける
         //gravity = Mathf.Lerp(gravity, 20.0f, Time.deltaTime * 2.0f); // 2秒かけて元の重力に戻す
-        gravity = 20.0f; // 重力を有効化
+        gravity = 1.0f; // 重力を有効化
 
     }
 }
