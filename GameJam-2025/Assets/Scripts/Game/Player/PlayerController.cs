@@ -206,4 +206,23 @@ public class PlayerController : MonoBehaviour
     {
         move = context.ReadValue<Vector2>();
     }
+
+    /// <summary>
+    /// 重力を無効化するメソッド
+    /// </summary>
+    public void DisableGravity()
+    {
+        gravity = 0.0f; // 重力を無効化
+    }
+
+    /// <summary>
+    /// 重力を有効化するメソッド
+    /// </summary>
+    public void EnableGravity()
+    {
+        // ゆるやかに重力を有効化するためにイージングをかける
+        //gravity = Mathf.Lerp(gravity, 20.0f, Time.deltaTime * 2.0f); // 2秒かけて元の重力に戻す
+        gravity = 20.0f; // 重力を有効化
+
+    }
 }
