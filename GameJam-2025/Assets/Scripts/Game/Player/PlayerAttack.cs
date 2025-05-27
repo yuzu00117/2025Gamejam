@@ -215,7 +215,7 @@ public class PlayerAttack : MonoBehaviour
         }
         else
         {
-            Vector2 input = context.ReadValue<Vector2>();
+            Vector2 input = context.ReadValue<Vector2>() * 0.5f; // 2025/05/27 У№Ч═К┤УxВЁ50%В╔Т▓Ро
             direction = new Vector3(input.x, input.y, 0).normalized;
         }
     }
