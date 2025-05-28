@@ -208,21 +208,21 @@ public class PlayerController : MonoBehaviour
     }
 
     /// <summary>
-    /// 重力を無効化するメソッド
+    /// 重力を弱くするメソッド
     /// </summary>
-    public void DisableGravity()
+    public void ReduceGravity()
     {
-        gravity = 0.0f; // 重力を無効化
+        gravity = 0.1f; // 重力を弱くする
     }
 
     /// <summary>
-    /// 重力を有効化するメソッド
+    /// 重力を戻すメソッド
     /// </summary>
-    public void EnableGravity()
+    public void ResetGravity()
     {
-        // ゆるやかに重力を有効化するためにイージングをかける
+        // ゆるやかに重力を戻すためにイージングをかける
         //gravity = Mathf.Lerp(gravity, 20.0f, Time.deltaTime * 2.0f); // 2秒かけて元の重力に戻す
-        gravity = 1.0f; // 重力を有効化
+        gravity = 1.0f; // 重力を戻す
 
     }
 }
