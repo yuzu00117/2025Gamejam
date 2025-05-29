@@ -27,5 +27,6 @@ EditorBuildSettings:
     path: Assets/Scenes/CopyGameHamada.unity
     guid: 7647e973707e1d94f86a447f062ab7f6
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 0ac5644ac0b9ccb44bb291078fc30f80, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
