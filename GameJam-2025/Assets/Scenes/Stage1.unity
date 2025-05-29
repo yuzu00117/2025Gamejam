@@ -14426,6 +14426,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ParticleCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8616772576626682458, guid: 6649bb80f20f7724aae16f611c58719b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23115,6 +23119,13 @@ MonoBehaviour:
   offset: {x: 0.71, y: 0.26, z: 0}
   angle: 211
   lineLength: 8.24
+  isRandomDivide: 1
+  randAngles:
+  - 0
+  - 45
+  - 90
+  - 135
+  - 180
   allowedAngle: 10
   allowedDistance: 1.5
   lineWidth: 3
@@ -28019,7 +28030,7 @@ PrefabInstance:
     - target: {fileID: 1832927854825049677, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: heartUIParent
       value: 
-      objectReference: {fileID: 7535000935481109484}
+      objectReference: {fileID: 0}
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: maxSpeed
       value: 120
@@ -28089,11 +28100,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
---- !u!224 &7535000935481109484 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7535000935935823374, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
-  m_PrefabInstance: {fileID: 1697031650}
-  m_PrefabAsset: {fileID: 0}
 --- !u!225 &7927940029323473121 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 7927940027794478339, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
