@@ -1477,7 +1477,7 @@ GameObject:
   - component: {fileID: 47584912}
   m_Layer: 0
   m_Name: stage_asiba
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -1725,6 +1725,71 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 833785672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &62156879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 62156881}
+  - component: {fileID: 62156880}
+  m_Layer: 0
+  m_Name: footsteps(CriAtomSource)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &62156880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62156879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: footsteps
+  _cueSheet: Cue_footsteps
+--- !u!4 &62156881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62156879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &76167342
 GameObject:
@@ -2074,7 +2139,7 @@ GameObject:
   - component: {fileID: 84701910}
   m_Layer: 0
   m_Name: stage_block
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -4920,7 +4985,7 @@ GameObject:
   - component: {fileID: 239125038}
   m_Layer: 0
   m_Name: stage_asiba (8)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -6444,7 +6509,7 @@ GameObject:
   - component: {fileID: 343589800}
   m_Layer: 0
   m_Name: stage_asiba (3)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -11440,7 +11505,7 @@ GameObject:
   - component: {fileID: 578284367}
   m_Layer: 0
   m_Name: stage_asiba (9)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -16033,7 +16098,7 @@ GameObject:
   - component: {fileID: 797985909}
   m_Layer: 0
   m_Name: stage_asiba (11)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -16306,7 +16371,7 @@ GameObject:
   - component: {fileID: 804991002}
   m_Layer: 0
   m_Name: stage_asiba (7)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -23533,7 +23598,7 @@ GameObject:
   - component: {fileID: 1150002129}
   m_Layer: 0
   m_Name: stage_asiba (10)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -28901,7 +28966,7 @@ GameObject:
   - component: {fileID: 1402962079}
   m_Layer: 0
   m_Name: stage_asiba (5)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -30516,7 +30581,7 @@ GameObject:
   - component: {fileID: 1511593673}
   m_Layer: 0
   m_Name: stage_asiba (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -33153,7 +33218,7 @@ GameObject:
   - component: {fileID: 1651985417}
   m_Layer: 0
   m_Name: stage_asiba (4)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -35269,8 +35334,8 @@ MonoBehaviour:
     - 0
     - 0
     - 0
-  _cueName: ken
-  _cueSheet: CueSheet_1
+  _cueName: footsteps
+  _cueSheet: Cue_footsteps
 --- !u!114 &1777605447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35278,11 +35343,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 995628060}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a53b064eb06f5042a7c2e93a537bc2a, type: 3}
+  m_Script: {fileID: 11500000, guid: 70d60e7c817f111478e3e4590e58668e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cueSheetName: Cue_footsteps
+  SECueName: footsteps
 --- !u!1 &1782286174
 GameObject:
   m_ObjectHideFlags: 0
@@ -37330,7 +37397,7 @@ GameObject:
   - component: {fileID: 1936453148}
   m_Layer: 0
   m_Name: stage_asiba (12)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -38537,7 +38604,7 @@ GameObject:
   - component: {fileID: 1974330260}
   m_Layer: 0
   m_Name: stage_asiba (2)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -39376,7 +39443,7 @@ GameObject:
   - component: {fileID: 2052287664}
   m_Layer: 0
   m_Name: stage_asiba (6)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -41353,7 +41420,7 @@ MonoBehaviour:
     - 0
     - 0
     - 0
-  _cueName: Attack_Random
+  _cueName: Attack_Random_01
   _cueSheet: Attack_Random
 --- !u!1 &2121420915
 GameObject:
@@ -44233,7 +44300,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1447530142282845318}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
   m_Name: 
@@ -44411,6 +44478,14 @@ PrefabInstance:
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: afterImageInterval
       value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: cueSheetName
+      value: Cue_footsteps
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: attackCueName
+      value: footsteps
       objectReference: {fileID: 0}
     - target: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_Name
@@ -44930,15 +45005,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.data[2].name
       value: Attack_Random_01
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[3].name
+      value: Cue_footsteps
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.data[2].acbFile
       value: Public/GameJam_SE/Public/WorkUnit_0/Attack_Random_01.acb
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[3].acbFile
+      value: Public/GameJam_SE/Public/footsteps_00/Cue_footsteps.acb
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45691,3 +45774,4 @@ SceneRoots:
   - {fileID: 1914420351}
   - {fileID: 468367888}
   - {fileID: 1876890406}
+  - {fileID: 62156881}

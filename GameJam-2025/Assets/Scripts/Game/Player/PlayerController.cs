@@ -206,4 +206,14 @@ public class PlayerController : MonoBehaviour
     {
         move = context.ReadValue<Vector2>();
     }
+
+    public bool IsOnGround()
+    {
+        return isOnGround; 
+    }
+
+    public Vector2 GetMove()
+    {
+        return move;
+    }
 }
