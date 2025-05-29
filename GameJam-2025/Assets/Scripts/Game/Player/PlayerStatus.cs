@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class PlayerStatus : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class PlayerStatus : MonoBehaviour
         Pause,          // 一時停止効果
     }
 
+    public static event Action OnPlayerDamaged; // プレイヤーがダメージを受けたときのイベント
+
     [Tooltip("１秒間に減少する体力の量を書いてね！")]
     [SerializeField] private float damagePerSecond = 1.0f; // 1秒間に減少する体力の量
 
@@ -31,7 +34,7 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private float uiVibration = 0.1f;
 
     private float health = 10.0f;
-    public  float maxHealth = 10.0f;
+    public float maxHealth = 10.0f;
 
     private bool isAlive = true;
 
@@ -55,22 +58,58 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        AddDamage(damagePerSecond * Time.deltaTime);
+        AddTimeDamage(damagePerSecond * Time.deltaTime);
     }
 
+    // 敵からのダメージを受ける処理
     public void AddDamage(float damage)
     {
+        // 死亡済み or 無効なダメージは無視
+        if (!isAlive || damage <= 0f) return;
+
+        // ダメージを適用
         health -= damage;
 
-        if (health <= 0)
+        // HPがマイナスにならないように補正
+        if (health < 0)
         {
             health = 0;
+        }
+
+        // UIを振動させる
+        OnPlayerDamaged?.Invoke();
+
+        // HPが0以下になった場合、GameOver処理（初回のみ）
+        if (health <= 0 && isAlive)
+        {
             isAlive = false;
             GameManager.instance.GameOver();
         }
-
-        // shake.StartShake(uiDuration, uiMagnitude, uiVibration);
     }
+
+    // 時間経過で受けるダメージ
+    private void AddTimeDamage(float damage)
+    {
+        // 死亡済み or 無効なダメージは無視
+        if (!isAlive || damage <= 0f) return;
+
+        // ダメージを適用
+        health -= damage;
+
+        // HPがマイナスにならないように補正
+        if (health < 0)
+        {
+            health = 0;
+        }
+
+        // HPが0以下になった場合、GameOver処理（初回のみ）
+        if (health <= 0 && isAlive)
+        {
+            isAlive = false;
+            GameManager.instance.GameOver();
+        }
+    }
+
 
     public void AddHealth(float health)
     {
@@ -119,6 +158,7 @@ public class PlayerStatus : MonoBehaviour
                 return;
             }
 
+            // ダメージを受ける
             AddDamage(1);
         }
     }
