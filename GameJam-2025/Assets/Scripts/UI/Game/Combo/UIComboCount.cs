@@ -8,6 +8,7 @@ public class UIComboCount : MonoBehaviour
     private TMPro.TextMeshProUGUI text;
     private bool isEffectActive = false;
     private float effectTime = 0f;
+    private UIPop uiPop;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,6 +16,8 @@ public class UIComboCount : MonoBehaviour
         text = GetComponent<TMPro.TextMeshProUGUI>();
         mat = text.fontMaterial;
         mat.SetFloat("_BlurX", 5.0f);
+
+        uiPop = GetComponent<UIPop>();
     }
 
     // Update is called once per frame
@@ -29,6 +32,8 @@ public class UIComboCount : MonoBehaviour
 
             mat.SetFloat("_BlurX", 5.0f);
             isEffectActive = true;
+
+            uiPop.StartPop(effectDuration);
 
             Debug.Log("ÉuÉâÅ[Ç™óLå¯");
         }

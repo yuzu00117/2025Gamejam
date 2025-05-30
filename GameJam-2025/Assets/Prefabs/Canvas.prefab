@@ -482,6 +482,7 @@ GameObject:
   - component: {fileID: 5879556931486772505}
   - component: {fileID: 8528832435808265044}
   - component: {fileID: 7982278286760456162}
+  - component: {fileID: 6965704149170327404}
   m_Layer: 5
   m_Name: ComboCount
   m_TagString: Untagged
@@ -622,6 +623,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effectDuration: 0.2
+--- !u!114 &6965704149170327404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659900393333553712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d68231fd530ba4a91cd8d6227fe833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popSize: 1.1
 --- !u!1 &2423236826040094575
 GameObject:
   m_ObjectHideFlags: 0
@@ -1255,7 +1269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dab174de672df9478fa3aa8d1d584ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  directionalOffset: {x: -20, y: 0, z: 0}
+  directionalOffset: {x: -50, y: 0, z: 0}
   comboDuration: 1
 --- !u!1 &4637772037099956724
 GameObject:
@@ -2036,7 +2050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   duration: 0.2
-  shakeMagnitude: 8
+  shakeMagnitude: 12
   shakeFrequency: 10
 --- !u!1 &7229413704060683502
 GameObject:
