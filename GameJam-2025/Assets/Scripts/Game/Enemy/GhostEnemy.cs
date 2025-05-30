@@ -75,7 +75,7 @@ public class GhostEnetmy : EnemyBasic
         //// streering‚ğ‹——£‚É‰‚¶‚ÄŒ¸Š
         //float distance = toPlayer.magnitude;
         //float attenuation = Mathf.Clamp01(distance / discoveryDistance);
-
+        
         Vector3 acce = streering;
         rb.AddForce(acce, ForceMode.VelocityChange);//acce = 
         rb.AddForce(Vector3.up * Mathf.Sin(Time.time*4) * 50);
