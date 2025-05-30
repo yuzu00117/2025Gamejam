@@ -6,6 +6,8 @@ Properties {
 	_FaceUVSpeedY		("Face UV Speed Y", Range(-5, 5)) = 0.0
 	_FaceColor		    ("Face Color", Color) = (1,1,1,1)
 	_FaceDilate			("Face Dilate", Range(-1,1)) = 0
+	_BlurX ("Blur X", Range(0, 5)) = 1.0
+    _BlurY ("Blur Y", Range(0, 5)) = 1.0
 
 	_OutlineColor	    ("Outline Color", Color) = (0,0,0,1)
 	_OutlineTex			("Outline Texture", 2D) = "white" {}
@@ -82,9 +84,6 @@ Properties {
 
 	_CullMode			("Cull Mode", Float) = 0
 	_ColorMask			("Color Mask", Float) = 15
-
-	_BlurX ("Blur X", Range(0, 5)) = 1.0
-    _BlurY ("Blur Y", Range(0, 5)) = 1.0
 }
 
 SubShader {
@@ -320,35 +319,24 @@ SubShader {
 			clip(faceColor.a - 0.001);
 		    #endif
 
-			float2 blurOffsetX = float2(_BlurX, 0.0) * _TextureWidth;
-            float2 blurOffsetY = float2(0.0, _BlurY) * _TextureHeight;
+			float alpha = 0.0;
+			float weights[5] = { 0.1, 0.2, 0.4, 0.2, 0.1 };
 
-            float alpha = 0.0;
-            float weights[5] = { 0.1, 0.2, 0.4, 0.2, 0.1 };
+			for (int y = -2; y <= 2; y++)
+			{
+				for (int x = -2; x <= 2; x++)
+				{
+					float2 offset = float2(x * _BlurX / _TextureWidth, y * _BlurY / _TextureHeight);
+					alpha += tex2D(_MainTex, input.atlas + offset).a * weights[x + 2] * weights[y + 2];
+				}
+			}
 
-            // 横方向ブラー
-            for (int i = -2; i <= 2; i++)
-            {
-                alpha += tex2D(_MainTex, input.atlas + i * blurOffsetX).a * weights[i + 2];
-            }
-
-            float alphaY = 0.0;
-
-            // 縦方向ブラー
-            for (int i = -2; i <= 2; i++)
-            {
-                alphaY += tex2D(_MainTex, input.atlas + i * blurOffsetY).a * weights[i + 2];
-            }
-
-            // αの平均
-            float finalAlpha = (alpha + alphaY) * 0.5;
-
-  		    return faceColor * input.color.a * finalAlpha;
+			return faceColor * input.color.a * alpha;
 		}
 		ENDCG
 	}
 }
 
 Fallback "TextMeshPro/Mobile/Distance Field"
-CustomEditor "TMPro.EditorUtilities.TMP_SDFShaderGUI"
+//CustomEditor "TMPro.EditorUtilities.TMP_SDFShaderGUI"
 }
