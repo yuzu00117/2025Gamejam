@@ -456,6 +456,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1651985417}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &14457223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 14457225}
+  - component: {fileID: 14457224}
+  m_Layer: 0
+  m_Name: BGM_1(CriAtomSource)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &14457224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14457223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 1
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 1
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: BGM_1
+  _cueSheet: BGM_1
+--- !u!4 &14457225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14457223}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &14606912
 GameObject:
   m_ObjectHideFlags: 0
@@ -45005,7 +45070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.data[2].name
@@ -45016,12 +45081,24 @@ PrefabInstance:
       value: Cue_footsteps
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[4].name
+      value: BGM_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.data[2].acbFile
       value: Public/GameJam_SE/Public/WorkUnit_0/Attack_Random_01.acb
       objectReference: {fileID: 0}
     - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
       propertyPath: cueSheets.Array.data[3].acbFile
       value: Public/GameJam_SE/Public/footsteps_00/Cue_footsteps.acb
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[4].acbFile
+      value: Public/GameJam_SE/Public/Public/BGM/BGM_1.acb
+      objectReference: {fileID: 0}
+    - target: {fileID: 5485602871783787682, guid: 101ce2a3ddb980a4bb8dce478ef3521c, type: 3}
+      propertyPath: cueSheets.Array.data[4].awbFile
+      value: Public/GameJam_SE/Public/Public/BGM/BGM_1.awb
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45775,3 +45852,4 @@ SceneRoots:
   - {fileID: 468367888}
   - {fileID: 1876890406}
   - {fileID: 62156881}
+  - {fileID: 14457225}
