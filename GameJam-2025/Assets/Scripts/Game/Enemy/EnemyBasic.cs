@@ -36,6 +36,7 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+        GamePlayManager.instance.AddCombo();
 
 
         if (player != null)
