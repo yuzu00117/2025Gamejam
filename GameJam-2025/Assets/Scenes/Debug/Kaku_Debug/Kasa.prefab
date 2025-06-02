@@ -158,6 +158,12 @@ MonoBehaviour:
   attackCueName: ken
   sharedMash: {fileID: 0}
   isOnGround: 0
+  isJumping: 0
+  groundRayDistance: 0.5
+  JumpHeight: 1
+  SearchRange: 1
+  FallingGravity: -1
+  MoveCoolTime: 1
 --- !u!114 &7136628634957470667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,5 +184,6 @@ MonoBehaviour:
   lineWidth: 1
   lineThreshold: 1e-16
   matchRate: 0.5
-  meshObjects: []
+  meshObjects:
+  - {fileID: 6118738756777256989}
   cutForce: 5

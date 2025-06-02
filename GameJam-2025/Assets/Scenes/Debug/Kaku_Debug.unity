@@ -20396,12 +20396,16 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 7136628634957470667, guid: c2443c72d579cc047a7272d5715f013e, type: 3}
+      propertyPath: angle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136628634957470667, guid: c2443c72d579cc047a7272d5715f013e, type: 3}
       propertyPath: lineWidth
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7136628634957470667, guid: c2443c72d579cc047a7272d5715f013e, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7136628634957470667, guid: c2443c72d579cc047a7272d5715f013e, type: 3}
       propertyPath: lineLength
@@ -23117,7 +23121,6 @@ MonoBehaviour:
   meshObjects:
   - {fileID: 1791175827}
   cutForce: 5
-  lineRenderer: {fileID: 0}
 --- !u!114 &1791175829
 MonoBehaviour:
   m_ObjectHideFlags: 0
