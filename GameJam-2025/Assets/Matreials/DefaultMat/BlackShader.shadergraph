@@ -2224,7 +2224,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":10904,\"guid\":\"0000000000000000f000000000000000\",\"type\":0}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"c84ab8be7ff8c6b46be170e0af478b66\",\"type\":3}}",
         "m_Guid": ""
     },
     "isMainTexture": false,
