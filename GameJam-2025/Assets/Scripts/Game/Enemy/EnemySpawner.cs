@@ -4,6 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// エネミーを自動的にスポーンするコンポーネント。
+/// 作成者: yuzu00117
 /// </summary>
 /// <remarks>
 /// <para><b>概要:</b></para>
@@ -17,6 +18,9 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    // エネミーがすべて倒されたときに呼び出されるイベント   
+    public System.Action OnAllEnemiesDefeated;
+
     [Header("エネミーのプレハブ")]
 
     // スポーンするエネミーのプレハブを指定
@@ -50,7 +54,14 @@ public class EnemySpawner : MonoBehaviour
             yield return new WaitUntil(() => AllEnemiesDefeated());
             yield return SpawnEnemyGroupWithDelay();
         }
-        Destroy(gameObject);
+        // 最大スポーン回数に達したら自分自身を破棄
+        // Destroy(gameObject);
+        // 最後のWaveも全滅した後に通知（ここでようやくフェーズ進行）
+        yield return new WaitUntil(() => AllEnemiesDefeated());
+        Debug.Log("[EnemySpawner] スポーン完了＆全敵撃破 → 完了通知送信");
+        OnAllEnemiesDefeated?.Invoke();
+        
+        
     }
 
     private IEnumerator SpawnEnemyGroupWithDelay()
