@@ -6042,6 +6042,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 84701910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &558887889 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8834809323984767639, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
+  m_PrefabInstance: {fileID: 981864237}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &564234921
 GameObject:
   m_ObjectHideFlags: 0
@@ -16943,6 +16948,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2091051613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1292747153 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8834809323984767639, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
+  m_PrefabInstance: {fileID: 1977269131}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1296375995
 GameObject:
   m_ObjectHideFlags: 0
@@ -25294,6 +25304,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 37471114}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1942372577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8834809323984767639, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
+  m_PrefabInstance: {fileID: 596990721}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1946088204
 GameObject:
   m_ObjectHideFlags: 0
@@ -28393,17 +28408,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: phaseSpawnerGroups.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: phaseSpawnerGroups.Array.data[1].spawners.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: phaseSpawnerGroups.Array.data[2].spawners.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
       propertyPath: 'phaseSpawnerGroups.Array.data[0].spawners.Array.data[0]'
       value: 
       objectReference: {fileID: 1900611448}
     - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
       propertyPath: 'phaseSpawnerGroups.Array.data[1].spawners.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1942372577}
     - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
       propertyPath: 'phaseSpawnerGroups.Array.data[1].spawners.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: 'phaseSpawnerGroups.Array.data[2].spawners.Array.data[0]'
+      value: 
+      objectReference: {fileID: 558887889}
+    - target: {fileID: 7911413975025857823, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: 'phaseSpawnerGroups.Array.data[2].spawners.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1292747153}
     - target: {fileID: 8114892754423806286, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
