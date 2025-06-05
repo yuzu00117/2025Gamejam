@@ -15,15 +15,15 @@ public class PlayerStatus : MonoBehaviour
     public enum Ability
     {
         None,
-        Skip,           // ƒXƒLƒbƒvŒø‰Ê
-        Rewind,         // Šª‚«–ß‚µŒø‰Ê
-        Pause,          // ˆê’â~Œø‰Ê
+        Skip,           // ã‚¹ã‚­ãƒƒãƒ—åŠ¹æœ
+        Rewind,         // å·»ãæˆ»ã—åŠ¹æœ
+        Pause,          // ä¸€æ™‚åœæ­¢åŠ¹æœ
     }
 
-    public static event Action OnPlayerDamaged; // ƒvƒŒƒCƒ„[‚ªƒ_ƒ[ƒW‚ğó‚¯‚½‚Æ‚«‚ÌƒCƒxƒ“ƒg
-
-    [Tooltip("‚P•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê‚ğ‘‚¢‚Ä‚ËI")]
-    [SerializeField] private float damagePerSecond = 1.0f; // 1•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê
+    public static event Action OnPlayerDamaged; // ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½_ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½ï¿½ó‚¯‚ï¿½ï¿½Æ‚ï¿½ï¿½ÌƒCï¿½xï¿½ï¿½ï¿½g
+    
+    [Tooltip("ï¼‘ç§’é–“ã«æ¸›å°‘ã™ã‚‹ä½“åŠ›ã®é‡ã‚’æ›¸ã„ã¦ã­ï¼")]
+    [SerializeField] private float damagePerSecond = 1.0f; // 1ç§’é–“ã«æ¸›å°‘ã™ã‚‹ä½“åŠ›ã®é‡
 
     [SerializeField] private Ability ability = Ability.Skip;
 
@@ -48,7 +48,7 @@ public class PlayerStatus : MonoBehaviour
 
         playerAttack = GetComponent<PlayerAttack>();
 
-        // ƒvƒŒƒCƒ„[‚Ì“ü—ÍƒAƒNƒVƒ‡ƒ“‚Ì‰Šú‰»ˆ—
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–å‡¦ç†
         inputAction = GetComponent<PlayerInputAction>();
         inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
         inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
@@ -61,25 +61,34 @@ public class PlayerStatus : MonoBehaviour
         AddTimeDamage(damagePerSecond * Time.deltaTime);
     }
 
-    // “G‚©‚ç‚Ìƒ_ƒ[ƒW‚ğó‚¯‚éˆ—
+    // ï¿½Gï¿½ï¿½ï¿½ï¿½Ìƒ_ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½ï¿½ó‚¯‚éˆï¿½ï¿½
     public void AddDamage(float damage)
     {
-        // €–SÏ‚İ or –³Œø‚Èƒ_ƒ[ƒW‚Í–³‹
+        // ï¿½ï¿½ï¿½Sï¿½Ï‚ï¿½ or ï¿½ï¿½ï¿½ï¿½ï¿½Èƒ_ï¿½ï¿½ï¿½[ï¿½Wï¿½Í–ï¿½ï¿½ï¿½
         if (!isAlive || damage <= 0f) return;
 
-        // ƒ_ƒ[ƒW‚ğ“K—p
+        // ï¿½_ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½Kï¿½p
         health -= damage;
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
+        if (playerAttack != null && playerAttack.IsAttacking())
+        {
+            return;
+        }
+        else
+        {
+            health -= damage;
+        }
 
-        // HP‚ªƒ}ƒCƒiƒX‚É‚È‚ç‚È‚¢‚æ‚¤‚É•â³
+        // HPï¿½ï¿½ï¿½}ï¿½Cï¿½iï¿½Xï¿½É‚È‚ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É•â³
         if (health < 0)
         {
             health = 0;
         }
 
-        // UI‚ğU“®‚³‚¹‚é
+        // UIï¿½ï¿½Uï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         OnPlayerDamaged?.Invoke();
 
-        // HP‚ª0ˆÈ‰º‚É‚È‚Á‚½ê‡AGameOverˆ—i‰‰ñ‚Ì‚İj
+        // HPï¿½ï¿½0ï¿½È‰ï¿½ï¿½É‚È‚ï¿½ï¿½ï¿½ï¿½ê‡ï¿½AGameOverï¿½ï¿½ï¿½ï¿½ï¿½iï¿½ï¿½ï¿½ï¿½Ì‚İj
         if (health <= 0 && isAlive)
         {
             isAlive = false;
@@ -87,22 +96,22 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
-    // ŠÔŒo‰ß‚Åó‚¯‚éƒ_ƒ[ƒW
+    // ï¿½ï¿½ï¿½ÔŒoï¿½ß‚Åó‚¯‚ï¿½_ï¿½ï¿½ï¿½[ï¿½W
     private void AddTimeDamage(float damage)
     {
-        // €–SÏ‚İ or –³Œø‚Èƒ_ƒ[ƒW‚Í–³‹
+        // ï¿½ï¿½ï¿½Sï¿½Ï‚ï¿½ or ï¿½ï¿½ï¿½ï¿½ï¿½Èƒ_ï¿½ï¿½ï¿½[ï¿½Wï¿½Í–ï¿½ï¿½ï¿½
         if (!isAlive || damage <= 0f) return;
 
-        // ƒ_ƒ[ƒW‚ğ“K—p
+        // ï¿½_ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½Kï¿½p
         health -= damage;
 
-        // HP‚ªƒ}ƒCƒiƒX‚É‚È‚ç‚È‚¢‚æ‚¤‚É•â³
+        // HPï¿½ï¿½ï¿½}ï¿½Cï¿½iï¿½Xï¿½É‚È‚ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É•â³
         if (health < 0)
         {
             health = 0;
         }
 
-        // HP‚ª0ˆÈ‰º‚É‚È‚Á‚½ê‡AGameOverˆ—i‰‰ñ‚Ì‚İj
+        // HPï¿½ï¿½0ï¿½È‰ï¿½ï¿½É‚È‚ï¿½ï¿½ï¿½ï¿½ê‡ï¿½AGameOverï¿½ï¿½ï¿½ï¿½ï¿½iï¿½ï¿½ï¿½ï¿½Ì‚İj
         if (health <= 0 && isAlive)
         {
             isAlive = false;
@@ -152,13 +161,13 @@ public class PlayerStatus : MonoBehaviour
     {
         if (other.CompareTag("EnemyAttack"))
         {
-            // ƒvƒŒƒCƒ„[‚ªUŒ‚’†‚È‚çƒ_ƒ[ƒW‚ğ–³Œø‰»
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
             if (playerAttack != null && playerAttack.IsAttacking())
             {
                 return;
             }
 
-            // ƒ_ƒ[ƒW‚ğó‚¯‚é
+            // ï¿½_ï¿½ï¿½ï¿½[ï¿½Wï¿½ï¿½ï¿½ó‚¯‚ï¿½
             AddDamage(1);
         }
     }

@@ -17,6 +17,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
     [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
+    [SerializeField] private Vector3 attackOffsetPos = Vector3.zero;
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -45,6 +46,8 @@ public class PlayerAttack : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        attackOffsetPos *= transform.localScale.x; // 攻撃オフセット位置をスケールに合わせる
+
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
         playerStatus = GetComponent<PlayerStatus>();
@@ -215,7 +218,7 @@ public class PlayerAttack : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, distanceToCamera));
             worldPos.z = transform.position.z;
 
-            direction = (worldPos - transform.position).normalized;
+            direction = (worldPos - transform.position + attackOffsetPos).normalized;
         }
         else
         {

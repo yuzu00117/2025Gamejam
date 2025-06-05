@@ -40,6 +40,7 @@ public class WeakPointEnemy : MonoBehaviour
     private Vector3 startPoint; // ラインの始点
     private Vector3 endPoint;   // ラインの終点
 
+
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
     private EnemyBasic basic;           // 敵の基本情報
@@ -49,6 +50,21 @@ public class WeakPointEnemy : MonoBehaviour
 
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
 
+    private void OnEnable()
+    {
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = true;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = false;
+        }
+    }
     /// <summary>
     /// 初期化処理
     /// </summary>
