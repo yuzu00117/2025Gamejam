@@ -60,7 +60,15 @@ public class PlayerStatus : MonoBehaviour
 
     public void AddDamage(float damage)
     {
-        health -= damage;
+        // プレイヤーが攻撃中ならダメージを無効化
+        if (playerAttack != null && playerAttack.IsAttacking())
+        {
+            return;
+        }
+        else
+        {
+            health -= damage;
+        }
 
         if (health <= 0)
         {
