@@ -97,7 +97,15 @@ public class PlayerController : MonoBehaviour
 
     public void KnokBack(Vector3 KnockBack)
     {
-                this.KnockBack += KnockBack;
+        // 攻撃中はノックバックを無効化
+        if (attack != null && attack.IsAttacking())
+        {
+            return;
+        }
+        else
+        {
+            this.KnockBack = KnockBack;
+        }
     }
 
     private void Ground()
