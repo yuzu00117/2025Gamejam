@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchPath: C:/Users/hirok/Desktop/GameJam-2025/GameJam-2025/Assets/StreamingAssets
   outputAssetsRoot: 
-  showPrivateCue: 0
+  showPrivateCue: 1
