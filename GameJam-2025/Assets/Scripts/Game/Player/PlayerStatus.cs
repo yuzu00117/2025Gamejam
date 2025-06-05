@@ -20,7 +20,7 @@ public class PlayerStatus : MonoBehaviour
         Pause,          // 一時停止効果
     }
 
-    public static event Action OnPlayerDamaged; // �v���C���[���_���[�W���󂯂��Ƃ��̃C�x���g
+    public static event Action OnPlayerDamaged; // プレイヤーがダメージを受けたときに呼び出されるイベント
     
     [Tooltip("１秒間に減少する体力の量を書いてね！")]
     [SerializeField] private float damagePerSecond = 1.0f; // 1秒間に減少する体力の量
@@ -61,14 +61,9 @@ public class PlayerStatus : MonoBehaviour
         AddTimeDamage(damagePerSecond * Time.deltaTime);
     }
 
-    // �G����̃_���[�W���󂯂鏈��
+    // プレイヤーがダメージを受ける処理
     public void AddDamage(float damage)
     {
-        // ���S�ς� or �����ȃ_���[�W�͖���
-        if (!isAlive || damage <= 0f) return;
-
-        // �_���[�W��K�p
-        health -= damage;
         // プレイヤーが攻撃中ならダメージを無効化
         if (playerAttack != null && playerAttack.IsAttacking())
         {
@@ -77,18 +72,17 @@ public class PlayerStatus : MonoBehaviour
         else
         {
             health -= damage;
+            // HPが減少したらUIを揺らす
+            OnPlayerDamaged?.Invoke();
         }
 
-        // HP���}�C�i�X�ɂȂ�Ȃ��悤�ɕ␳
+        // HPが0未満になったら0に設定
         if (health < 0)
         {
             health = 0;
         }
 
-        // UI��U��������
-        OnPlayerDamaged?.Invoke();
-
-        // HP��0�ȉ��ɂȂ����ꍇ�AGameOver�����i����̂݁j
+        //　HPが0になったらゲームオーバー
         if (health <= 0 && isAlive)
         {
             isAlive = false;
@@ -96,22 +90,22 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
-    // ���Ԍo�߂Ŏ󂯂�_���[�W
+    // 時間経過によって受けるダメージ処理
     private void AddTimeDamage(float damage)
     {
-        // ���S�ς� or �����ȃ_���[�W�͖���
+        // 死亡済み or 無効なダメージは無視
         if (!isAlive || damage <= 0f) return;
 
-        // �_���[�W��K�p
+        // ダメージを受ける
         health -= damage;
 
-        // HP���}�C�i�X�ɂȂ�Ȃ��悤�ɕ␳
+        // HPが0未満になったら0に設定
         if (health < 0)
         {
             health = 0;
         }
 
-        // HP��0�ȉ��ɂȂ����ꍇ�AGameOver�����i����̂݁j
+        // HPが0になったらゲームオーバー
         if (health <= 0 && isAlive)
         {
             isAlive = false;
@@ -167,7 +161,7 @@ public class PlayerStatus : MonoBehaviour
                 return;
             }
 
-            // �_���[�W���󂯂�
+            // ダメージを受ける
             AddDamage(1);
         }
     }
