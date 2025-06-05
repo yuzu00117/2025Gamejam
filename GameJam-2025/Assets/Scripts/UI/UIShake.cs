@@ -25,6 +25,10 @@ public class UIShake : MonoBehaviour
     private bool isShaking = false;
     private float shakeTime = 0.0f;
 
+    [SerializeField] private float uiDuration = 1.0f; // UI振動時間
+    [SerializeField] private float uiMagnitude = 20.0f; // UI振動振幅
+    [SerializeField] private float uiVibration = 10.0f; // UI振動振動
+
     void Start()
     {
         startPos = transform.localPosition;
@@ -72,5 +76,24 @@ public class UIShake : MonoBehaviour
     {
         float noise = Mathf.PerlinNoise(offset + time * speed, 0.0f);
         return (noise - 0.5f) * 2.0f;
+    }
+
+    // イベントを登録して、プレイヤーがダメージを受けたときに振動を開始する
+    private void OnEnable()
+    {
+        PlayerStatus.OnPlayerDamaged += StartShakeOnDamage;
+    }
+
+    // イベントを解除して、プレイヤーがダメージを受けたときに振動を開始しないようにする
+    private void OnDisable()
+    {
+        PlayerStatus.OnPlayerDamaged -= StartShakeOnDamage;
+    }
+
+    // プレイヤーがダメージを受けたときに振動を開始する
+    private void StartShakeOnDamage()
+    {
+        Debug.Log("Player damaged, starting UI shake.");
+        StartShake(uiDuration, uiMagnitude, uiVibration);
     }
 }
