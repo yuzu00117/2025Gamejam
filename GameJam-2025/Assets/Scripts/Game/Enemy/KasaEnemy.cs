@@ -35,7 +35,6 @@ public class KasaEnemy : EnemyBasic
     private int dashPlatformLayer;
 
     WeakPointEnemy weakPointEnemy;
-    LineRenderer lineRenderer;
 
     void Start()
     {
