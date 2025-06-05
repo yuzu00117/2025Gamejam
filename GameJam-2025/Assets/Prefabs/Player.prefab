@@ -262,6 +262,8 @@ MonoBehaviour:
   attackObj: {fileID: 8295427069996708660}
   afterImageObj: {fileID: 4593617392404902489, guid: 5b19d474885d16f42afa0e65ff03d90e, type: 3}
   afterImageInterval: 0.05
+  slomotionPer: 0.5
+  attackOffsetPos: {x: 0, y: 0, z: 0}
 --- !u!114 &3766591438884305061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -653,10 +655,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 689065243047839642, guid: b2985bee0b468224a81390147964d7f6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 689065243047839642, guid: b2985bee0b468224a81390147964d7f6, type: 3}
-      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 689065243047839642, guid: b2985bee0b468224a81390147964d7f6, type: 3}
