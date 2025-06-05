@@ -54,12 +54,12 @@ public class EnemySpawner : MonoBehaviour
             yield return new WaitUntil(() => AllEnemiesDefeated());
             yield return SpawnEnemyGroupWithDelay();
         }
-        // 最大スポーン回数に達したら自分自身を破棄
-        // Destroy(gameObject);
         // 最後のWaveも全滅した後に通知（ここでようやくフェーズ進行）
         yield return new WaitUntil(() => AllEnemiesDefeated());
         Debug.Log("[EnemySpawner] スポーン完了＆全敵撃破 → 完了通知送信");
         OnAllEnemiesDefeated?.Invoke();
+        // 最大スポーン回数に達したら自分自身を破棄
+        Destroy(gameObject);
         
         
     }
