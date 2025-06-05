@@ -36,12 +36,22 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+        GamePlayManager.instance.AddCombo();
 
 
-        if (player != null) {
+        if (player != null)
+        {
             player.AddHealth(status.healPlayer);
         }
-
+        
+        // EnemyDestroyNotifier���A�^�b�`����Ă���Βʒm
+        // �G�l�~�[��Destroy���ꂽ���Ƃ�ʒm����⏕�R���|�[�l���g�B
+        // �X�|�i�[���G�l�~�[�̏��ł����m���邽�߂ɗ��p�B
+        var notifier = GetComponent<EnemyDestroyNotifier>();
+        if (notifier != null)
+        {
+            notifier.OnDestroyed?.Invoke();
+        }
         
         AttackSE();
 
@@ -62,13 +72,13 @@ public abstract class EnemyBasic : MonoBehaviour
                 Debug.LogWarning("CriAtomSourceがアタッチされていません。");
             }
         }
-        
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Attack") {
+        if (other.tag == "Attack")
+        {
             //AddDamage(status.)
         }
     }
@@ -77,14 +87,16 @@ public abstract class EnemyBasic : MonoBehaviour
     {
         health -= damage;
 
-        if (health <= 0.0f) {
+        if (health <= 0.0f)
+        {
             Destroy(gameObject);
         }
     }
 
     public virtual Mesh GetMesh()
     {
-        if (sharedMash == null) {
+        if (sharedMash == null)
+        {
             sharedMash = GetComponent<MeshFilter>().sharedMesh;
         }
 

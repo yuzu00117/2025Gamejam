@@ -1,111 +1,123 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+/// <summary>
+/// ã‚¨ãƒãƒŸãƒ¼ã‚’è‡ªå‹•çš„ã«ã‚¹ãƒãƒ¼ãƒ³ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚
+/// </summary>
+/// <remarks>
+/// <para><b>æ¦‚è¦:</b></para>
+/// <para>ãƒ»3ç¨®é¡ã®ã‚¨ãƒãƒŸãƒ¼ãƒ—ãƒ¬ãƒãƒ–ï¼ˆEnemyType1, EnemyType2, EnemyType3ï¼‰ã‚’Inspectorã§æŒ‡å®šå¯èƒ½ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³é–“éš”ã€ã‚¹ãƒãƒ¼ãƒ³ä½ç½®ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã€private IEnumerator SpawnEnemiesLoop()ã‚’è¨­å®šå¯èƒ½ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³æ™‚ã¯å·¦ãƒ»ä¸­å¤®ãƒ»å³ã®3ç®‡æ‰€ã«é †ç•ªã«ã‚¨ãƒãƒŸãƒ¼ã‚’å‡ºç¾ã•ã›ã‚‹ã€‚</para>
+/// <para>ãƒ»ã‚¹ãƒãƒ¼ãƒ³ã—ãŸã‚¨ãƒãƒŸãƒ¼ãŒã™ã¹ã¦å€’ã•ã‚Œã‚‹ã¾ã§ã€æ¬¡ã®ã‚¨ãƒãƒŸãƒ¼ã¯ã‚¹ãƒãƒ¼ãƒ³ã—ãªã„ã€‚</para>
+/// <para>ãƒ»ãƒ—ãƒ¬ãƒãƒ–ãŒæœªè¨­å®šã®å ´åˆã¯è­¦å‘Šã‚’å‡ºåŠ›ã€‚</para>
+/// </remarks>
+
 
 public class EnemySpawner : MonoBehaviour
 {
-    // ƒXƒ|[ƒ“‚Ìƒ‚[ƒhi1‰ñ‚Ì‚İ or ˆê’èŠÔŠu‚ÅƒXƒ|[ƒ“j
-    public enum SpawnMode { Once, Seconds }
+    [Header("ã‚¨ãƒãƒŸãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–")]
 
-    // ƒXƒ|[ƒ“‚·‚éƒGƒlƒ~[‚Ìí—Şiƒ‰ƒ“ƒ_ƒ€E¶•¨‚Ì‚İE‹@ŠB‚Ì‚İj
-    public enum SpawnType { Random, BiologicalOnly, MechanicalOnly }
+    // ã‚¹ãƒãƒ¼ãƒ³ã™ã‚‹ã‚¨ãƒãƒŸãƒ¼ã®ãƒ—ãƒ¬ãƒãƒ–ã‚’æŒ‡å®š
+    [SerializeField] private GameObject EnemyType1; 
+    [SerializeField] private GameObject EnemyType2; 
+    [SerializeField] private GameObject EnemyType3;
 
-    [Header("ƒGƒlƒ~[‚ÌƒvƒŒƒnƒu")]
-    [SerializeField] private GameObject biologicalEnemyPrefab; // ¶•¨ƒGƒlƒ~[‚ÌƒvƒŒƒnƒu
-    [SerializeField] private GameObject mechanicalEnemyPrefab; // ‹@ŠBƒGƒlƒ~[‚ÌƒvƒŒƒnƒu
+    [Header("ã‚¹ãƒãƒ¼ãƒ³ä½ç½®ã®è¨­å®š")]
+    [SerializeField, Tooltip("ã‚¹ãƒãƒ¼ãƒ³ã‚ªãƒ•ã‚»ãƒƒãƒˆè·é›¢ï¼ˆå·¦å³ï¼‰")] private float spawnOffsetX = 2.0f; // å·¦å³ã®ã‚¹ãƒãƒ¼ãƒ³ã‚ªãƒ•ã‚»ãƒƒãƒˆè·é›¢
+    [SerializeField, Tooltip("å„ã‚¹ãƒãƒ¼ãƒ³ä½ç½®é–“ã®ãƒ‡ã‚£ãƒ¬ã‚¤æ™‚é–“ï¼ˆç§’ï¼‰")] private float spawnDelayBetweenPositions = 0.3f; // å„ã‚¹ãƒãƒ¼ãƒ³ä½ç½®é–“ã®ãƒ‡ã‚£ãƒ¬ã‚¤æ™‚é–“
 
-    [Header("ƒXƒ|[ƒ“İ’è")]
-    [SerializeField] private SpawnMode spawnMode = SpawnMode.Seconds; // ƒXƒ|[ƒ“ƒ‚[ƒh‘I‘ğ
-    [SerializeField] private SpawnType spawnType = SpawnType.Random; // ƒXƒ|[ƒ“•û®‚Ì‘I‘ğ
-    [SerializeField] private float spawnInterval = 2.0f; // ƒXƒ|[ƒ“ŠÔŠui•bj
+    [Header("ã‚¹ãƒãƒ¼ãƒ³å›æ•°è¨­å®š")]
+    [SerializeField, Tooltip("ã‚¹ãƒãƒ¼ãƒ³ã•ã›ã‚‹æœ€å¤§å›æ•°ï¼ˆ0ä»¥ä¸‹ã¯ã‚¹ãƒãƒ¼ãƒ³ã—ãªã„ï¼‰")]
+    private int maxSpawnCount = 1;
 
-    [Header("ƒXƒ|[ƒ“ˆÊ’u‚Ìİ’è")]
-    [SerializeField] private float spawnOffsetX = 2.0f; // ¶‰E‚ÌƒXƒ|[ƒ“ƒIƒtƒZƒbƒg‹——£
-    [SerializeField] private float spawnDelayBetweenPositions = 0.3f; // ŠeƒXƒ|[ƒ“ˆÊ’uŠÔ‚ÌƒfƒBƒŒƒCŠÔ
-
-    private Vector3 spawnCenter; // ƒXƒ|[ƒ“‚Ì’†SÀ•Wiƒ[ƒ‹ƒhÀ•Wj
-    private bool spawnOnce = false; // ˆê‰ñ‚¾‚¯ƒXƒ|[ƒ“‚µ‚½‚©‚Ì”»’èiSpawnMode.Once—pj
+    private int currentSpawnCount = 0;
+    private Vector3 spawnCenter;
+    private List<GameObject> spawnedEnemies = new List<GameObject>();
 
     private void Start()
     {
-        // ƒXƒ|[ƒ“‚ÌŠî€À•W‚ğæ“¾
         spawnCenter = transform.position;
         Debug.Log($"[EnemySpawner] Spawn Center Position: {spawnCenter}");
-
-        // ƒXƒ|[ƒ“ƒ‚[ƒh‚É‰‚¶‚Äˆ—‚ğŠJn
-        if (spawnMode == SpawnMode.Seconds)
-        {
-            StartCoroutine(SpawnEnemiesLoop()); // ˆê’èŠÔŠu‚ÅƒXƒ|[ƒ“‚ğŒJ‚è•Ô‚·
-        }
-        else if (spawnMode == SpawnMode.Once)
-        {
-            StartCoroutine(SpawnEnemyGroupWithDelay()); // 1‰ñ‚¾‚¯ƒXƒ|[ƒ“
-        }
+        StartCoroutine(SpawnEnemiesLoop());
     }
 
-    // ˆê’èŠÔŠu‚²‚Æ‚ÉƒGƒlƒ~[‚ğƒXƒ|[ƒ“‚·‚é
     private IEnumerator SpawnEnemiesLoop()
     {
-        while (true)
+        for (currentSpawnCount = 0; currentSpawnCount < maxSpawnCount; currentSpawnCount++)
         {
-            yield return new WaitForSeconds(spawnInterval);
-            StartCoroutine(SpawnEnemyGroupWithDelay());
+            yield return new WaitUntil(() => AllEnemiesDefeated());
+            yield return SpawnEnemyGroupWithDelay();
         }
+        Destroy(gameObject);
     }
 
-    // 0.5•b‚ÌƒfƒBƒŒƒCŒã‚ÉƒXƒ|[ƒ“‚ğÀs
     private IEnumerator SpawnEnemyGroupWithDelay()
     {
         yield return new WaitForSeconds(0.5f);
-        StartCoroutine(SpawnEnemiesWithDelay());
+        yield return StartCoroutine(SpawnEnemiesWithDelay());
     }
 
-    // ŠeƒXƒ|[ƒ“ˆÊ’u‚ÉƒfƒBƒŒƒC‚ğ‚©‚¯‚È‚ª‚çƒGƒlƒ~[‚ğƒXƒ|[ƒ“
     private IEnumerator SpawnEnemiesWithDelay()
     {
-        if (spawnMode == SpawnMode.Once && spawnOnce) yield break; // 1‰ñ‚Ì‚İ‚Ìƒ‚[ƒh‚ÅŠù‚ÉƒXƒ|[ƒ“Ï‚İ‚È‚çI—¹
-        spawnOnce = true;
+        spawnedEnemies.Clear();
 
-        // ƒXƒ|[ƒ“ˆÊ’u‚ğŒˆ’è
-        Vector3 posLeft = transform.position + Vector3.left * spawnOffsetX; // ¶‚ÌƒXƒ|[ƒ“ˆÊ’u
-        Vector3 posCenter = transform.position; // ’†‰›‚ÌƒXƒ|[ƒ“ˆÊ’u
-        Vector3 posRight = transform.position + Vector3.right * spawnOffsetX; // ‰E‚ÌƒXƒ|[ƒ“ˆÊ’u
+        Vector3 posLeft = transform.position + Vector3.left * spawnOffsetX;
+        Vector3 posCenter = transform.position;
+        Vector3 posRight = transform.position + Vector3.right * spawnOffsetX;
 
         Debug.Log($"Spawn Positions: Left={posLeft}, Center={posCenter}, Right={posRight}");
 
-        // ¶‚ÌˆÊ’u‚ÉƒGƒlƒ~[‚ğƒXƒ|[ƒ“
         yield return StartCoroutine(SpawnEnemyWithDelay(posCenter));
-
-        // ’†‰›‚ÌˆÊ’u‚ÉƒGƒlƒ~[‚ğƒXƒ|[ƒ“
         yield return StartCoroutine(SpawnEnemyWithDelay(posLeft));
-
-        // ‰E‚ÌˆÊ’u‚ÉƒGƒlƒ~[‚ğƒXƒ|[ƒ“
         yield return StartCoroutine(SpawnEnemyWithDelay(posRight));
     }
 
-    // w’è‚ÌˆÊ’u‚ÉƒGƒlƒ~[‚ğƒXƒ|[ƒ“‚·‚éiƒfƒBƒŒƒC‚ ‚èj
     private IEnumerator SpawnEnemyWithDelay(Vector3 worldPosition)
     {
-        yield return new WaitForSeconds(spawnDelayBetweenPositions); // w’è‚µ‚½ƒfƒBƒŒƒCŠÔ‘Ò‹@
+        yield return new WaitForSeconds(spawnDelayBetweenPositions);
         SpawnEnemyAtPosition(worldPosition);
     }
 
-    // ƒGƒlƒ~[‚ğƒXƒ|[ƒ“‚³‚¹‚é
     private void SpawnEnemyAtPosition(Vector3 worldPosition)
     {
-        // ƒXƒ|[ƒ“ƒ^ƒCƒv‚É‰‚¶‚½ƒGƒlƒ~[‚Ì‘I‘ğ
-        GameObject enemyPrefab = spawnType switch
-        {
-            SpawnType.Random => Random.Range(0, 2) == 0 ? biologicalEnemyPrefab : mechanicalEnemyPrefab,
-            SpawnType.BiologicalOnly => biologicalEnemyPrefab,
-            SpawnType.MechanicalOnly => mechanicalEnemyPrefab,
-            _ => null
-        };
+        GameObject[] enemyPrefabs = { EnemyType1, EnemyType2, EnemyType3 };
+        GameObject enemyPrefab = null;
 
-        // ‘I‘ğ‚³‚ê‚½ƒGƒlƒ~[‚ª‘¶İ‚·‚ê‚ÎƒXƒ|[ƒ“
+        for (int i = 0; i < enemyPrefabs.Length; i++)
+        {
+            enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+            if (enemyPrefab != null) break;
+        }
+
         if (enemyPrefab != null)
         {
             GameObject spawnedEnemy = Instantiate(enemyPrefab, worldPosition, Quaternion.identity);
-            spawnedEnemy.transform.SetParent(null, true); // e‚ğ‰ğœ‚µƒ[ƒ‹ƒhÀ•W‚ÉŒÅ’è
+            spawnedEnemy.transform.SetParent(null, true);
+            spawnedEnemies.Add(spawnedEnemy);
+
+            var destroyNotifier = spawnedEnemy.AddComponent<EnemyDestroyNotifier>();
+            destroyNotifier.OnDestroyed += () => spawnedEnemies.Remove(spawnedEnemy);
         }
+        else
+        {
+            Debug.LogWarning("No valid enemy prefab found to spawn.");
+        }
+    }
+
+    private bool AllEnemiesDefeated()
+    {
+        spawnedEnemies.RemoveAll(e => e == null);
+        return spawnedEnemies.Count == 0;
+    }
+}
+
+public class EnemyDestroyNotifier : MonoBehaviour
+{
+    public System.Action OnDestroyed;
+    private void OnDestroy()
+    {
+        OnDestroyed?.Invoke();
     }
 }
