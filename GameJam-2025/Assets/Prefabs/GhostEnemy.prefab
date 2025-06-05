@@ -108,7 +108,7 @@ MonoBehaviour:
   - 180
   allowedAngle: 20
   allowedDistance: 20
-  lineWidth: 3
+  lineWidth: 0.5
   lineThreshold: 1e-16
   matchRate: 0.5
   meshObjects:
@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3540725318260445992, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c69e466854da9f242a72106e47eff84a, type: 2}
     - target: {fileID: 919132149155446097, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
       propertyPath: m_Name
       value: obake_test_00
