@@ -5,6 +5,6 @@ public class SceneLoader : MonoBehaviour
 {
     public void LoadRyuu()
     {
-        SceneManager.LoadScene("Ryuu");   
+        SceneManager.LoadScene("Ryuu1");   
     }
 }

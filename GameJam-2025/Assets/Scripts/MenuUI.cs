@@ -11,17 +11,6 @@ public class MenuUI : MonoBehaviour
     
     private void Start() => Show(titleP);
 
-    //void Show(GameObject p)
-    //{
-    //    if (titleP) titleP.SetActive(false);
-    //    if (modeP) modeP.SetActive(false);
-
-
-    //    if (diffP != null)
-    //        diffP.SetActive(false);
-
-    //    p.SetActive(true);
-    //}
     void Show(GameObject p)
     {
         if (titleP) titleP.SetActive(false);
@@ -43,23 +32,15 @@ public class MenuUI : MonoBehaviour
         Show(diffP);                
     }
 
-    //public void ChooseEndless()
-    //{
-    //    GameSettings.Mode = GameMode.Endless;
-    //    SceneManager.LoadScene("EndlessScreen");
-    //}
 
 
     public void ChooseEndless()
     {
-       
         GameSettings.Mode = GameMode.Endless;
-
+        GameManager.instance.GameStart();
         //SceneManager.LoadScene("EndlessScreen");
         //SceneManager.LoadScene("EndlessScreen", LoadSceneMode.Single);
-        SceneManager.LoadScene("Ryuu", LoadSceneMode.Single);
-
-        // Invoke(nameof(LoadGameScene), 2f);
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);     
     }
 
 
@@ -69,14 +50,21 @@ public class MenuUI : MonoBehaviour
         LoadGameScene();
     }
 
-    //public void LoadGameScene()
-    //{
-    //    SceneManager.LoadScene("Ryuu"); 
-    //}
 
-    void LoadGameScene()
+    public void LoadGameScene()
     {
-        SceneManager.LoadScene("Ryuu", LoadSceneMode.Single);
+        Debug.Log("Loading Game Scene with Difficulty: " + GameSettings.Diff);
+        GameManager.instance.GameStart();
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
     }
 
+    public void Decide()              //ボタンが見える
+    {
+        LoadGameScene();
+    }
+
+    //public void LoadGameScene()       //ボタンが見える
+    //{
+    //    SceneManager.LoadScene("Ryuu1");   // ゲームシーン
+    //}
 }

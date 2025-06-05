@@ -269,8 +269,8 @@ MonoBehaviour:
   jumpAngleRange: 45
   isOnGround: 0
   slowRange: 8
-  currentStateName: 
-  groundRayDistance: 0.5
+  groundRayOffset: {x: 0, y: 0.55, z: 0}
+  groundRayDistance: 0.7
   playerYDiff: 5
   allowance: 2
   maxJumpHeight: 5
@@ -289,8 +289,15 @@ MonoBehaviour:
   offset: {x: 0, y: 0.92, z: 0}
   angle: 0
   lineLength: 3
-  allowedAngle: 10
-  allowedDistance: 10
+  isRandomDivide: 1
+  randAngles:
+  - 0
+  - 45
+  - 90
+  - 135
+  - 180
+  allowedAngle: 20
+  allowedDistance: 20
   lineWidth: 0.5
   lineThreshold: 1e-16
   matchRate: 0.5

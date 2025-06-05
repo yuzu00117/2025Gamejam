@@ -38,7 +38,7 @@ public class OniStateBase : StateBase
         OniStateBase nextState = (OniStateBase)GetNextState();
 
         Debug.Log("Exit: " + nextState.GetType().Name);
-        oni.currentStateName = nextState.GetType().Name;
+        //oni.currentStateName = nextState.GetType().Name;
 
         nextState.oni = oni;
         nextState.rb = rb;

@@ -8,8 +8,8 @@ public abstract class EnemyBasic : MonoBehaviour
     public ScoreInfo scoreInfo;
     PlayerStatus player;
 
-    public string cueSheetName = "CueSheet_1"; // 自分のCueSheet名
-    public string attackCueName = "ken";  // 攻撃時のSE名
+    public string cueSheetName = "Attack_Random_01"; // 自分のCueSheet名
+    public string attackCueName = "Attack_Random";  // 攻撃時のSE名
 
 
     private float health;
@@ -36,6 +36,7 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+        GamePlayManager.instance.AddCombo();
 
 
         if (player != null)

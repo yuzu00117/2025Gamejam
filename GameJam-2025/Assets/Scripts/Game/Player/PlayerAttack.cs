@@ -73,6 +73,8 @@ public class PlayerAttack : MonoBehaviour
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
             Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
             Time.fixedDeltaTime = Time.timeScale * 0.02f;
+            // 重力を弱くする
+            controller.ReduceGravity();
         }
         else if (!isAttacking)
         {
@@ -103,6 +105,8 @@ public class PlayerAttack : MonoBehaviour
 
             Time.timeScale = 1.0f;
             Time.fixedDeltaTime = Time.timeScale * 0.02f;
+            // 重力を有効化
+            controller.ResetGravity();
 
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
             //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
@@ -215,7 +219,7 @@ public class PlayerAttack : MonoBehaviour
         }
         else
         {
-            Vector2 input = context.ReadValue<Vector2>();
+            Vector2 input = context.ReadValue<Vector2>() * 0.5f; // 2025/05/27 入力感度を50%に調整
             direction = new Vector3(input.x, input.y, 0).normalized;
         }
     }

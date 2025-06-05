@@ -14,13 +14,13 @@ public class PlayerStatus : MonoBehaviour
     public enum Ability
     {
         None,
-        Skip,           // ƒXƒLƒbƒvŒø‰Ê
-        Rewind,         // Šª‚«–ß‚µŒø‰Ê
-        Pause,          // ˆê’â~Œø‰Ê
+        Skip,           // ã‚¹ã‚­ãƒƒãƒ—åŠ¹æœ
+        Rewind,         // å·»ãæˆ»ã—åŠ¹æœ
+        Pause,          // ä¸€æ™‚åœæ­¢åŠ¹æœ
     }
 
-    [Tooltip("‚P•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê‚ğ‘‚¢‚Ä‚ËI")]
-    [SerializeField] private float damagePerSecond = 1.0f; // 1•bŠÔ‚ÉŒ¸­‚·‚é‘Ì—Í‚Ì—Ê
+    [Tooltip("ï¼‘ç§’é–“ã«æ¸›å°‘ã™ã‚‹ä½“åŠ›ã®é‡ã‚’æ›¸ã„ã¦ã­ï¼")]
+    [SerializeField] private float damagePerSecond = 1.0f; // 1ç§’é–“ã«æ¸›å°‘ã™ã‚‹ä½“åŠ›ã®é‡
 
     [SerializeField] private Ability ability = Ability.Skip;
 
@@ -45,7 +45,7 @@ public class PlayerStatus : MonoBehaviour
 
         playerAttack = GetComponent<PlayerAttack>();
 
-        // ƒvƒŒƒCƒ„[‚Ì“ü—ÍƒAƒNƒVƒ‡ƒ“‚Ì‰Šú‰»ˆ—
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›ã‚¢ã‚¯ã‚·ãƒ§ãƒ³ã®åˆæœŸåŒ–å‡¦ç†
         inputAction = GetComponent<PlayerInputAction>();
         inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
         inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
@@ -60,7 +60,15 @@ public class PlayerStatus : MonoBehaviour
 
     public void AddDamage(float damage)
     {
-        health -= damage;
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
+        if (playerAttack != null && playerAttack.IsAttacking())
+        {
+            return;
+        }
+        else
+        {
+            health -= damage;
+        }
 
         if (health <= 0)
         {
@@ -113,7 +121,7 @@ public class PlayerStatus : MonoBehaviour
     {
         if (other.CompareTag("EnemyAttack"))
         {
-            // ƒvƒŒƒCƒ„[‚ªUŒ‚’†‚È‚çƒ_ƒ[ƒW‚ğ–³Œø‰»
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ”»æ’ƒä¸­ãªã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’ç„¡åŠ¹åŒ–
             if (playerAttack != null && playerAttack.IsAttacking())
             {
                 return;
