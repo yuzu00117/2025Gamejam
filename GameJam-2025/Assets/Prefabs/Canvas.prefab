@@ -1346,6 +1346,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   directionalOffset: {x: -50, y: 0, z: 0}
   comboDuration: 1
+  hitStopDuration: 0.1
+  hitStopDurationScale: 0.5
 --- !u!1 &4637772037099956724
 GameObject:
   m_ObjectHideFlags: 0
