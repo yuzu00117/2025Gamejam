@@ -286,7 +286,7 @@ MonoBehaviour:
   offset: {x: 0.5, y: 2, z: -20}
   shake: {fileID: 3371800941201150084}
   shakeDuration: 0.2
-  shakeMagnitude: 1.5
+  shakeMagnitude: 3
   shakeVibration: 20
 --- !u!1 &9136531987998703481
 GameObject:

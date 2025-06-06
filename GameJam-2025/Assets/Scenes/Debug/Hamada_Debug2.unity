@@ -24542,14 +24542,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1777605439}
-    - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
-      propertyPath: shakeMagnitude
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
-      propertyPath: shakeVibration
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 3667375929769525003, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
       propertyPath: m_Name
       value: Main Camera
