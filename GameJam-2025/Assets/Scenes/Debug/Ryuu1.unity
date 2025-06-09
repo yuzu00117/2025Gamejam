@@ -3191,6 +3191,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 97661572253270073, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 636273693266384923, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
       propertyPath: m_Name
       value: ResultCanvas
@@ -3202,6 +3206,10 @@ PrefabInstance:
     - target: {fileID: 1519541476939691758, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1824136600304315872, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3695459597596617117, guid: f93a7581c4eeffb42b1802b946977601, type: 3}
       propertyPath: m_Pivot.x
