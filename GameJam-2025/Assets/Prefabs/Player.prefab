@@ -262,8 +262,10 @@ MonoBehaviour:
   attackObj: {fileID: 8295427069996708660}
   afterImageObj: {fileID: 4593617392404902489, guid: 5b19d474885d16f42afa0e65ff03d90e, type: 3}
   afterImageInterval: 0.05
-  slomotionPer: 0.5
+  slomotionScale: 0.5
   attackOffsetPos: {x: 0, y: 0, z: 0}
+  interpolationFoward: 0.95
+  interpolationBackward: 0.97
 --- !u!114 &3766591438884305061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -537,6 +539,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4050cd7591ae96745aad3465565b4d5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uiDuration: 1
+  uiMagnitude: 20
+  uiVibration: 10
 --- !u!1001 &1847443634207437111
 PrefabInstance:
   m_ObjectHideFlags: 0
