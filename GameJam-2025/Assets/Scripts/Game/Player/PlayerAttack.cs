@@ -20,11 +20,13 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Vector3 attackOffsetPos = Vector3.zero;
     [SerializeField, Range(0.0f, 1.0f)] private float interpolationFoward = 0.95f;
     [SerializeField, Range(0.0f, 1.0f)] private float interpolationBackward = 0.97f;
+    [SerializeField, Range(0.0f, 1.0f)] private float targetPer = 0.8f; 
 
     private InputSystemActions inputActions;
     private PlayerController controller;
     private PlayerStatus playerStatus;
     private BoneAfterImage boneAfterImage;
+
 
     private int playerLayer;
     private int enemyLayer;
@@ -116,10 +118,17 @@ public class PlayerAttack : MonoBehaviour
                 isFirstAttack = true;
 
                 // ƒ`ƒƒ[ƒW‚Ì•âŠÔˆ—
-                if ((isMoveForwardGage && chargePer >= interpolationFoward) || 
-                    (!isMoveForwardGage && chargePer >= interpolationBackward)) {
-                    chargePer = 1.0f;
-                }
+                //if ((isMoveForwardGage && chargePer >= interpolationFoward) || 
+                //    (!isMoveForwardGage && chargePer >= interpolationBackward)) {
+                //    chargePer = 1.0f;
+                //}
+
+
+                // ChargePer‚ªtargetPer‚É‹ß‚¢‚Ù‚Ç1.0f‚É‹ß‚Ã‚­‚æ‚¤‚É•âŠÔ
+                float proximity = 1.0f - Mathf.Abs(chargePer - targetPer); // ‹——£‚ª¬‚³‚¢‚Ù‚Ç
+                chargePer = proximity;
+
+                Debug.Log($"Charge Per: {chargePer}");
 
                 float velPer = GetEndVelocity() / GetVelocity().magnitude;
                 velPer = Mathf.Clamp01(velPer - 0.3f);

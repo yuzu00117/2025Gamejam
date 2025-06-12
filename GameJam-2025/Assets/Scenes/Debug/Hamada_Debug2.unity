@@ -28447,6 +28447,10 @@ PrefabInstance:
       value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: targetPer
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: endVelocity
       value: 30
       objectReference: {fileID: 0}
@@ -28460,7 +28464,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: interpolationFoward
-      value: 0.95
+      value: 0.458
+      objectReference: {fileID: 0}
+    - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: interpolationBackward
+      value: 0.46
       objectReference: {fileID: 0}
     - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: groundRayDistance
