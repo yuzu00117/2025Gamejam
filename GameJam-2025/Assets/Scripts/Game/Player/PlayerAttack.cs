@@ -20,6 +20,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Vector3 attackOffsetPos = Vector3.zero;
     [SerializeField, Range(0.0f, 1.0f)] private float interpolationFoward = 0.95f;
     [SerializeField, Range(0.0f, 1.0f)] private float interpolationBackward = 0.97f;
+    [SerializeField, Range(0.0f, 1.0f)] private float interpolation = 0.95f;
     [SerializeField, Range(0.0f, 1.0f)] private float targetPer = 0.8f; 
 
     private InputSystemActions inputActions;
@@ -77,19 +78,10 @@ public class PlayerAttack : MonoBehaviour
     {
         if (isCharging && !isAttacking)
         {
-            chargeTime += isMoveForwardGage ? Time.deltaTime : -Time.deltaTime;
+            chargeTime += Time.deltaTime;
             slomotionTime += Time.deltaTime;
             chargePer = chargeTime / maxChargeTime;
             slomotionPer = slomotionTime / maxChargeTime;
-
-            // ゲージの往復処理
-            if (chargePer < 0.0f) {
-                chargePer = 0.0f;
-                isMoveForwardGage = true; // 前にゲージが進んでるか
-            } else if (chargePer > 1.0f) {
-                chargePer = 1.0f;
-                isMoveForwardGage = false; // 後ろにゲージが進んでるか
-            }
 
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
             slomotionPer = Mathf.Clamp01(slomotionPer); // 0.0f ~ 1.0f に制限
@@ -126,6 +118,10 @@ public class PlayerAttack : MonoBehaviour
 
                 // ChargePerがtargetPerに近いほど1.0fに近づくように補間
                 float proximity = 1.0f - Mathf.Abs(chargePer - targetPer); // 距離が小さいほど
+
+                // 補間処理
+                if (proximity > interpolation) proximity = 1.0f; 
+
                 chargePer = proximity;
 
                 Debug.Log($"Charge Per: {chargePer}");
