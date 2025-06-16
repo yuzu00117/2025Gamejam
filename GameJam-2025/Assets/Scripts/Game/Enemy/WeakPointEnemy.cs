@@ -45,6 +45,7 @@ public class WeakPointEnemy : MonoBehaviour
 
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
+    private PlayerStatus playerStatus; // プレイヤーのステータスへの参照
     private EnemyBasic basic;           // 敵の基本情報
     private Collider collider; // コライダー
     private bool isCut = false; // カットされたかどうかのフラグ
@@ -99,10 +100,11 @@ public class WeakPointEnemy : MonoBehaviour
         // プレイヤー情報取得
         GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
+        playerStatus = player.GetComponent<PlayerStatus>();
 
 
         // ランダムでラインを分割する場合
-        if(isRandomDivide && randAngles.Count > 0) {
+        if (isRandomDivide && randAngles.Count > 0) {
             angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
@@ -120,7 +122,13 @@ public class WeakPointEnemy : MonoBehaviour
         lineRenderer.SetPosition(1, endPoint);
 
         if(isCut) {
-            Cut();
+            basic.AddDamage(playerStatus.attackPower);
+
+            if (basic.IsAlive()) {
+                isCut = false;
+            } else {
+                Cut();
+            }
         }
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
