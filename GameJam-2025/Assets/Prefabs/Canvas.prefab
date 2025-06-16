@@ -416,7 +416,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0.00012207031, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &8744870164489257349
@@ -1164,7 +1164,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0.00024414062, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2285776021691976360
@@ -1346,6 +1346,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   directionalOffset: {x: -50, y: 0, z: 0}
   comboDuration: 1
+  hitStopDuration: 0.1
+  hitStopDurationScale: 0.5
 --- !u!1 &4637772037099956724
 GameObject:
   m_ObjectHideFlags: 0
@@ -1382,7 +1384,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 4, y: 38.3}
+  m_AnchoredPosition: {x: 4, y: 38.30005}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5331632876625238424
@@ -1536,6 +1538,7 @@ GameObject:
   - component: {fileID: 2328957917223454207}
   - component: {fileID: 1209874928000348416}
   - component: {fileID: 759170651293368060}
+  - component: {fileID: 1652822460271196491}
   m_Layer: 5
   m_Name: HPGage
   m_TagString: Untagged
@@ -1602,6 +1605,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1652822460271196491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784886294456216022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4050cd7591ae96745aad3465565b4d5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDuration: 1
+  uiMagnitude: 20
+  uiVibration: 10
 --- !u!1 &4826575764010885187
 GameObject:
   m_ObjectHideFlags: 0
@@ -1744,7 +1762,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8467932955983313911
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2113,6 +2131,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4050cd7591ae96745aad3465565b4d5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uiDuration: 1
+  uiMagnitude: 20
+  uiVibration: 10
 --- !u!114 &5787501359640405987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2242,6 +2263,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4050cd7591ae96745aad3465565b4d5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  uiDuration: 1
+  uiMagnitude: 20
+  uiVibration: 10
 --- !u!114 &6726340524776677580
 MonoBehaviour:
   m_ObjectHideFlags: 0

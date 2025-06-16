@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GamePlayManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class GamePlayManager : MonoBehaviour
     private int prevComboCount = 0; // 前のコンボのカウント
     private float comboTimer = 0f; // コンボのタイマー
     [SerializeField] private float comboDuration = 2f; // コンボの持続時間
+    public event Action OnAddCombo; // コンボが追加されたときのイベント
 
     private void Awake()
     {
@@ -43,6 +45,8 @@ public class GamePlayManager : MonoBehaviour
             isComboActive = true;
             comboCount = 1;
         }
+
+        OnAddCombo?.Invoke(); // コンボが追加されたときのイベントを呼び出す
     }
 
     public int GetComboCount()

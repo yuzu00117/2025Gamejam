@@ -95,19 +95,26 @@ public class PlayerAttack : MonoBehaviour
             {
                 isAttacking = true;
                 isFirstAttack = true;
+
+                float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                Time.timeScale = 1.0f;
+                Time.fixedDeltaTime = Time.timeScale * 0.02f;
             }
             else
             {
                 isAttacking = false;
+
+                float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                Time.timeScale = 1.0f;
+                Time.fixedDeltaTime = Time.timeScale * 0.02f;
             }
 
             
         } else {
-            float velPer = GetEndVelocity() / GetVelocity().magnitude;
-            velPer = Mathf.Clamp01(velPer - 0.3f);
-
-            Time.timeScale = 1.0f;
-            Time.fixedDeltaTime = Time.timeScale * 0.02f;
             // èdóÕÇóLå¯âª
             controller.ResetGravity();
 
@@ -166,6 +173,7 @@ public class PlayerAttack : MonoBehaviour
             attackPoints.Add(transform.position);
 
         }
+        // çUåÇèIóπ
         else if (velocity.magnitude <= endVelocity && isAttacking)
         {
             controller.canControll = true;
