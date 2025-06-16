@@ -8,8 +8,8 @@ public abstract class EnemyBasic : MonoBehaviour
     public ScoreInfo scoreInfo;
     PlayerStatus player;
 
-    public string cueSheetName = "CueSheet_1"; // 自分のCueSheet名
-    public string attackCueName = "ken";  // 攻撃時のSE名
+    public string cueSheetName = "Attack_Random_02"; // 自分のCueSheet名
+    public string attackCueName = "Attack_Random";  // 攻撃時のSE名
 
 
     private float health;
@@ -36,16 +36,26 @@ public abstract class EnemyBasic : MonoBehaviour
     protected virtual void OnDestroy()
     {
         GameManager.instance.AddScore(scoreInfo);
+        GamePlayManager.instance.AddCombo();
 
 
-        if (player != null) {
+        if (player != null)
+        {
             player.AddHealth(status.healPlayer);
         }
-
+        
+        // EnemyDestroyNotifier���A�^�b�`����Ă���Βʒm
+        // �G�l�~�[��Destroy���ꂽ���Ƃ�ʒm����⏕�R���|�[�l���g�B
+        // �X�|�i�[���G�l�~�[�̏��ł����m���邽�߂ɗ��p�B
+        var notifier = GetComponent<EnemyDestroyNotifier>();
+        if (notifier != null)
+        {
+            notifier.OnDestroyed?.Invoke();
+        }
         
         AttackSE();
 
-            void AttackSE()
+        void AttackSE()
         {
             // 攻撃処理（ここにアニメーション再生などを入れる）
             Debug.Log("Player Attack!");
@@ -56,19 +66,20 @@ public abstract class EnemyBasic : MonoBehaviour
             {
                 atomSource.cueSheet = cueSheetName;
                 atomSource.Play(attackCueName);
+                Debug.Log("倒した");
             }
             else
             {
                 Debug.LogWarning("CriAtomSourceがアタッチされていません。");
             }
         }
-        
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Attack") {
+        if (other.tag == "Attack")
+        {
             //AddDamage(status.)
         }
     }
@@ -77,14 +88,16 @@ public abstract class EnemyBasic : MonoBehaviour
     {
         health -= damage;
 
-        if (health <= 0.0f) {
+        if (health <= 0.0f)
+        {
             Destroy(gameObject);
         }
     }
 
     public virtual Mesh GetMesh()
     {
-        if (sharedMash == null) {
+        if (sharedMash == null)
+        {
             sharedMash = GetComponent<MeshFilter>().sharedMesh;
         }
 

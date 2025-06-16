@@ -36,12 +36,11 @@ public class MenuUI : MonoBehaviour
 
     public void ChooseEndless()
     {
-       
-            GameSettings.Mode = GameMode.Endless;
-
-            SceneManager.LoadScene("Ryuu1", LoadSceneMode.Single);
-
-       
+        GameSettings.Mode = GameMode.Endless;
+        GameManager.instance.GameStart();
+        //SceneManager.LoadScene("EndlessScreen");
+        //SceneManager.LoadScene("EndlessScreen", LoadSceneMode.Single);
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);     
     }
 
 
@@ -54,7 +53,9 @@ public class MenuUI : MonoBehaviour
 
     public void LoadGameScene()
     {
-        SceneManager.LoadScene("Ryuu1", LoadSceneMode.Single);
+        Debug.Log("Loading Game Scene with Difficulty: " + GameSettings.Diff);
+        GameManager.instance.GameStart();
+        SceneManager.LoadScene("Stage1", LoadSceneMode.Single);
     }
 
     public void Decide()              //ボタンが見える

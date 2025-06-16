@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.VFX;
 
 /// <summary>
 /// 弱点ラインを持つ敵クラス
@@ -15,23 +17,31 @@ public class WeakPointEnemy : MonoBehaviour
     public float angle = 0.0f;
     // ラインの長さ
     public float lineLength = 3.0f;
-    
+
+    // ラインをランダムに分割するかどうかのフラグ
+    public bool isRandomDivide = true;
+
+    // ラインの角度の種類
+    public List<float> randAngles = new List<float> { 0.0f, 45.0f, 90.0f, 135.0f, 180.0f };
+
     // 許容される攻撃角度
-    public float allowedAngle = 10.0f;
+    public float allowedAngle = 20.0f; // 2025/05/27 角度を10度から20度に変更 
     // ラインからの許容距離
-    public float allowedDistance = 10.0f;
+    public float allowedDistance = 20.0f; // 2025/05/27 距離を10から20に変更
 
     // ラインの幅（太さ）
-    public float lineWidth = 3.0f;
+    public float lineWidth = 1.0f;
 
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
     [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
+    [SerializeField] private VisualEffect hitSennEffectPrefab;
 
     [SerializeField] private float cutForce = 5.0f; // カット後のオブジェクトに与える力
 
     private Vector3 startPoint; // ラインの始点
     private Vector3 endPoint;   // ラインの終点
+
 
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
@@ -42,6 +52,21 @@ public class WeakPointEnemy : MonoBehaviour
 
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
 
+    private void OnEnable()
+    {
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = true;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = false;
+        }
+    }
     /// <summary>
     /// 初期化処理
     /// </summary>
@@ -61,8 +86,8 @@ public class WeakPointEnemy : MonoBehaviour
 
         // ラインレンダラーの設定
         lineRenderer.positionCount = 2;
-        lineRenderer.startWidth = 0.1f;
-        lineRenderer.endWidth = 0.1f;
+        lineRenderer.startWidth = lineWidth;
+        lineRenderer.endWidth = lineWidth;
         lineRenderer.startColor = Color.red;
         lineRenderer.endColor = Color.red;
         lineRenderer.useWorldSpace = true;
@@ -74,6 +99,12 @@ public class WeakPointEnemy : MonoBehaviour
         // プレイヤー情報取得
         GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
+
+
+        // ランダムでラインを分割する場合
+        if(isRandomDivide && randAngles.Count > 0) {
+            angle = randAngles[Random.Range(0, randAngles.Count)];
+        }
     }
 
     /// <summary>
@@ -390,6 +421,7 @@ public class WeakPointEnemy : MonoBehaviour
                 Destroy(gameObject);
             }
         } else {
+            // スキンメッシュだったらfilterとrendererを生成
             SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
             if (smr != null) {
                 Mesh mesh = new Mesh();
@@ -406,15 +438,42 @@ public class WeakPointEnemy : MonoBehaviour
 
                 DestroyImmediate(smr);
             }
+
+            // カットオブジェクトが自分自身の子供だったら、親を削除
+            if (IsParentMe(cutObject.transform.parent)) {
+                cutObject.transform.SetParent(null);
+                Destroy(gameObject);
+            }
         }
 
         // ラインを削除
         //Destroy(lineRenderer.gameObject);
+
+        // ヒットエフェクトを再生
+        PlayHitEffect();
 
         // カット処理
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
 
+    }
+
+    private void PlayHitEffect()
+    {
+        if (hitSennEffectPrefab != null)
+        {
+            // 一閃の中心位置（startとendの中間）に再生
+            Vector3 center = (startPoint + endPoint) * 0.5f;
+            Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
+            Instantiate(hitSennEffectPrefab, center, rot).Play();
+        }
+    }
+
+    bool IsParentMe(Transform parent)
+    {
+        if (parent == null) return false;
+        if (parent == transform) return true;
+        return IsParentMe(parent.parent);
     }
 }

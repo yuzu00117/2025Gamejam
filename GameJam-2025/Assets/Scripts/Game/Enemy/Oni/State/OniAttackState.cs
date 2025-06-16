@@ -1,5 +1,3 @@
-using Unity.Hierarchy;
-using UnityEditor.Build;
 using UnityEngine;
 
 public class OniAttackState : OniStateBase

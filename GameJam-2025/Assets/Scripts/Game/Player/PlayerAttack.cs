@@ -17,6 +17,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
     [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
+    [SerializeField] private Vector3 attackOffsetPos = Vector3.zero;
 
     private InputSystemActions inputActions;
     private PlayerController controller;
@@ -45,6 +46,8 @@ public class PlayerAttack : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        attackOffsetPos *= transform.localScale.x; // 攻撃オフセット位置をスケールに合わせる
+
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         controller = GetComponent<PlayerController>();
         playerStatus = GetComponent<PlayerStatus>();
@@ -73,6 +76,8 @@ public class PlayerAttack : MonoBehaviour
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
             Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
             Time.fixedDeltaTime = Time.timeScale * 0.02f;
+            // 重力を弱くする
+            controller.ReduceGravity();
         }
         else if (!isAttacking)
         {
@@ -90,19 +95,28 @@ public class PlayerAttack : MonoBehaviour
             {
                 isAttacking = true;
                 isFirstAttack = true;
+
+                float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                Time.timeScale = 1.0f;
+                Time.fixedDeltaTime = Time.timeScale * 0.02f;
             }
             else
             {
                 isAttacking = false;
+
+                float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                Time.timeScale = 1.0f;
+                Time.fixedDeltaTime = Time.timeScale * 0.02f;
             }
 
             
         } else {
-            float velPer = GetEndVelocity() / GetVelocity().magnitude;
-            velPer = Mathf.Clamp01(velPer - 0.3f);
-
-            Time.timeScale = 1.0f;
-            Time.fixedDeltaTime = Time.timeScale * 0.02f;
+            // 重力を有効化
+            controller.ResetGravity();
 
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
             //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
@@ -159,6 +173,7 @@ public class PlayerAttack : MonoBehaviour
             attackPoints.Add(transform.position);
 
         }
+        // 攻撃終了
         else if (velocity.magnitude <= endVelocity && isAttacking)
         {
             controller.canControll = true;
@@ -211,11 +226,11 @@ public class PlayerAttack : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, distanceToCamera));
             worldPos.z = transform.position.z;
 
-            direction = (worldPos - transform.position).normalized;
+            direction = (worldPos - transform.position + attackOffsetPos).normalized;
         }
         else
         {
-            Vector2 input = context.ReadValue<Vector2>();
+            Vector2 input = context.ReadValue<Vector2>() * 0.5f; // 2025/05/27 入力感度を50%に調整
             direction = new Vector3(input.x, input.y, 0).normalized;
         }
     }
