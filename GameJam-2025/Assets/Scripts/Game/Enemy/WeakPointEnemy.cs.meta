@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 288a07622b0dcd140a076187e4a5180f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - hitSennEffectPrefab: {fileID: 195352681889943872, guid: 052fe40d3c96bad4c8508bd152e4b3c2, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
