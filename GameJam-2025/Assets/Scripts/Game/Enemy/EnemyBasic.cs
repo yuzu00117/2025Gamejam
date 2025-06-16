@@ -108,4 +108,10 @@ public abstract class EnemyBasic : MonoBehaviour
     {
         return player;
     }
+
+    // health が 0 以下じゃなかったら true を返す
+    public bool IsAlive()
+    {
+        return health > 0.0f;
+    }
 }
