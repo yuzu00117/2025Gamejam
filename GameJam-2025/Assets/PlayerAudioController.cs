@@ -3,8 +3,12 @@ using CriWare;
 
 public class PlayerAudioController : MonoBehaviour
 {
-    public string cueSheetName = "Cue_footsteps";  // 自分のCueSheet名
-    public string SECueName = "footsteps";         // 再生したいSE名
+
+    public string cueSheetName = "asioto";  // 自分のCueSheet名
+    public string SECueName = "asioto";         // 再生したいSE名
+
+    public string cueSheetNameTyaku = "Tyaku";  // 自分のCueSheet名
+    public string TyakuCueName = "ジャンプの着地";         // 再生したいSE名
 
     private PlayerController controller;
     private CriAtomSource atomSource;
@@ -27,7 +31,8 @@ public class PlayerAudioController : MonoBehaviour
 
         if (controller != null)
         {
-            wasOnGround = controller.IsOnGround(); // ここでも null チェック
+            wasOnGround = controller.IsOnGround();
+            Debug.Log("入った！");
         }
 
         
@@ -52,8 +57,8 @@ public class PlayerAudioController : MonoBehaviour
            
             if (atomSource != null)
             {
-                atomSource.cueSheet = cueSheetName;
-                atomSource.Play(SECueName);
+                atomSource.cueSheet = cueSheetNameTyaku;
+                atomSource.Play(TyakuCueName);
             }
             else
             {
@@ -63,12 +68,14 @@ public class PlayerAudioController : MonoBehaviour
 
         if (isOnGround && isMoving)
         {
+            Debug.Log("動く！");
             // 一定間隔で足音を鳴らす
             if (Time.time - lastStep >= stepInterval)
             {
                 lastStep = Time.time;  // 最後に足音を鳴らした時間を更新
                 atomSource.cueSheet = cueSheetName;
                 atomSource.Play(SECueName);  // 歩行中の足音
+                Debug.Log("歩いた！");
             }
         }
 
