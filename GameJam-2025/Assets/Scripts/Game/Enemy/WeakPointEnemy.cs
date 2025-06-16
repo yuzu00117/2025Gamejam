@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.VFX;
 
 /// <summary>
 /// 弱点ラインを持つ敵クラス
@@ -34,6 +35,7 @@ public class WeakPointEnemy : MonoBehaviour
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
     [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
+    [SerializeField] private VisualEffect hitSennEffectPrefab;
 
     [SerializeField] private float cutForce = 5.0f; // カット後のオブジェクトに与える力
 
@@ -447,11 +449,25 @@ public class WeakPointEnemy : MonoBehaviour
         // ラインを削除
         //Destroy(lineRenderer.gameObject);
 
+        // ヒットエフェクトを再生
+        PlayHitEffect();
+
         // カット処理
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
 
+    }
+
+    private void PlayHitEffect()
+    {
+        if (hitSennEffectPrefab != null)
+        {
+            // 一閃の中心位置（startとendの中間）に再生
+            Vector3 center = (startPoint + endPoint) * 0.5f;
+            Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
+            Instantiate(hitSennEffectPrefab, center, rot).Play();
+        }
     }
 
     bool IsParentMe(Transform parent)

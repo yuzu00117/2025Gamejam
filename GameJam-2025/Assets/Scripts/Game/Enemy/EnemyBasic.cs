@@ -8,7 +8,7 @@ public abstract class EnemyBasic : MonoBehaviour
     public ScoreInfo scoreInfo;
     PlayerStatus player;
 
-    public string cueSheetName = "Attack_Random_01"; // 自分のCueSheet名
+    public string cueSheetName = "Attack_Random_02"; // 自分のCueSheet名
     public string attackCueName = "Attack_Random";  // 攻撃時のSE名
 
 
@@ -55,7 +55,7 @@ public abstract class EnemyBasic : MonoBehaviour
         
         AttackSE();
 
-            void AttackSE()
+        void AttackSE()
         {
             // 攻撃処理（ここにアニメーション再生などを入れる）
             Debug.Log("Player Attack!");
@@ -66,6 +66,7 @@ public abstract class EnemyBasic : MonoBehaviour
             {
                 atomSource.cueSheet = cueSheetName;
                 atomSource.Play(attackCueName);
+                Debug.Log("倒した");
             }
             else
             {
@@ -106,5 +107,11 @@ public abstract class EnemyBasic : MonoBehaviour
     public PlayerStatus GetPlayerStatus()
     {
         return player;
+    }
+
+    // health が 0 以下じゃなかったら true を返す
+    public bool IsAlive()
+    {
+        return health > 0.0f;
     }
 }
