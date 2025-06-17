@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3579788dcbb1bf44866670629724b7d, type: 3}
   m_Name: Boss_GhostEnemy
   m_EditorClassIdentifier: 
-  enemyName: GhostEnemy
-  maxHealth: 20
+  enemyName: Boss_GhostEnemy
+  maxHealth: 600
   attackPower: 5
   attackSpeed: 3
   moveSpeed: 3
