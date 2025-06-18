@@ -123,6 +123,7 @@ public class WeakPointEnemy : MonoBehaviour
 
         if(isCut) {
             basic.AddDamage(playerStatus.attackPower);
+            RerollLineAngle(); // ラインの角度を再設定
 
             if (basic.IsAlive()) {
                 isCut = false;
@@ -475,6 +476,14 @@ public class WeakPointEnemy : MonoBehaviour
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
             Instantiate(hitSennEffectPrefab, center, rot).Play();
+        }
+    }
+
+    public void RerollLineAngle()
+    {
+        if (isRandomDivide && randAngles.Count > 0)
+        {
+            angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
 

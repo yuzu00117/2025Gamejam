@@ -24,9 +24,6 @@ public class Boss_GhostEnetmy : EnemyBasic
         playerTransform = GamePlayManager.instance.GetPlayer().transform;
         player = GameObject.FindGameObjectWithTag("Player");
         rb = GetComponent<Rigidbody>();
-
-        // 敵のラインスクリプトを取得
-        EnemyLine enemyLine = GetComponent<EnemyLine>();
     }
 
     protected override void Move()

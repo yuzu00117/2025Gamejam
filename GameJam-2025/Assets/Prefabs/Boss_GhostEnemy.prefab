@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 933e261e126da6d4085cf0e8d56210c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  status: {fileID: 11400000, guid: 2eb17103ca5fac140b432c76ff04c0ec, type: 2}
+  status: {fileID: 11400000, guid: baf8bd4fef21700409fb6d51789ef3f2, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
   cueSheetName: CueSheet_1
   attackCueName: ken
