@@ -35,6 +35,7 @@ public class PlayerStatus : MonoBehaviour
 
     private float health = 10.0f;
     public float maxHealth = 10.0f;
+    public float attackPower = 200.0f; // 攻撃力
 
     private bool isAlive = true;
 
