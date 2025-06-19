@@ -35,7 +35,8 @@ public class WeakPointEnemy : MonoBehaviour
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
     [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
-    [SerializeField] private VisualEffect hitSennEffectPrefab;
+    [SerializeField] private VisualEffect SennEffectPrefab;
+    [SerializeField] private VisualEffect HitSlashEffectPrefab; // ヒットスラッシュエフェクト
 
     [SerializeField] private float cutForce = 5.0f; // カット後のオブジェクトに与える力
 
@@ -458,7 +459,8 @@ public class WeakPointEnemy : MonoBehaviour
         //Destroy(lineRenderer.gameObject);
 
         // ヒットエフェクトを再生
-        PlayHitEffect();
+        PlayHitSlashEffect();
+        PlayCutEffect();
 
         // カット処理
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
@@ -467,14 +469,28 @@ public class WeakPointEnemy : MonoBehaviour
 
     }
 
-    private void PlayHitEffect()
+    private void PlayCutEffect()
     {
-        if (hitSennEffectPrefab != null)
+        if (SennEffectPrefab != null)
         {
             // 一閃の中心位置（startとendの中間）に再生
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
-            Instantiate(hitSennEffectPrefab, center, rot).Play();
+            Instantiate(SennEffectPrefab, center, rot).Play();
+        }
+    }
+
+    private void PlayHitSlashEffect()
+    {
+        if (HitSlashEffectPrefab != null)
+        {
+            Vector3 center = (startPoint + endPoint) * 0.5f;
+            Vector3 direction = (endPoint - startPoint).normalized;
+
+            VisualEffect fx = Instantiate(HitSlashEffectPrefab, center, Quaternion.identity);
+            fx.SetVector3("CutDirection", direction); // ← VFX Graphに渡す
+            Debug.Log("dir: " + direction);
+            fx.Play();
         }
     }
 
