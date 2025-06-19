@@ -216,6 +216,15 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""786d257a-a44e-45e0-9a7d-84f2665b0f4b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -713,6 +722,17 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
                     ""action"": ""AbilityRewind"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a3fbecb8-6422-4b27-9144-ea62f2dacbd7"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1125,6 +1145,7 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         m_Player_AbilitySkip = m_Player.FindAction("AbilitySkip", throwIfNotFound: true);
         m_Player_AbilityPause = m_Player.FindAction("AbilityPause", throwIfNotFound: true);
         m_Player_AbilityRewind = m_Player.FindAction("AbilityRewind", throwIfNotFound: true);
+        m_Player_pause = m_Player.FindAction("pause", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1232,6 +1253,7 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_AbilitySkip;
     private readonly InputAction m_Player_AbilityPause;
     private readonly InputAction m_Player_AbilityRewind;
+    private readonly InputAction m_Player_pause;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1300,6 +1322,10 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @AbilityRewind => m_Wrapper.m_Player_AbilityRewind;
         /// <summary>
+        /// Provides access to the underlying input action "Player/pause".
+        /// </summary>
+        public InputAction @pause => m_Wrapper.m_Player_pause;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1367,6 +1393,9 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
             @AbilityRewind.started += instance.OnAbilityRewind;
             @AbilityRewind.performed += instance.OnAbilityRewind;
             @AbilityRewind.canceled += instance.OnAbilityRewind;
+            @pause.started += instance.OnPause;
+            @pause.performed += instance.OnPause;
+            @pause.canceled += instance.OnPause;
         }
 
         /// <summary>
@@ -1420,6 +1449,9 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
             @AbilityRewind.started -= instance.OnAbilityRewind;
             @AbilityRewind.performed -= instance.OnAbilityRewind;
             @AbilityRewind.canceled -= instance.OnAbilityRewind;
+            @pause.started -= instance.OnPause;
+            @pause.performed -= instance.OnPause;
+            @pause.canceled -= instance.OnPause;
         }
 
         /// <summary>
@@ -1818,6 +1850,13 @@ public partial class @InputSystemActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAbilityRewind(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPause(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

@@ -66,7 +66,7 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnEnemyGroupWithDelay()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         yield return StartCoroutine(SpawnEnemiesWithDelay());
     }
 
