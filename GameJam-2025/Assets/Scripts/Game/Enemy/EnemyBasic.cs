@@ -44,9 +44,10 @@ public abstract class EnemyBasic : MonoBehaviour
             player.AddHealth(status.healPlayer);
         }
         
-        // EnemyDestroyNotifier���A�^�b�`����Ă���Βʒm
-        // �G�l�~�[��Destroy���ꂽ���Ƃ�ʒm����⏕�R���|�[�l���g�B
-        // �X�|�i�[���G�l�~�[�̏��ł����m���邽�߂ɗ��p�B
+        // EnemyDestroyNotifierがアタッチされた位置で通知
+        // エネミーがDestroyされたことを通知するためのコンポーネント
+        // スポナーがエネミーの破壊を検知するために使用
+
         var notifier = GetComponent<EnemyDestroyNotifier>();
         if (notifier != null)
         {
