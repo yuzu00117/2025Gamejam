@@ -124,6 +124,9 @@ public class WeakPointEnemy : MonoBehaviour
 
         if(isCut) {
             basic.AddDamage(playerStatus.attackPower);
+            RerollLineAngle(); // ラインの角度を再設定
+            // プレイヤーのHPを回復
+            playerStatus.AddHealth(basic.status.healPlayer);
 
             if (basic.IsAlive()) {
                 isCut = false;
@@ -200,6 +203,7 @@ public class WeakPointEnemy : MonoBehaviour
         if (collider.tag != "Attack") return;
         if (!isHited) return;
         isCut = true;
+        PlayHitSlashEffect(); // ヒットスラッシュエフェクトを再生
 
         //// メッシュのカット処理
         //Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
@@ -459,7 +463,6 @@ public class WeakPointEnemy : MonoBehaviour
         //Destroy(lineRenderer.gameObject);
 
         // ヒットエフェクトを再生
-        PlayHitSlashEffect();
         PlayCutEffect();
 
         // カット処理
@@ -491,6 +494,14 @@ public class WeakPointEnemy : MonoBehaviour
             fx.SetVector3("CutDirection", direction); // ← VFX Graphに渡す
             Debug.Log("dir: " + direction);
             fx.Play();
+        }
+    }
+
+    public void RerollLineAngle()
+    {
+        if (isRandomDivide && randAngles.Count > 0)
+        {
+            angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
 
