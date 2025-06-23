@@ -7,6 +7,8 @@ public class PlayerAttackDirection : MonoBehaviour
     [SerializeField] private Transform attackArrow;
     [SerializeField] private float radius = 3.0f;
     [SerializeField] private float delay = 2.0f;
+    [SerializeField] private bool isChangePosition = true;
+    [SerializeField] private bool isChangeRotation = true;
 
     private PlayerAttack attack;
     private PlayerStatus status;
@@ -35,7 +37,8 @@ public class PlayerAttackDirection : MonoBehaviour
         Vector2 screenPos = Camera.main.WorldToScreenPoint(attackArrow.position);
 
         // à íuÇÃçXêV
-        rectTransform.position = screenPos;
+        if(isChangePosition) rectTransform.position = screenPos;
+        if(isChangeRotation) rectTransform.rotation = Quaternion.Euler(0.0f, 0.0f, angle);
 
         image.color = status.GetAbilityColor();
     }
