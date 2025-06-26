@@ -9,7 +9,8 @@ public class GameManager : MonoBehaviour
     public bool isGameOver { get; private set; }    // ゲームオーバーかどうか
     public bool isEnd { get; private set; }         // ゲーム終了かどうか
 
-
+    [SerializeField] private ScoreInfo comboScore;
+    [SerializeField] private ScoreInfo damageScore;
     [SerializeField] private List<ScoreInfo> scores = new List<ScoreInfo>();
 
     private void Awake()
@@ -67,11 +68,15 @@ public class GameManager : MonoBehaviour
         if (isEnd) return;
 
         isGameOver = true;
-        isEnd = true;
+        
+        GameEnd();
     }
 
     public void GameEnd()
     {
+        comboScore.SetCount(GamePlayManager.instance.GetMaxComboCount());
+        damageScore.SetCount((int)GamePlayManager.instance.GetTotalEnemyDamage());
+
         isEnd = true;
     }
 

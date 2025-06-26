@@ -35,7 +35,8 @@ public class WeakPointEnemy : MonoBehaviour
     [SerializeField] private float lineThreshold = 1e-16f; // 線の有効とみなす閾値（未使用？）
     [SerializeField] private float matchRate = 0.5f; // 攻撃判定に必要なマッチ率（未使用？）
     [SerializeField] private List<GameObject> meshObjects; // カット対象のメッシュオブジェクト
-    [SerializeField] private VisualEffect hitSennEffectPrefab;
+    [SerializeField] private VisualEffect SennEffectPrefab;
+    [SerializeField] private VisualEffect HitSlashEffectPrefab; // ヒットスラッシュエフェクト
 
     [SerializeField] private float cutForce = 5.0f; // カット後のオブジェクトに与える力
 
@@ -45,6 +46,7 @@ public class WeakPointEnemy : MonoBehaviour
 
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
+    private PlayerStatus playerStatus; // プレイヤーのステータスへの参照
     private EnemyBasic basic;           // 敵の基本情報
     private Collider collider; // コライダー
     private bool isCut = false; // カットされたかどうかのフラグ
@@ -99,10 +101,12 @@ public class WeakPointEnemy : MonoBehaviour
         // プレイヤー情報取得
         GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
+        playerStatus = player.GetComponent<PlayerStatus>();
 
 
         // ランダムでラインを分割する場合
-        if(isRandomDivide && randAngles.Count > 0) {
+        if (isRandomDivide && randAngles.Count > 0)
+        {
             angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
@@ -120,7 +124,16 @@ public class WeakPointEnemy : MonoBehaviour
         lineRenderer.SetPosition(1, endPoint);
 
         if(isCut) {
-            Cut();
+            basic.AddDamage(playerStatus.attackPower);
+            RerollLineAngle(); // ラインの角度を再設定
+            // プレイヤーのHPを回復
+            playerStatus.AddHealth(basic.status.healPlayer);
+
+            if (basic.IsAlive()) {
+                isCut = false;
+            } else {
+                Cut();
+            }
         }
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
@@ -191,6 +204,7 @@ public class WeakPointEnemy : MonoBehaviour
         if (collider.tag != "Attack") return;
         if (!isHited) return;
         isCut = true;
+        PlayHitSlashEffect(); // ヒットスラッシュエフェクトを再生
 
         //// メッシュのカット処理
         //Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
@@ -450,7 +464,7 @@ public class WeakPointEnemy : MonoBehaviour
         //Destroy(lineRenderer.gameObject);
 
         // ヒットエフェクトを再生
-        PlayHitEffect();
+        PlayCutEffect();
 
         // カット処理
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
@@ -459,14 +473,36 @@ public class WeakPointEnemy : MonoBehaviour
 
     }
 
-    private void PlayHitEffect()
+    private void PlayCutEffect()
     {
-        if (hitSennEffectPrefab != null)
+        if (SennEffectPrefab != null)
         {
             // 一閃の中心位置（startとendの中間）に再生
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
-            Instantiate(hitSennEffectPrefab, center, rot).Play();
+            Instantiate(SennEffectPrefab, center, rot).Play();
+        }
+    }
+
+    private void PlayHitSlashEffect()
+    {
+        if (HitSlashEffectPrefab != null)
+        {
+            Vector3 center = (startPoint + endPoint) * 0.5f;
+            Vector3 direction = (endPoint - startPoint).normalized;
+
+            VisualEffect fx = Instantiate(HitSlashEffectPrefab, center, Quaternion.identity);
+            fx.SetVector3("CutDirection", direction); // ← VFX Graphに渡す
+            Debug.Log("dir: " + direction);
+            fx.Play();
+        }
+    }
+
+    public void RerollLineAngle()
+    {
+        if (isRandomDivide && randAngles.Count > 0)
+        {
+            angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
 
