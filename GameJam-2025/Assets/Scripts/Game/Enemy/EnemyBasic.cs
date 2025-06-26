@@ -87,6 +87,7 @@ public abstract class EnemyBasic : MonoBehaviour
     public void AddDamage(float damage)
     {
         health -= damage;
+        GamePlayManager.instance.AddTotalEnemyDamage(damage);
 
         if (health <= 0.0f)
         {
