@@ -12,20 +12,10 @@ public class PlayerStatus : MonoBehaviour
         Dead,
     }
 
-    public enum Ability
-    {
-        None,
-        Skip,           // スキップ効果
-        Rewind,         // 巻き戻し効果
-        Pause,          // 一時停止効果
-    }
-
     public static event Action OnPlayerDamaged; // プレイヤーがダメージを受けたときに呼び出されるイベント
     
     [Tooltip("１秒間に減少する体力の量を書いてね！")]
     [SerializeField] private float damagePerSecond = 1.0f; // 1秒間に減少する体力の量
-
-    [SerializeField] private Ability ability = Ability.Skip;
 
     [SerializeField] private Transform heartUIParent;
     [SerializeField] private UIShake shake;
@@ -35,6 +25,7 @@ public class PlayerStatus : MonoBehaviour
 
     private float health = 10.0f;
     public float maxHealth = 10.0f;
+    public float attackPower = 200.0f; // 攻撃力
 
     private bool isAlive = true;
 
@@ -50,9 +41,6 @@ public class PlayerStatus : MonoBehaviour
 
         // プレイヤーの入力アクションの初期化処理
         inputAction = GetComponent<PlayerInputAction>();
-        inputAction.inputActions.Player.AbilitySkip.performed += (context) => { SetAbility(Ability.Skip); };
-        inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
-        inputAction.inputActions.Player.AbilityPause.performed += (context) => { SetAbility(Ability.Pause); };
     }
 
     // Update is called once per frame
@@ -121,33 +109,6 @@ public class PlayerStatus : MonoBehaviour
         if (this.health > maxHealth)
         {
             this.health = maxHealth;
-        }
-    }
-
-    public Ability GetAbility()
-    {
-        return ability;
-    }
-
-    public void SetAbility(Ability ability)
-    {
-        if (playerAttack.IsAttacking()) return;
-
-        this.ability = ability;
-    }
-
-    public Color GetAbilityColor()
-    {
-        switch (ability)
-        {
-            case Ability.Skip:
-                return new Color(1.0f, 0.0f, 0.0f);
-            case Ability.Rewind:
-                return new Color(0.0f, 0.0f, 1.0f);
-            case Ability.Pause:
-                return new Color(1.0f, 1.0f, 0.0f);
-            default:
-                return new Color(0.0f, 0.0f, 0.0f);
         }
     }
 

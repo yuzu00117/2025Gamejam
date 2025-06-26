@@ -23,21 +23,18 @@ public class UIAttackGage : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         if (playerAttack.IsAttacking() && isFirst) {
-            firstPer = firstScale.x;
+            firstPer = playerAttack.GetChargePer();
             isFirst = false;
         } else if (playerAttack.IsAttacking()) {
-            firstScale.x = Mathf.Lerp(firstPer, 0.0f, playerAttack.GetEndVelocity() / playerAttack.GetVelocity().magnitude);
+            //firstScale.x = Mathf.Lerp(firstPer, 0.0f, playerAttack.GetEndVelocity() / playerAttack.GetVelocity().magnitude);
         } else {
             firstScale.x = playerAttack.GetChargePer();
             firstScale.x = Mathf.Clamp(firstScale.x, 0.0f, 1.0f);
             isFirst = true;
         }
-
-        image.color = playerStatus.GetAbilityColor();
-
         rectTransform.localScale = firstScale;
     }
 }

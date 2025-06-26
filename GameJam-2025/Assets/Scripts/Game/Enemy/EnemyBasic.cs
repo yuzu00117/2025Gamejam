@@ -87,6 +87,7 @@ public abstract class EnemyBasic : MonoBehaviour
     public void AddDamage(float damage)
     {
         health -= damage;
+        GamePlayManager.instance.AddTotalEnemyDamage(damage);
 
         if (health <= 0.0f)
         {
@@ -107,5 +108,11 @@ public abstract class EnemyBasic : MonoBehaviour
     public PlayerStatus GetPlayerStatus()
     {
         return player;
+    }
+
+    // health が 0 以下じゃなかったら true を返す
+    public bool IsAlive()
+    {
+        return health > 0.0f;
     }
 }
