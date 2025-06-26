@@ -87,6 +87,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(Button))]
 public class UIKnifeCut : MonoBehaviour
@@ -105,6 +106,9 @@ public class UIKnifeCut : MonoBehaviour
     
     public void PlayCut()
     {
+        if (EventSystem.current.currentSelectedGameObject != gameObject)
+            return;
+
         StartCoroutine(CutAndSplit());
     }
 
