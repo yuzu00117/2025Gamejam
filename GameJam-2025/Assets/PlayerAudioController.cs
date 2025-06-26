@@ -4,8 +4,8 @@ using CriWare;
 public class PlayerAudioController : MonoBehaviour
 {
 
-    public string cueSheetName = "asioto";  // ©•ª‚ÌCueSheet–¼
-    public string SECueName = "asioto";         // Ä¶‚µ‚½‚¢SE–¼
+    public string cueSheetName = "asioto2";  // ©•ª‚ÌCueSheet–¼
+    public string SECueName = "asioto2";         // Ä¶‚µ‚½‚¢SE–¼
 
     public string cueSheetNameTyaku = "Tyaku";  // ©•ª‚ÌCueSheet–¼
     public string TyakuCueName = "ƒWƒƒƒ“ƒv‚Ì’…’n";         // Ä¶‚µ‚½‚¢SE–¼
