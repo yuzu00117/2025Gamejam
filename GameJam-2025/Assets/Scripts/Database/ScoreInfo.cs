@@ -25,6 +25,11 @@ public class ScoreInfo : ScriptableObject
         count++;
     }
 
+    public void SetCount(int value)
+    {
+        count = value;
+    }
+
     public int GetCount()
     {
         return count;

@@ -105,7 +105,8 @@ public class WeakPointEnemy : MonoBehaviour
 
 
         // ƒ‰ƒ“ƒ_ƒ€‚Åƒ‰ƒCƒ“‚ð•ªŠ„‚·‚éê‡
-        if (isRandomDivide && randAngles.Count > 0) {
+        if (isRandomDivide && randAngles.Count > 0)
+        {
             angle = randAngles[Random.Range(0, randAngles.Count)];
         }
     }
