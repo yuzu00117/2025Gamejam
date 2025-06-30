@@ -22115,10 +22115,22 @@ PrefabInstance:
       propertyPath: playerStatus
       value: 
       objectReference: {fileID: 1777605444}
+    - target: {fileID: 7662345058008562411, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: playerAttack
+      value: 
+      objectReference: {fileID: 1777605441}
     - target: {fileID: 8043817182028507026, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8619381982017887846, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1777605439}
+    - target: {fileID: 8619381982017887846, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: attackArrow
+      value: 
+      objectReference: {fileID: 1334659738}
     - target: {fileID: 8922953142272584771, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: playerAttack
       value: 
@@ -23471,6 +23483,8 @@ MonoBehaviour:
   matchRate: 0.5
   meshObjects:
   - {fileID: 1791175827}
+  SennEffectPrefab: {fileID: 0}
+  HitSlashEffectPrefab: {fileID: 0}
   cutForce: 5
 --- !u!114 &1791175829
 MonoBehaviour:
@@ -28344,8 +28358,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1709887421}
     - target: {fileID: 8575814841086356210, guid: b62b7511508d9834790e6d997aae4c93, type: 3}
+      propertyPath: timeRemaining
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575814841086356210, guid: b62b7511508d9834790e6d997aae4c93, type: 3}
       propertyPath: timerIsRunning
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28369,6 +28387,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: comboScore
+      value: 
+      objectReference: {fileID: 11400000, guid: 13ac8b884ba1e234ca30cf51e1471015, type: 2}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: damageScore
+      value: 
+      objectReference: {fileID: 11400000, guid: 06cdd8c9bdbbf014a90d2c19cddadea5, type: 2}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: scores.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: 'scores.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 06cdd8c9bdbbf014a90d2c19cddadea5, type: 2}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: 'scores.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 13ac8b884ba1e234ca30cf51e1471015, type: 2}
     - target: {fileID: 7866944778100022575, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

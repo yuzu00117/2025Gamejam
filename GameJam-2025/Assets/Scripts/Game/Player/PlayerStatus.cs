@@ -15,23 +15,13 @@ public class PlayerStatus : MonoBehaviour
         Dead       // 死亡状態
     }
 
-    public enum Ability
-    {
-        None,      // なし
-        Skip,      // スキップ効果
-        Rewind,    // 巻き戻し効果
-        Pause      // 一時停止効果
-    }
-
-    public static event Action OnPlayerDamaged; // プレイヤーがダメージを受けたときに呼ばれるイベント
-
+    public static event Action OnPlayerDamaged; // プレイヤーがダメージを受けたときに呼び出されるイベント
+    
     [Tooltip("１秒間に減少する体力の量を書いてね！")]
     [SerializeField] private float damagePerSecond = 1.0f;
 
-    [SerializeField] private Ability ability = Ability.Skip;
-
-    [SerializeField] private Transform heartUIParent;  // ハートUIの親
-    [SerializeField] private UIShake shake;            // UIの揺れ演出
+    [SerializeField] private Transform heartUIParent;
+    [SerializeField] private UIShake shake;
     [SerializeField] private float uiDuration = 0.5f;
     [SerializeField] private float uiMagnitude = 0.1f;
     [SerializeField] private float uiVibration = 0.1f;
@@ -53,9 +43,6 @@ public class PlayerStatus : MonoBehaviour
 
         // 入力初期化とスキル設定
         inputAction = GetComponent<PlayerInputAction>();
-        inputAction.inputActions.Player.AbilitySkip.performed   += (context) => { SetAbility(Ability.Skip); };
-        inputAction.inputActions.Player.AbilityRewind.performed += (context) => { SetAbility(Ability.Rewind); };
-        inputAction.inputActions.Player.AbilityPause.performed  += (context) => { SetAbility(Ability.Pause); };
     }
 
     void Update()
@@ -134,31 +121,6 @@ public class PlayerStatus : MonoBehaviour
         // 回復時はフラグを立てない（点滅させない）
     }
 
-    public Ability GetAbility() => ability;
-
-    public void SetAbility(Ability ability)
-    {
-        if (playerAttack != null && playerAttack.IsAttacking()) return;
-        this.ability = ability;
-    }
-
-    /// <summary>
-    /// 能力に応じたUIカラーを返す
-    /// </summary>
-    public Color GetAbilityColor()
-    {
-        return ability switch
-        {
-            Ability.Skip   => new Color(1f, 0f, 0f),
-            Ability.Rewind => new Color(0f, 0f, 1f),
-            Ability.Pause  => new Color(1f, 1f, 0f),
-            _              => new Color(0f, 0f, 0f),
-        };
-    }
-
-    /// <summary>
-    /// 敵攻撃タグとの接触時に自動ダメージ
-    /// </summary>
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("EnemyAttack"))

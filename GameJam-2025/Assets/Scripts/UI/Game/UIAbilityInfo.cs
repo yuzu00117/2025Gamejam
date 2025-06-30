@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class UIAbilityInfo : MonoBehaviour
 {
-    [SerializeField] private PlayerStatus.Ability ability;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,10 +13,5 @@ public class UIAbilityInfo : MonoBehaviour
     void Update()
     {
         
-    }
-
-    public PlayerStatus.Ability GetAbility()
-    {
-        return ability;
     }
 }
