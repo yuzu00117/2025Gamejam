@@ -1,3 +1,4 @@
+using Broccoli.Controller;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,7 @@ public class PlayerController : MonoBehaviour
         Jumping,
         End
     }
+
 
     [SerializeField] private GameObject model;
     [SerializeField] private Animator animator;
@@ -44,18 +46,20 @@ public class PlayerController : MonoBehaviour
         inputActions = GetComponent<PlayerInputAction>().inputActions;
         attack = GetComponent<PlayerAttack>();
 
+
         // インプットアクションの設定
         inputActions.Player.Move.started += OnMove;
         inputActions.Player.Move.performed += OnMove;
         inputActions.Player.Move.canceled += OnMove;
+
     }
 
     // Update is called once per frame
     void Update()
-    {
+    {        
         isJumpButton = inputActions.Player.Jump.IsPressed();
     }
-
+    
     private void FixedUpdate()
     {
         // 移動処理
@@ -94,7 +98,6 @@ public class PlayerController : MonoBehaviour
     }
 
 
-
     public void KnokBack(Vector3 KnockBack)
     {
         // 攻撃中はノックバックを無効化
@@ -129,6 +132,7 @@ public class PlayerController : MonoBehaviour
         Debug.DrawRay(ray.origin, ray.direction * groundRayDistance, Color.red);
     }
 
+    
 
     private void Jump()
     {
@@ -157,6 +161,7 @@ public class PlayerController : MonoBehaviour
                         jumpState = JumpState.End;
 
                         break;
+                 
                     }
                 }
 
@@ -190,6 +195,8 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, 0.0f);
     }
+
+    
 
     private void JumpUpdate()
     {

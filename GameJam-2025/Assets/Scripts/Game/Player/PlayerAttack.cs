@@ -27,7 +27,8 @@ public class PlayerAttack : MonoBehaviour
     private PlayerController controller;
     private PlayerStatus playerStatus;
     private BoneAfterImage boneAfterImage;
-
+    
+    private bool isPause = false;
 
     private int playerLayer;
     private int enemyLayer;
@@ -76,108 +77,114 @@ public class PlayerAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isCharging && !isAttacking)
+
+        inputActions.Player.pause.started += OnPause;
+        if (isPause)
         {
-            chargeTime += Time.deltaTime;
-            slomotionTime += Time.deltaTime;
-            chargePer = chargeTime / maxChargeTime;
-            slomotionPer = slomotionTime / maxChargeTime;
-
-            // チャージ毎に0.5倍速を目標にTimeScaleを設定
-            slomotionPer = Mathf.Clamp01(slomotionPer); // 0.0f ~ 1.0f に制限
-            Time.timeScale = Mathf.Lerp(1.0f, slomotionScale, slomotionPer);
-            Time.fixedDeltaTime = Time.timeScale * 0.02f;
-
-            // 重力を弱くする
-            controller.ReduceGravity();
-        }
-        else if (!isAttacking)
-        {
-            if (chargeTime > maxChargeTime)
+            if (isCharging && !isAttacking)
             {
-                chargeTime = maxChargeTime;
-            }
+                chargeTime += Time.deltaTime;
+                slomotionTime += Time.deltaTime;
+                chargePer = chargeTime / maxChargeTime;
+                slomotionPer = slomotionTime / maxChargeTime;
 
-            chargePer = chargeTime / maxChargeTime;
-            chargeTime = 0.0f;
-            slomotionTime = 0.0f;
-            afterImageTime = 0.0f;
-
-            // 最低チャージ時間を満たしているか
-            if (chargePer >= needChargePer)
-            {
-                isAttacking = true;
-                isFirstAttack = true;
-
-                // チャージの補間処理
-                //if ((isMoveForwardGage && chargePer >= interpolationFoward) || 
-                //    (!isMoveForwardGage && chargePer >= interpolationBackward)) {
-                //    chargePer = 1.0f;
-                //}
-
-
-                // ChargePerがtargetPerに近いほど1.0fに近づくように補間
-                float proximity = 1.0f - Mathf.Abs(chargePer - targetPer); // 距離が小さいほど
-
-                // 補間処理
-                if (proximity > interpolation) proximity = 1.0f; 
-
-                chargePer = proximity;
-
-                Debug.Log($"Charge Per: {chargePer}");
-
-                float velPer = GetEndVelocity() / GetVelocity().magnitude;
-                velPer = Mathf.Clamp01(velPer - 0.3f);
-
-                Time.timeScale = 1.0f;
+                // チャージ毎に0.5倍速を目標にTimeScaleを設定
+                slomotionPer = Mathf.Clamp01(slomotionPer); // 0.0f ~ 1.0f に制限
+                Time.timeScale = Mathf.Lerp(1.0f, slomotionScale, slomotionPer);
                 Time.fixedDeltaTime = Time.timeScale * 0.02f;
+
+                // 重力を弱くする
+                controller.ReduceGravity();
+            }
+            else if (!isAttacking)
+            {
+                if (chargeTime > maxChargeTime)
+                {
+                    chargeTime = maxChargeTime;
+                }
+
+                chargePer = chargeTime / maxChargeTime;
+                chargeTime = 0.0f;
+                slomotionTime = 0.0f;
+                afterImageTime = 0.0f;
+
+                // 最低チャージ時間を満たしているか
+                if (chargePer >= needChargePer)
+                {
+                    isAttacking = true;
+                    isFirstAttack = true;
+
+                    // チャージの補間処理
+                    //if ((isMoveForwardGage && chargePer >= interpolationFoward) || 
+                    //    (!isMoveForwardGage && chargePer >= interpolationBackward)) {
+                    //    chargePer = 1.0f;
+                    //}
+
+
+                    // ChargePerがtargetPerに近いほど1.0fに近づくように補間
+                    float proximity = 1.0f - Mathf.Abs(chargePer - targetPer); // 距離が小さいほど
+
+                    // 補間処理
+                    if (proximity > interpolation) proximity = 1.0f;
+
+                    chargePer = proximity;
+
+                    Debug.Log($"Charge Per: {chargePer}");
+
+                    float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                    velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                    Time.timeScale = 1.0f;
+                    Time.fixedDeltaTime = Time.timeScale * 0.02f;
+                }
+                else if (Time.timeScale <= 0.1)
+                {
+                    isAttacking = false;
+
+                    float velPer = GetEndVelocity() / GetVelocity().magnitude;
+                    velPer = Mathf.Clamp01(velPer - 0.3f);
+
+                    Time.timeScale = 1.0f;
+                    Time.fixedDeltaTime = Time.timeScale * 0.02f;
+                }
+
+
             }
             else
             {
-                isAttacking = false;
+                // 重力を有効化
+                controller.ResetGravity();
 
-                float velPer = GetEndVelocity() / GetVelocity().magnitude;
-                velPer = Mathf.Clamp01(velPer - 0.3f);
+                // チャージ毎に0.5倍速を目標にTimeScaleを設定
+                //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
+                //Time.fixedDeltaTime = Time.timeScale * 0.02f;
 
-                Time.timeScale = 1.0f;
-                Time.fixedDeltaTime = Time.timeScale * 0.02f;
+                //afterImageTime += Time.deltaTime;
+
+                //// 一定時間ごとに残像を生成
+                //if (afterImageTime >= afterImageInterval)
+                //{
+                //    // 残像を生成
+                //    boneAfterImage.Create();
+
+                //    afterImageTime = 0.0f;
+                //}
+
+
+                // 残像生成処理を一時的に無効化中
+                // 居合エフェクトの作成の関係上、残像が邪魔になるため
+
+                // Vector3 afterDir = transform.position - lastAfterImagePos;
+
+                // // 一定距離ごとに残像を生成
+                // if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
+                //     // 残像を生成
+                //     boneAfterImage.Create();
+                //     lastAfterImagePos = transform.position;
+                // }
             }
-
-            
-        } else {
-            // 重力を有効化
-            controller.ResetGravity();
-
-            // チャージ毎に0.5倍速を目標にTimeScaleを設定
-            //Time.timeScale = Mathf.Lerp(Time.timeScale, 1.0f, velPer);
-            //Time.fixedDeltaTime = Time.timeScale * 0.02f;
-
-            //afterImageTime += Time.deltaTime;
-
-            //// 一定時間ごとに残像を生成
-            //if (afterImageTime >= afterImageInterval)
-            //{
-            //    // 残像を生成
-            //    boneAfterImage.Create();
-
-            //    afterImageTime = 0.0f;
-            //}
-
-
-            // 残像生成処理を一時的に無効化中
-            // 居合エフェクトの作成の関係上、残像が邪魔になるため
-
-            // Vector3 afterDir = transform.position - lastAfterImagePos;
-
-            // // 一定距離ごとに残像を生成
-            // if (afterDir.sqrMagnitude >= afterImageInterval * afterImageInterval) {
-            //     // 残像を生成
-            //     boneAfterImage.Create();
-            //     lastAfterImagePos = transform.position;
-            // }
+            animator.SetBool("IsAttack", isAttacking);
         }
-
-        animator.SetBool("IsAttack", isAttacking);
     }
 
     private void FixedUpdate()
@@ -265,7 +272,24 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    public Vector3 GetVelocity()
+public void OnPause(InputAction.CallbackContext context)
+{
+    if (context.started)
+    {
+        if (isPause)
+        {
+            Time.timeScale = 0.0f;
+            isPause = false;
+        }
+        else if (!isPause)
+        {
+            Time.timeScale = 1.0f;
+            isPause = true;
+        }
+    }
+}
+
+public Vector3 GetVelocity()
     {
         return velocity;
     }
