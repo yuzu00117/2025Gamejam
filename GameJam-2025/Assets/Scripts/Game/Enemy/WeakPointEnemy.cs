@@ -50,9 +50,8 @@ public class WeakPointEnemy : MonoBehaviour
     private EnemyBasic basic;           // 敵の基本情報
     private Collider collider; // コライダー
     private bool isCut = false; // カットされたかどうかのフラグ
-
-
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
+    private DamageManager damageManager; // ダメージ表示用マネージャー
 
     private void OnEnable()
     {
@@ -103,6 +102,9 @@ public class WeakPointEnemy : MonoBehaviour
         playerAttack = player.GetComponent<PlayerAttack>();
         playerStatus = player.GetComponent<PlayerStatus>();
 
+        // ダメージマネージャーの取得
+        damageManager = FindObjectOfType<DamageManager>();
+
 
         // ランダムでラインを分割する場合
         if (isRandomDivide && randAngles.Count > 0)
@@ -125,6 +127,14 @@ public class WeakPointEnemy : MonoBehaviour
 
         if(isCut) {
             basic.AddDamage(playerStatus.attackPower);
+
+            // ダメージポップアップを表示
+            if (damageManager != null)
+            {
+                // 切り捨て
+                damageManager.ShowDamage(transform.position, (int)playerStatus.attackPower);
+            }
+
             RerollLineAngle(); // ラインの角度を再設定
             // プレイヤーのHPを回復
             playerStatus.AddHealth(basic.status.healPlayer);
