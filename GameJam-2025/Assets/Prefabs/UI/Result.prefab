@@ -768,6 +768,7 @@ GameObject:
   - component: {fileID: 4228449158485638846}
   - component: {fileID: 4217097296511802092}
   - component: {fileID: 3206361641269257171}
+  - component: {fileID: 6218192719812307123}
   m_Layer: 5
   m_Name: DamageCount
   m_TagString: Untagged
@@ -893,6 +894,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6218192719812307123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5663779386725764902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d1b4504ad2b1b488d76640bb74278c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
 --- !u!1 &6704298002314932171
 GameObject:
   m_ObjectHideFlags: 0
