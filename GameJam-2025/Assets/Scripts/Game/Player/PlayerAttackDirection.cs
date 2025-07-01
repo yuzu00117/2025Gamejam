@@ -39,7 +39,5 @@ public class PlayerAttackDirection : MonoBehaviour
         // à íuÇÃçXêV
         if(isChangePosition) rectTransform.position = screenPos;
         if(isChangeRotation) rectTransform.rotation = Quaternion.Euler(0.0f, 0.0f, angle);
-
-        image.color = status.GetAbilityColor();
     }
 }

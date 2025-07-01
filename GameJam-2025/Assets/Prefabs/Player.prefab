@@ -132,6 +132,8 @@ GameObject:
   - component: {fileID: 1028085525487597679}
   - component: {fileID: 2171119245449246112}
   - component: {fileID: 3766591438884305061}
+  - component: {fileID: 440325862038932655}
+  - component: {fileID: 702805618157286086}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -281,6 +283,55 @@ MonoBehaviour:
   rootBone: {fileID: 1167414178002171565}
   lifeTime: 0.5
   ghostMaterial: {fileID: 2100000, guid: 3cb9ca598dd3d11449d6cc99f83b84a5, type: 2}
+--- !u!114 &440325862038932655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5229755137347735859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: asioto2
+  _cueSheet: asioto2
+--- !u!114 &702805618157286086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5229755137347735859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d60e7c817f111478e3e4590e58668e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cueSheetName: asioto2
+  SECueName: asioto2
+  cueSheetNameTyaku: Tyaku
+  TyakuCueName: "\u30B8\u30E3\u30F3\u30D7\u306E\u7740\u5730"
 --- !u!1 &6847545726213496049
 GameObject:
   m_ObjectHideFlags: 0
