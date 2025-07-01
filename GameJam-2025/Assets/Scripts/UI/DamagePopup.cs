@@ -3,9 +3,9 @@ using TMPro;
 
 public class DamagePopup : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI damageText;
-    [SerializeField] private float floatSpeed = 30f;
-    [SerializeField] private float fadeDuration = 0.5f;
+    [SerializeField] private TextMeshProUGUI damageText;    // ダメージ表示用のテキスト
+    [SerializeField] private float floatSpeed = 30.0f;        // 上に移動する速度
+    [SerializeField] private float fadeDuration = 2.0f;       // フェードアウトにかかる時間
 
     private float elapsed;
 
@@ -13,23 +13,23 @@ public class DamagePopup : MonoBehaviour
     {
         damageText.text = damage.ToString();
         elapsed = 0f;
-        // �s�����ɖ߂�
+        // 不透明に戻す
         var c = damageText.color;
         damageText.color = new Color(c.r, c.g, c.b, 1f);
     }
 
     private void Update()
     {
-        // ��ֈړ�
+        // 上へ移動
         transform.Translate(Vector3.up * floatSpeed * Time.deltaTime, Space.Self);
 
-        // �t�F�[�h
+        // フェード
         elapsed += Time.deltaTime;
         float alpha = 1f - (elapsed / fadeDuration);
         var c = damageText.color;
         damageText.color = new Color(c.r, c.g, c.b, Mathf.Max(alpha, 0f));
 
-        // �I��������j��
+        // 終了したら破棄
         if (elapsed >= fadeDuration)
             Destroy(gameObject);
     }

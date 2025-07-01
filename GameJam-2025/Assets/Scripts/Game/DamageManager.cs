@@ -2,32 +2,32 @@ using UnityEngine;
 
 public class DamageManager : MonoBehaviour
 {
-    [Header("ƒ|ƒbƒvƒAƒbƒv—pƒvƒŠƒnƒuiInspector ‚ÅƒZƒbƒgj")]
+    [Header("ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ç”¨ãƒ—ãƒªãƒãƒ–ï¼ˆInspector ã§ã‚»ãƒƒãƒˆï¼‰")]
     [SerializeField] private GameObject popupPrefab;
 
-    [Header("•\¦æ CanvasiInspector ‚ÅƒZƒbƒgj")]
+    [Header("è¡¨ç¤ºå…ˆ Canvasï¼ˆInspector ã§ã‚»ãƒƒãƒˆï¼‰")]
     [SerializeField] private Canvas targetCanvas;
 
     /// <summary>
-    /// ƒ_ƒ[ƒWƒ|ƒbƒvƒAƒbƒv‚ğ•\¦‚·‚é
+    /// ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚’è¡¨ç¤ºã™ã‚‹
     /// </summary>
     public void ShowDamage(Vector3 worldPos, int damage)
     {
         if (popupPrefab == null)
         {
-            Debug.LogError("DamageManager: popupPrefab ‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñI");
+            Debug.LogError("DamageManager: popupPrefab ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ï¼");
             return;
         }
         if (targetCanvas == null)
         {
-            Debug.LogError("DamageManager: targetCanvas ‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñI");
+            Debug.LogError("DamageManager: targetCanvas ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ï¼");
             return;
         }
 
-        // 1. ƒCƒ“ƒXƒ^ƒ“ƒX¶¬
+        // 1. ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ç”Ÿæˆ
         var go = Instantiate(popupPrefab, targetCanvas.transform);
 
-        // 2. ƒ[ƒ‹ƒh¨ƒXƒNƒŠ[ƒ“À•W•ÏŠ·
+        // 2. ãƒ¯ãƒ¼ãƒ«ãƒ‰â†’ã‚¹ã‚¯ãƒªãƒ¼ãƒ³åº§æ¨™å¤‰æ›
         Vector2 screenPos = Camera.main.WorldToScreenPoint(worldPos);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             targetCanvas.transform as RectTransform,
@@ -37,7 +37,7 @@ public class DamageManager : MonoBehaviour
 
         go.GetComponent<RectTransform>().anchoredPosition = localPos;
 
-        // 3. ‰Šú‰»iDamagePopup ƒXƒNƒŠƒvƒg‚ğ‘z’èj
+        // 3. åˆæœŸåŒ–ï¼ˆDamagePopup ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’æƒ³å®šï¼‰
         go.GetComponent<DamagePopup>().Init(damage);
     }
 }
