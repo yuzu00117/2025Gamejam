@@ -28359,7 +28359,7 @@ PrefabInstance:
       objectReference: {fileID: 986731483}
     - target: {fileID: 8575814841086356210, guid: b62b7511508d9834790e6d997aae4c93, type: 3}
       propertyPath: timeRemaining
-      value: 10
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8575814841086356210, guid: b62b7511508d9834790e6d997aae4c93, type: 3}
       propertyPath: timerIsRunning
