@@ -24,8 +24,8 @@ public class EnemySpawner : MonoBehaviour
     [Header("エネミーのプレハブ")]
 
     // スポーンするエネミーのプレハブを指定
-    [SerializeField] private GameObject EnemyType1; 
-    [SerializeField] private GameObject EnemyType2; 
+    [SerializeField] private GameObject EnemyType1;
+    [SerializeField] private GameObject EnemyType2;
     [SerializeField] private GameObject EnemyType3;
 
     [Header("スポーン位置の設定")]
@@ -60,8 +60,8 @@ public class EnemySpawner : MonoBehaviour
         OnAllEnemiesDefeated?.Invoke();
         // 最大スポーン回数に達したら自分自身を破棄
         Destroy(gameObject);
-        
-        
+
+
     }
 
     private IEnumerator SpawnEnemyGroupWithDelay()
@@ -121,6 +121,12 @@ public class EnemySpawner : MonoBehaviour
     {
         spawnedEnemies.RemoveAll(e => e == null);
         return spawnedEnemies.Count == 0;
+    }
+
+    // 現在のスポーンカウントを取得
+    public int GetCurrentSpawnCount()
+    {
+        return currentSpawnCount;
     }
 }
 
