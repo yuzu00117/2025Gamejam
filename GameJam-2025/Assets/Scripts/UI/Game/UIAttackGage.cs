@@ -35,8 +35,6 @@ public class UIAttackGage : MonoBehaviour
             firstScale.x = Mathf.Clamp(firstScale.x, 0.0f, 1.0f);
             isFirst = true;
         }
-
-        image.color = playerStatus.GetAbilityColor();
         rectTransform.localScale = firstScale;
     }
 }

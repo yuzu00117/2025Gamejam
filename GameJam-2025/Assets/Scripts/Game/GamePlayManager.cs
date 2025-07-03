@@ -10,6 +10,9 @@ public class GamePlayManager : MonoBehaviour
     private int comboCount = 0; // コンボのカウント
     private int prevComboCount = 0; // 前のコンボのカウント
     private float comboTimer = 0f; // コンボのタイマー
+    private int maxComboCount = 0; // 最大コンボ数
+    private float totalEnemyDamege = 0f; // 的に与えたダメージの合計
+
     [SerializeField] private float comboDuration = 2f; // コンボの持続時間
     public event Action OnAddCombo; // コンボが追加されたときのイベント
 
@@ -46,6 +49,11 @@ public class GamePlayManager : MonoBehaviour
             comboCount = 1;
         }
 
+        // 最大コンボ数を更新
+        if (comboCount > maxComboCount) {
+            maxComboCount = comboCount;
+        }
+
         OnAddCombo?.Invoke(); // コンボが追加されたときのイベントを呼び出す
     }
 
@@ -73,5 +81,20 @@ public class GamePlayManager : MonoBehaviour
             comboTimer = 0f;
             Debug.Log("コンボ終了: " + prevComboCount);
         }
+    }
+
+    public int GetMaxComboCount()
+    {
+        return maxComboCount;
+    }
+
+    public void AddTotalEnemyDamage(float damage)
+    {
+        totalEnemyDamege += damage;
+    }
+
+    public float GetTotalEnemyDamage()
+    {
+        return totalEnemyDamege;
     }
 }
