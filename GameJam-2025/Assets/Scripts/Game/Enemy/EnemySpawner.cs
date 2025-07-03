@@ -132,3 +132,9 @@ public class EnemyDestroyNotifier : MonoBehaviour
         OnDestroyed?.Invoke();
     }
 }
+
+// 現在のスポーンカウントを取得
+public int GetCurrentSpawnCount()
+{
+    return currentSpawnCount;
+}
