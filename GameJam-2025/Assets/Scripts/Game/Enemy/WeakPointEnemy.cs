@@ -52,7 +52,13 @@ public class WeakPointEnemy : MonoBehaviour
     private bool isCut = false; // カットされたかどうかのフラグ
 
 
-    private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
+    private bool isHited = false;          // 攻撃がヒットしたかどうかのフラグ
+    private bool isHitedFirst = true;
+    float hitStopDuration = 0.1f;          // ヒットストップの持続時間
+    float hitStopDurationScale = 0.5f;     // ヒットストップ中の時間スケール
+    private bool isHitStopActive = false;  // ヒットストップがアクティブかどうか
+    private float hitStopTime = 0.0f;      // ヒットストップの時間
+
 
     private void OnEnable()
     {
@@ -135,6 +141,36 @@ public class WeakPointEnemy : MonoBehaviour
                 Cut();
             }
         }
+
+        if (isHited) 
+        {
+            if(isHitedFirst)
+            {
+                hitStopTime = 0.0f;
+                Time.timeScale = hitStopDurationScale;
+                isHitStopActive = true; // ヒットストップをアクティブにする
+                isHitedFirst = false;
+            }
+        }
+        else
+        {
+            isHitedFirst = true;
+        }
+
+        if (isHitStopActive)
+        {
+            if (hitStopTime >= hitStopDuration)
+            {
+                isHitStopActive = false;     // ヒットストップを終了
+                Time.timeScale = 1.0f;       // 時間を元に戻す
+                Time.fixedDeltaTime = 0.02f; // FixedUpdateの時間も元に戻す
+            }
+            else
+            {
+                hitStopTime += Time.unscaledDeltaTime;
+            }
+        }
+
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
         //PlayerAttackingUpdate();
