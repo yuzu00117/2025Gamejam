@@ -7419,6 +7419,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 682685212254246422, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: m_TargetTexture
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1184222695277819853, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: m_TargetTexture
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
       propertyPath: player
       value: 

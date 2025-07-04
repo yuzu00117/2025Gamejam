@@ -156,6 +156,8 @@ public class naiido_selection : MonoBehaviour
         is_naiido1 = (mode_state == Mode_State.naiido1);
         is_naiido2 = (mode_state == Mode_State.naiido2);
         is_naiido3 = (mode_state == Mode_State.naiido3);
+
+        Debug.Log($"naiido1: {is_naiido1}, naiido2: {is_naiido2}, naiido3: {is_naiido3}");
     }
 
     private void ReadInput()

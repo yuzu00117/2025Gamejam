@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 8096ed55272544c41b12b04e0cee85a3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - Naiido1Scene: {instanceID: 0}
+  - Naiido2Scene: {instanceID: 0}
+  - Naiido3Scene: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
