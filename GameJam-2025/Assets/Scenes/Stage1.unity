@@ -19096,6 +19096,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1777605439}
+  comboDuration: 2
 --- !u!4 &1501869027
 Transform:
   m_ObjectHideFlags: 0
@@ -21733,6 +21734,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2040616769228676734, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: hitStopDuration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2040616769228676734, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: hitStopDurationScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2343602309596392765, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: target
       value: 
@@ -21777,10 +21786,22 @@ PrefabInstance:
       propertyPath: playerStatus
       value: 
       objectReference: {fileID: 1777605444}
+    - target: {fileID: 7662345058008562411, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: playerAttack
+      value: 
+      objectReference: {fileID: 1777605441}
     - target: {fileID: 8043817182028507026, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8619381982017887846, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1777605439}
+    - target: {fileID: 8619381982017887846, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: attackArrow
+      value: 
+      objectReference: {fileID: 1334659738}
     - target: {fileID: 8922953142272584771, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: playerAttack
       value: 
@@ -23133,6 +23154,8 @@ MonoBehaviour:
   matchRate: 0.5
   meshObjects:
   - {fileID: 1791175827}
+  SennEffectPrefab: {fileID: 0}
+  HitSlashEffectPrefab: {fileID: 0}
   cutForce: 5
 --- !u!114 &1791175829
 MonoBehaviour:
@@ -24410,6 +24433,22 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1777605439}
+    - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: shakeDuration
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: shakeMagnitude
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2675921017573954921, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: shakeVibration
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3371800941201150084, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
+      propertyPath: uiDuration
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3667375929769525003, guid: 6190cd3584945954e829a42d679e6c35, type: 3}
       propertyPath: m_Name
       value: Main Camera

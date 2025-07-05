@@ -43,7 +43,6 @@ public class WeakPointEnemy : MonoBehaviour
     private Vector3 startPoint; // ラインの始点
     private Vector3 endPoint;   // ラインの終点
 
-
     private LineRenderer lineRenderer; // ラインを描画するコンポーネント
     private PlayerAttack playerAttack; // プレイヤー攻撃スクリプトへの参照
     private PlayerStatus playerStatus; // プレイヤーのステータスへの参照
@@ -52,6 +51,7 @@ public class WeakPointEnemy : MonoBehaviour
     private bool isCut = false; // カットされたかどうかのフラグ
     private bool isHited = false; // 攻撃がヒットしたかどうかのフラグ
     private DamageManager damageManager; // ダメージ表示用マネージャー
+
 
     private void OnEnable()
     {
@@ -145,6 +145,7 @@ public class WeakPointEnemy : MonoBehaviour
                 Cut();
             }
         }
+
 
         // プレイヤー攻撃中の判定は、トリガー内イベントで行う
         //PlayerAttackingUpdate();
