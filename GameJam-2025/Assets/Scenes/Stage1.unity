@@ -21736,11 +21736,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2040616769228676734, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: hitStopDuration
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2040616769228676734, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: hitStopDurationScale
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2343602309596392765, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: target
