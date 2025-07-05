@@ -601,7 +601,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -19, y: -301}
+  m_AnchoredPosition: {x: -19, y: -320}
   m_SizeDelta: {x: 400, y: 117.1156}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &282130357
@@ -783,7 +783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e291ac227d48eb4ab271be7a1feecd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedScale: {x: 2, y: 3, z: 0}
+  selectedScale: {x: 1.5, y: 2, z: 0}
   lerpSpeed: 2000
 --- !u!1 &329827247
 GameObject:
@@ -3213,7 +3213,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -19, y: -84}
+  m_AnchoredPosition: {x: -19, y: -131}
   m_SizeDelta: {x: 400, y: 117.1156}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1683117438
@@ -3395,7 +3395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e291ac227d48eb4ab271be7a1feecd0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selectedScale: {x: 2, y: 2.4, z: 0}
+  selectedScale: {x: 1.5, y: 2, z: 0}
   lerpSpeed: 2000
 --- !u!1 &1735380254
 GameObject:
