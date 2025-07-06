@@ -11419,6 +11419,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PhaseManager
       objectReference: {fileID: 0}
+    - target: {fileID: 8391637851019156530, guid: a849d77c33723864f851c4728d25a8b2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16627,7 +16631,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 155459210160961386, guid: 323d96d473319e34db38b654f5eecb3d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1417250328070581193, guid: 323d96d473319e34db38b654f5eecb3d, type: 3}
       propertyPath: nextSceneAsset

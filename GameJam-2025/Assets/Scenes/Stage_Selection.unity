@@ -394,8 +394,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Naiido1Scene: {fileID: 102900000, guid: c3dcf32c2ab486a45ba1dacde725991a, type: 3}
-  Naiido2Scene: {fileID: 0}
-  Naiido3Scene: {fileID: 0}
+  Naiido2Scene: {fileID: 102900000, guid: 5028c5d4fc2a54043baeb819bb579196, type: 3}
+  Naiido3Scene: {fileID: 102900000, guid: 78572887085a9134cbc24090a8e24706, type: 3}
 --- !u!95 &381275521
 Animator:
   serializedVersion: 7
