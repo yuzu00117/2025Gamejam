@@ -17,10 +17,14 @@ public class PhaseManager : MonoBehaviour
     [Header("各フェーズのスポナー設定（1フェーズに複数スポナー可）")]
     [SerializeField] private List<PhaseSpawnerGroup> phaseSpawnerGroups;
 
+    [SerializeField] private GameObject resultCanvas;  // 追加: リザルト表示用キャンバス
+
     private int currentPhaseIndex = 0;
 
     public void Start()
     {
+        if (resultCanvas != null)
+            resultCanvas.SetActive(false);  // 初期非表示
         StartCoroutine(BeginPhase(currentPhaseIndex));
     }
 
@@ -29,6 +33,8 @@ public class PhaseManager : MonoBehaviour
         if (phaseIndex >= phaseSpawnerGroups.Count)
         {
             Debug.Log("[PhaseManager] 全フェーズ完了！");
+            if (resultCanvas != null)
+                resultCanvas.SetActive(true);  // リザルトキャンバスを表示
             yield break;
         }
 
