@@ -24516,6 +24516,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: comboScore
+      value: 
+      objectReference: {fileID: 11400000, guid: 13ac8b884ba1e234ca30cf51e1471015, type: 2}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: damageScore
+      value: 
+      objectReference: {fileID: 11400000, guid: 06cdd8c9bdbbf014a90d2c19cddadea5, type: 2}
+    - target: {fileID: 3672583967289036768, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
+      propertyPath: resultCanvas
+      value: 
+      objectReference: {fileID: 1759583245}
     - target: {fileID: 7866944778100022575, guid: 3c09827eab5b42646a2df6e951fc4de7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
