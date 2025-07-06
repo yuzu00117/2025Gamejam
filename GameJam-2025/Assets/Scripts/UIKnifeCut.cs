@@ -181,6 +181,6 @@ public class UIKnifeCut : MonoBehaviour
         //if (menu != null)
         //    menu.ShowModeSelect();
 
-        SceneManager.LoadScene("Stage1");
+        SceneManager.LoadScene("Stage_Selection");
     }
 }
