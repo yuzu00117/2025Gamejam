@@ -88,6 +88,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+
 
 [RequireComponent(typeof(Button))]
 public class UIKnifeCut : MonoBehaviour
@@ -175,8 +177,10 @@ public class UIKnifeCut : MonoBehaviour
         yield return null;
 
         
-        var menu = FindObjectOfType<MenuUI>();
-        if (menu != null)
-            menu.ShowModeSelect();
+        //var menu = FindObjectOfType<MenuUI>();
+        //if (menu != null)
+        //    menu.ShowModeSelect();
+
+        SceneManager.LoadScene("Stage1");
     }
 }
