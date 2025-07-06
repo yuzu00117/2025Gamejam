@@ -29,9 +29,9 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject EnemyType3;
 
     [Header("スポーン位置の設定")]
-    [SerializeField, Tooltip("スポーンオフセット距離（左右）")] private float spawnOffsetX = 2.0f; // 左右のスポーンオフセット距離
     [SerializeField, Tooltip("各スポーン位置間のディレイ時間（秒）")] private float spawnDelayBetweenPositions = 0.3f; // 各スポーン位置間のディレイ時間
-
+    [SerializeField, Tooltip("スポーンオフセット距離（左右）")] private float spawnOffsetX = 2.0f; // 左右のスポーンオフセット距離
+    
     [Header("スポーン回数設定")]
     [SerializeField, Tooltip("スポーンさせる最大回数（0以下はスポーンしない）")]
     private int maxSpawnCount = 1;

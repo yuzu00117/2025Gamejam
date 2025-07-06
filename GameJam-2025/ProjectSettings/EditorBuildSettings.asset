@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Game.unity
     guid: 4e84c59388cf61343a82e4869ac52e2e
   - enabled: 1
-    path: Assets/Scenes/Debug/Kaku_Debug/Stage_Selection/Stage_Selection.unity
+    path: Assets/Scenes/Stage_Selection.unity
     guid: a75c694b5fd7aba48b7baea7bfc2fd3a
   - enabled: 1
     path: Assets/Scenes/Stage1.unity
