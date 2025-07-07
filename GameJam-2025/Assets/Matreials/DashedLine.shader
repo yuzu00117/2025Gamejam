@@ -2,9 +2,11 @@ Shader "Custom/DashedLine"
 {
     Properties
     {
-        _Color ("Color", Color) = (1,1,1,1)
-        _DashLength ("Dash Length", Float) = 0.1
-        _EmissionStrength ("Emission Strength", Float) = 5.0
+        // _Color ("Color", Color) = (1,1,1,1)
+        // _DashLength ("Dash Length", Float) = 0.1
+        // _EmissionStrength ("Emission Strength", Float) = 5.0
+
+        _MainTex ("Texture", 2D) = "white" {}
     }
     SubShader
     {
@@ -31,9 +33,11 @@ Shader "Custom/DashedLine"
                 float4 vertex : SV_POSITION;
             };
 
-            fixed4 _Color;
-            float _DashLength;
-            float _EmissionStrength;
+            // fixed4 _Color;
+            // float _DashLength;
+            // float _EmissionStrength;
+
+            sampler2D _MainTex;
 
             v2f vert (appdata v)
             {
@@ -45,10 +49,7 @@ Shader "Custom/DashedLine"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                float u = i.uv.x + _Time.x;
-                float l = fmod(u * 10.0, _DashLength * 2) < _DashLength ? 1.0 : 0.0;
-                fixed4 col = _Color * l;
-                col.rgb *= _EmissionStrength;
+                fixed4 col = tex2D(_MainTex, i.uv);
                 return col;
             }
             ENDCG
