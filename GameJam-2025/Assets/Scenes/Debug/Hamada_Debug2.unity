@@ -28594,6 +28594,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2966101433681001658, guid: 323d96d473319e34db38b654f5eecb3d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 3206361641269257171, guid: 323d96d473319e34db38b654f5eecb3d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 4413526706135455773, guid: 323d96d473319e34db38b654f5eecb3d, type: 3}
       propertyPath: m_Pivot.x
       value: 0
