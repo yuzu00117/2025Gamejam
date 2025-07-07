@@ -13,6 +13,8 @@ public class GamePlayManager : MonoBehaviour
     private int maxComboCount = 0; // 最大コンボ数
     private float totalEnemyDamege = 0f; // 的に与えたダメージの合計
 
+    private float sumDamage = 0; // 合計ダメージ
+
     [SerializeField] private float comboDuration = 2f; // コンボの持続時間
     public event Action OnAddCombo; // コンボが追加されたときのイベント
 
@@ -90,11 +92,11 @@ public class GamePlayManager : MonoBehaviour
 
     public void AddTotalEnemyDamage(float damage)
     {
-        totalEnemyDamege += damage;
+        sumDamage += damage;
     }
 
     public float GetTotalEnemyDamage()
     {
-        return totalEnemyDamege;
+        return sumDamage;
     }
 }

@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 6949476325593120172}
   - component: {fileID: 3736093014452803462}
   - component: {fileID: 2675921017573954921}
+  - component: {fileID: 2669770316920446595}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -288,6 +289,20 @@ MonoBehaviour:
   shakeDuration: 0.2
   shakeMagnitude: 3
   shakeVibration: 20
+--- !u!114 &2669770316920446595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3667375929769525003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7d42e042e4c9c4db4bde98b863e167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  regionOnStart: {fileID: 0}
+  activateListenerOnEnable: 0
 --- !u!1 &9136531987998703481
 GameObject:
   m_ObjectHideFlags: 0
