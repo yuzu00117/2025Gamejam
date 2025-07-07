@@ -19230,6 +19230,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3885961964504503612, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
+      propertyPath: playerStatus
+      value: 
+      objectReference: {fileID: 1777605444}
     - target: {fileID: 4532870844136789812, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
