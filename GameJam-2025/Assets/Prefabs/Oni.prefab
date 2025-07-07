@@ -64,7 +64,7 @@ GameObject:
   - component: {fileID: 3294533197698620430}
   - component: {fileID: 3025370061370812469}
   - component: {fileID: 5154773166591358129}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 59ebdfe23c75b6f4fb9c0874317ec688, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -306,3 +306,5 @@ MonoBehaviour:
   SennEffectPrefab: {fileID: 8273637435875842531, guid: 052fe40d3c96bad4c8508bd152e4b3c2, type: 3}
   HitSlashEffectPrefab: {fileID: 1361098588459177755, guid: d87fe008a28d271409bf8aea996882d7, type: 3}
   cutForce: 5
+  hitStopDuration: 0.1
+  hitStopDurationScale: 0.1

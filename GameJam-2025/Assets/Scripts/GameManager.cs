@@ -5,9 +5,12 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
 
-    public int score { get; private set; }          // ƒXƒRƒA
-    public bool isGameOver { get; private set; }    // ƒQ[ƒ€ƒI[ƒo[‚©‚Ç‚¤‚©
-    public bool isEnd { get; private set; }         // ƒQ[ƒ€I—¹‚©‚Ç‚¤‚©
+    public int score { get; private set; }          // ã‚¹ã‚³ã‚¢
+    public bool isGameOver { get; private set; }    // ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼ã‹ã©ã†ã‹
+    public bool isEnd { get; private set; }         // ã‚²ãƒ¼ãƒ çµ‚äº†ã‹ã©ã†ã‹
+
+    [Header("ãƒªã‚¶ãƒ«ãƒˆè¡¨ç¤ºç”¨ã‚­ãƒ£ãƒ³ãƒã‚¹")]
+    [SerializeField] private GameObject resultCanvas; // ãƒªã‚¶ãƒ«ãƒˆè¡¨ç¤ºç”¨ã‚­ãƒ£ãƒ³ãƒã‚¹
 
     [SerializeField] private ScoreInfo comboScore;
     [SerializeField] private ScoreInfo damageScore;
@@ -15,12 +18,12 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        } else {
-            Destroy(gameObject);
-        }
+        instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        instance = null;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -76,6 +79,11 @@ public class GameManager : MonoBehaviour
     {
         comboScore.SetCount(GamePlayManager.instance.GetMaxComboCount());
         damageScore.SetCount((int)GamePlayManager.instance.GetTotalEnemyDamage());
+
+        // ãƒªã‚¶ãƒ«ãƒˆç”»é¢ã‚’è¡¨ç¤º
+        if (resultCanvas != null) {
+            resultCanvas.SetActive(true);
+        }
 
         isEnd = true;
     }

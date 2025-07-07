@@ -197,22 +197,66 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8513424388201257645, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8159412932280508937, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: -3540725318260445992, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c69e466854da9f242a72106e47eff84a, type: 2}
+      objectReference: {fileID: 2100000, guid: 59ebdfe23c75b6f4fb9c0874317ec688, type: 2}
+    - target: {fileID: -3441741364759053172, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -3385604430752132528, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2797864980895152918, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -2240151287705473546, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -412989040442181847, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
       propertyPath: m_Name
       value: obake_test_00
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2223639932434330405, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
       propertyPath: m_CullingType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2823340429344771396, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4140668533725440856, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 80a9290564fdfa04ca8f2c2f51fd29fb, type: 2}
+    - target: {fileID: 7789475227647485745, guid: 1cd18c30da774ce4b9ad813cac0fa6ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
