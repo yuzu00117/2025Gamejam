@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     public bool isEnd { get; private set; }         // ゲーム終了かどうか
 
     [Header("リザルト表示用キャンバス")]
-    [SerializeField] private GameObject resultCanvas;　// リザルト表示用キャンバス
+    [SerializeField] private GameObject resultCanvas; // リザルト表示用キャンバス
 
     [SerializeField] private ScoreInfo comboScore;
     [SerializeField] private ScoreInfo damageScore;
