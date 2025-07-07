@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
@@ -6,53 +7,52 @@ using UnityEngine.SceneManagement;
 using UnityEngine.VFX;
 
 /// <summary>
-/// ã“_ƒ‰ƒCƒ“‚ğ‚Â“GƒNƒ‰ƒX
-/// ƒvƒŒƒCƒ„[‚ÌUŒ‚‚ªƒ‰ƒCƒ“‚É‰ˆ‚Á‚Ä‚¢‚é‚©‚ğ”»’è‚µAƒqƒbƒg‚ÉƒƒbƒVƒ…‚ğƒJƒbƒg‚·‚é
+/// å¼±ç‚¹ãƒ©ã‚¤ãƒ³ã‚’æŒã¤æ•µã‚¯ãƒ©ã‚¹
+/// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒãŒãƒ©ã‚¤ãƒ³ã«æ²¿ã£ã¦ã„ã‚‹ã‹ã‚’åˆ¤å®šã—ã€ãƒ’ãƒƒãƒˆæ™‚ã«ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã‚«ãƒƒãƒˆã™ã‚‹
 /// </summary>
 public class WeakPointEnemy : MonoBehaviour
 {
-    // ƒ‰ƒCƒ“‚Ì’†S‚©‚ç‚ÌƒIƒtƒZƒbƒg
+    // ãƒ©ã‚¤ãƒ³ã®ä¸­å¿ƒã‹ã‚‰ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆ
     public Vector3 offset = Vector3.zero;
-    // ƒ‰ƒCƒ“‚ÌŒX‚«iŠp“xj
+    // ãƒ©ã‚¤ãƒ³ã®å‚¾ãï¼ˆè§’åº¦ï¼‰
     public float angle = 0.0f;
-    // ƒ‰ƒCƒ“‚Ì’·‚³
+    // ãƒ©ã‚¤ãƒ³ã®é•·ã•
     public float lineLength = 3.0f;
 
-    // ƒ‰ƒCƒ“‚ğƒ‰ƒ“ƒ_ƒ€‚É•ªŠ„‚·‚é‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    // ãƒ©ã‚¤ãƒ³ã‚’ãƒ©ãƒ³ãƒ€ãƒ ã«åˆ†å‰²ã™ã‚‹ã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
     public bool isRandomDivide = true;
 
-    // ƒ‰ƒCƒ“‚ÌŠp“x‚Ìí—Ş
+    // ãƒ©ã‚¤ãƒ³ã®è§’åº¦ã®ç¨®é¡
     public List<float> randAngles = new List<float> { 0.0f, 45.0f, 90.0f, 135.0f, 180.0f };
 
-    // ‹–—e‚³‚ê‚éUŒ‚Šp“x
-    public float allowedAngle = 20.0f; // 2025/05/27 Šp“x‚ğ10“x‚©‚ç20“x‚É•ÏX 
-    // ƒ‰ƒCƒ“‚©‚ç‚Ì‹–—e‹——£
-    public float allowedDistance = 20.0f; // 2025/05/27 ‹——£‚ğ10‚©‚ç20‚É•ÏX
+    // è¨±å®¹ã•ã‚Œã‚‹æ”»æ’ƒè§’åº¦
+    public float allowedAngle = 20.0f; // 2025/05/27 è§’åº¦ã‚’10åº¦ã‹ã‚‰20åº¦ã«å¤‰æ›´ 
+    // ãƒ©ã‚¤ãƒ³ã‹ã‚‰ã®è¨±å®¹è·é›¢
+    public float allowedDistance = 20.0f; // 2025/05/27 è·é›¢ã‚’10ã‹ã‚‰20ã«å¤‰æ›´
 
-    // ƒ‰ƒCƒ“‚Ì•i‘¾‚³j
+    // ãƒ©ã‚¤ãƒ³ã®å¹…ï¼ˆå¤ªã•ï¼‰
     public float lineWidth = 1.0f;
 
-    [SerializeField] private float lineThreshold = 1e-16f; // ü‚Ì—LŒø‚Æ‚İ‚È‚·è‡’li–¢g—pHj
-    [SerializeField] private float matchRate = 0.5f; // UŒ‚”»’è‚É•K—v‚Èƒ}ƒbƒ`—¦i–¢g—pHj
-    [SerializeField] private List<GameObject> meshObjects; // ƒJƒbƒg‘ÎÛ‚ÌƒƒbƒVƒ…ƒIƒuƒWƒFƒNƒg
+    [SerializeField] private float lineThreshold = 1e-16f; // ç·šã®æœ‰åŠ¹ã¨ã¿ãªã™é–¾å€¤ï¼ˆæœªä½¿ç”¨ï¼Ÿï¼‰
+    [SerializeField] private float matchRate = 0.5f; // æ”»æ’ƒåˆ¤å®šã«å¿…è¦ãªãƒãƒƒãƒç‡ï¼ˆæœªä½¿ç”¨ï¼Ÿï¼‰
+    [SerializeField] private List<GameObject> meshObjects; // ã‚«ãƒƒãƒˆå¯¾è±¡ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
     [SerializeField] private VisualEffect SennEffectPrefab;
-    [SerializeField] private VisualEffect HitSlashEffectPrefab; // ƒqƒbƒgƒXƒ‰ƒbƒVƒ…ƒGƒtƒFƒNƒg
+    [SerializeField] private VisualEffect HitSlashEffectPrefab; // ãƒ’ãƒƒãƒˆã‚¹ãƒ©ãƒƒã‚·ãƒ¥ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 
-    [SerializeField] private float cutForce = 5.0f; // ƒJƒbƒgŒã‚ÌƒIƒuƒWƒFƒNƒg‚É—^‚¦‚é—Í
+    [SerializeField] private float cutForce = 5.0f; // ã‚«ãƒƒãƒˆå¾Œã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ä¸ãˆã‚‹åŠ›
 
-    private Vector3 startPoint; // ƒ‰ƒCƒ“‚Ìn“_
-    private Vector3 endPoint;   // ƒ‰ƒCƒ“‚ÌI“_
+    private Vector3 startPoint; // ãƒ©ã‚¤ãƒ³ã®å§‹ç‚¹
+    private Vector3 endPoint;   // ãƒ©ã‚¤ãƒ³ã®çµ‚ç‚¹
 
+    private LineRenderer lineRenderer; // ãƒ©ã‚¤ãƒ³ã‚’æç”»ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
+    private PlayerAttack playerAttack; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ”»æ’ƒã‚¹ã‚¯ãƒªãƒ—ãƒˆã¸ã®å‚ç…§
+    private PlayerStatus playerStatus; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã¸ã®å‚ç…§
+    private EnemyBasic basic;           // æ•µã®åŸºæœ¬æƒ…å ±
+    private Collider collider; // ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼
+    private bool isCut = false; // ã‚«ãƒƒãƒˆã•ã‚ŒãŸã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
+    private bool isHited = false; // æ”»æ’ƒãŒãƒ’ãƒƒãƒˆã—ãŸã‹ã©ã†ã‹ã®ãƒ•ãƒ©ã‚°
+    private DamageManager damageManager; // ãƒ€ãƒ¡ãƒ¼ã‚¸è¡¨ç¤ºç”¨ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
 
-    private LineRenderer lineRenderer; // ƒ‰ƒCƒ“‚ğ•`‰æ‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg
-    private PlayerAttack playerAttack; // ƒvƒŒƒCƒ„[UŒ‚ƒXƒNƒŠƒvƒg‚Ö‚ÌQÆ
-    private PlayerStatus playerStatus; // ƒvƒŒƒCƒ„[‚ÌƒXƒe[ƒ^ƒX‚Ö‚ÌQÆ
-    private EnemyBasic basic;           // “G‚ÌŠî–{î•ñ
-    private Collider collider; // ƒRƒ‰ƒCƒ_[
-    private bool isCut = false; // ƒJƒbƒg‚³‚ê‚½‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
-
-
-    private bool isHited = false; // UŒ‚‚ªƒqƒbƒg‚µ‚½‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
 
     private void OnEnable()
     {
@@ -70,14 +70,14 @@ public class WeakPointEnemy : MonoBehaviour
         }
     }
     /// <summary>
-    /// ‰Šú‰»ˆ—
+    /// åˆæœŸåŒ–å‡¦ç†
     /// </summary>
     void Start()
     {
         basic = GetComponent<EnemyBasic>();
         collider = GetComponent<Collider>();
 
-        // EmptyƒIƒuƒWƒFƒNƒg‚ğ¶¬
+        // Emptyã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ç”Ÿæˆ
         GameObject emptyObject = new GameObject("LineObject");
         emptyObject.transform.position = transform.position;
         emptyObject.transform.rotation = transform.rotation;
@@ -86,7 +86,7 @@ public class WeakPointEnemy : MonoBehaviour
 
         lineRenderer = emptyObject.AddComponent<LineRenderer>();
 
-        // ƒ‰ƒCƒ“ƒŒƒ“ƒ_ƒ‰[‚Ìİ’è
+        // ãƒ©ã‚¤ãƒ³ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã®è¨­å®š
         lineRenderer.positionCount = 2;
         lineRenderer.startWidth = lineWidth;
         lineRenderer.endWidth = lineWidth;
@@ -96,15 +96,18 @@ public class WeakPointEnemy : MonoBehaviour
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
         lineRenderer.material = basic.status.lineMaterial;
-        lineRenderer.gameObject.layer = LayerMask.NameToLayer("ColorOnly"); // Layer‚ğColorOnly‚Éİ’è
+        lineRenderer.gameObject.layer = LayerMask.NameToLayer("ColorOnly"); // Layerã‚’ColorOnlyã«è¨­å®š
 
-        // ƒvƒŒƒCƒ„[î•ñæ“¾
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±å–å¾—
         GameObject player = GameObject.Find("Player");
         playerAttack = player.GetComponent<PlayerAttack>();
         playerStatus = player.GetComponent<PlayerStatus>();
 
+        // ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®å–å¾—
+        damageManager = FindObjectOfType<DamageManager>();
 
-        // ƒ‰ƒ“ƒ_ƒ€‚Åƒ‰ƒCƒ“‚ğ•ªŠ„‚·‚éê‡
+
+        // ãƒ©ãƒ³ãƒ€ãƒ ã§ãƒ©ã‚¤ãƒ³ã‚’åˆ†å‰²ã™ã‚‹å ´åˆ
         if (isRandomDivide && randAngles.Count > 0)
         {
             angle = randAngles[Random.Range(0, randAngles.Count)];
@@ -112,37 +115,50 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXVˆ—
+    /// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°å‡¦ç†
     /// </summary>
     void Update()
     {
-        // ƒ‰ƒCƒ“‚ÌˆÊ’u‚ğXV
+        // ãƒ©ã‚¤ãƒ³ã®ä½ç½®ã‚’æ›´æ–°
         startPoint = transform.position + offset + Quaternion.Euler(0, 0, angle) * Vector3.right * lineLength * 0.5f;
         endPoint = transform.position + offset - Quaternion.Euler(0, 0, angle) * Vector3.right * lineLength * 0.5f;
 
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
 
-        if(isCut) {
+        if (isCut)
+        {
             basic.AddDamage(playerStatus.attackPower);
-            RerollLineAngle(); // ƒ‰ƒCƒ“‚ÌŠp“x‚ğÄİ’è
-            // ƒvƒŒƒCƒ„[‚ÌHP‚ğ‰ñ•œ
+
+            // ãƒ€ãƒ¡ãƒ¼ã‚¸ãƒãƒƒãƒ—ã‚¢ãƒƒãƒ—ã‚’è¡¨ç¤º
+            if (damageManager != null)
+            {
+                // åˆ‡ã‚Šæ¨ã¦
+                damageManager.ShowDamage(transform.position, (int)playerStatus.attackPower);
+            }
+
+            RerollLineAngle(); // ãƒ©ã‚¤ãƒ³ã®è§’åº¦ã‚’å†è¨­å®š
+            // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®HPã‚’å›å¾©
             playerStatus.AddHealth(basic.status.healPlayer);
 
-            if (basic.IsAlive()) {
+            if (basic.IsAlive())
+            {
                 isCut = false;
-            } else {
+            }
+            else
+            {
                 Cut();
             }
         }
 
-        // ƒvƒŒƒCƒ„[UŒ‚’†‚Ì”»’è‚ÍAƒgƒŠƒK[“àƒCƒxƒ“ƒg‚Ås‚¤
+
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ”»æ’ƒä¸­ã®åˆ¤å®šã¯ã€ãƒˆãƒªã‚¬ãƒ¼å†…ã‚¤ãƒ™ãƒ³ãƒˆã§è¡Œã†
         //PlayerAttackingUpdate();
     }
 
     private void OnDestroy()
     {
-        // ƒ‰ƒCƒ“ƒŒƒ“ƒ_ƒ‰[‚ÌƒIƒuƒWƒFƒNƒg‚ğíœ
+        // ãƒ©ã‚¤ãƒ³ãƒ¬ãƒ³ãƒ€ãƒ©ãƒ¼ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‰Šé™¤
         if (lineRenderer != null)
         {
             Destroy(lineRenderer.gameObject);
@@ -150,37 +166,39 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ÌUŒ‚”»’è‚ğs‚¤
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒåˆ¤å®šã‚’è¡Œã†
     /// </summary>
     private void PlayerAttackingUpdate()
     {
         if (!playerAttack.IsAttacking()) return;
         if (playerAttack.attackPoints.Count == 0) return;
 
-        // ƒvƒŒƒCƒ„[‚ÌUŒ‚‹OÕiŠJn“_EI—¹“_j
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒè»Œè·¡ï¼ˆé–‹å§‹ç‚¹ãƒ»çµ‚äº†ç‚¹ï¼‰
         Vector3 playerStartPos = playerAttack.attackPoints[0];
         Vector3 playerEndPos = playerAttack.attackPoints[playerAttack.attackPoints.Count - 1];
         Debug.DrawLine(playerStartPos, playerEndPos, Color.red);
 
         Vector3 attackDir = playerEndPos - playerStartPos;
 
-        // UŒ‚ƒ‰ƒCƒ“‚ªƒRƒŠƒWƒ‡ƒ“‚ğŠÑ’Ê‚µ‚Ä‚¢‚é‚©‚Ì”»’è
+        // æ”»æ’ƒãƒ©ã‚¤ãƒ³ãŒã‚³ãƒªã‚¸ãƒ§ãƒ³ã‚’è²«é€šã—ã¦ã„ã‚‹ã‹ã®åˆ¤å®š
         bool startOutside = collider.bounds.Contains(playerStartPos);
         bool endOutside = collider.bounds.Contains(playerEndPos);
 
         if (startOutside && endOutside) return;
         if (!collider.bounds.IntersectRay(new Ray(playerStartPos, attackDir.normalized), out float distance) && distance <= attackDir.magnitude) return;
 
-        // ƒ‰ƒCƒ“‚Æ‚ÌŠp“x·ƒ`ƒFƒbƒN
+        // ãƒ©ã‚¤ãƒ³ã¨ã®è§’åº¦å·®ãƒã‚§ãƒƒã‚¯
         float dot = Vector2.Dot((endPoint - startPoint).normalized, attackDir.normalized);
         float angle = Mathf.Acos(Mathf.Abs(dot)) * Mathf.Rad2Deg;
 
-        if (angle < allowedAngle) {
+        if (angle < allowedAngle)
+        {
             Debug.Log("Angle");
 
-            // ƒ‰ƒCƒ“‚ÆUŒ‚‚Ì‹——£ƒ`ƒFƒbƒN
+            // ãƒ©ã‚¤ãƒ³ã¨æ”»æ’ƒã®è·é›¢ãƒã‚§ãƒƒã‚¯
             float lineDistance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
-            if (lineDistance < allowedDistance) {
+            if (lineDistance < allowedDistance)
+            {
                 Debug.Log("Hit!");
                 isHited = true;
             }
@@ -188,7 +206,7 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ÌUŒ‚‚ªƒgƒŠƒK[‚ÉG‚ê‚Ä‚¢‚éŠÔŒÄ‚Î‚ê‚é
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒãŒãƒˆãƒªã‚¬ãƒ¼ã«è§¦ã‚Œã¦ã„ã‚‹é–“å‘¼ã°ã‚Œã‚‹
     /// </summary>
     private void OnTriggerStay(Collider collider)
     {
@@ -197,20 +215,20 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚ÌUŒ‚‚ªƒgƒŠƒK[‚©‚ç”²‚¯‚½‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒãŒãƒˆãƒªã‚¬ãƒ¼ã‹ã‚‰æŠœã‘ãŸã¨ãã«å‘¼ã°ã‚Œã‚‹
     /// </summary>
     private void OnTriggerExit(Collider collider)
     {
         if (collider.tag != "Attack") return;
         if (!isHited) return;
         isCut = true;
-        PlayHitSlashEffect(); // ƒqƒbƒgƒXƒ‰ƒbƒVƒ…ƒGƒtƒFƒNƒg‚ğÄ¶
+        PlayHitSlashEffect(); // ãƒ’ãƒƒãƒˆã‚¹ãƒ©ãƒƒã‚·ãƒ¥ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿ
 
-        //// ƒƒbƒVƒ…‚ÌƒJƒbƒgˆ—
+        //// ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚«ãƒƒãƒˆå‡¦ç†
         //Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
         //GameObject cutObject = meshObjects[0];
 
-        //// ƒƒbƒVƒ…‚ª•¡”‚ ‚Á‚½ê‡‚ÍƒƒbƒVƒ…‚ğˆê‚Â‚É‚·‚éˆ—‚ğ‚·‚é
+        //// ãƒ¡ãƒƒã‚·ãƒ¥ãŒè¤‡æ•°ã‚ã£ãŸå ´åˆã¯ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸€ã¤ã«ã™ã‚‹å‡¦ç†ã‚’ã™ã‚‹
         //if (meshObjects.Count > 1) {
         //    bool isEqaulOriginal = false;
 
@@ -228,7 +246,7 @@ public class WeakPointEnemy : MonoBehaviour
 
         //        var smr = obj.GetComponent<SkinnedMeshRenderer>();
 
-        //        // ƒXƒP[ƒ‹‚ÆˆÚ“®‚ğˆê’UŒ´“_‚É–ß‚·
+        //        // ã‚¹ã‚±ãƒ¼ãƒ«ã¨ç§»å‹•ã‚’ä¸€æ—¦åŸç‚¹ã«æˆ»ã™
         //        Vector3 originalScale = smr.transform.localScale;
 
         //        smr.transform.localScale = Vector3.one;
@@ -246,7 +264,7 @@ public class WeakPointEnemy : MonoBehaviour
         //                materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
         //        }
 
-        //        // ƒXƒP[ƒ‹‚ÆˆÚ“®‚ğŒ³‚É–ß‚·
+        //        // ã‚¹ã‚±ãƒ¼ãƒ«ã¨ç§»å‹•ã‚’å…ƒã«æˆ»ã™
         //        smr.transform.localScale = originalScale;
 
         //        combineInstance[i].mesh = mesh;
@@ -257,7 +275,7 @@ public class WeakPointEnemy : MonoBehaviour
         //    Mesh combinedMesh = new Mesh();
         //    combinedMesh.CombineMeshes(combineInstance, true, false);
 
-        //    // V‚µ‚¢Œ‹‡Œã‚ÌƒƒbƒVƒ…‚ğ¶¬
+        //    // æ–°ã—ã„çµåˆå¾Œã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ç”Ÿæˆ
         //    GameObject cutMeshObject = new GameObject("CutMeshObject");
         //    cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
         //    cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
@@ -267,7 +285,7 @@ public class WeakPointEnemy : MonoBehaviour
 
         //    cutObject = cutMeshObject;
 
-        //    // ‘S•”I‚í‚Á‚½‚ ‚Æ‚ÅDestroy
+        //    // å…¨éƒ¨çµ‚ã‚ã£ãŸã‚ã¨ã§Destroy
         //    foreach (var obj in meshObjects) {
         //        Destroy(obj);
         //    }
@@ -277,17 +295,17 @@ public class WeakPointEnemy : MonoBehaviour
         //    }
         //}
 
-        //// ƒ‰ƒCƒ“‚ğíœ
+        //// ãƒ©ã‚¤ãƒ³ã‚’å‰Šé™¤
         ////Destroy(lineRenderer.gameObject);
 
-        //// ƒJƒbƒgˆ—
+        //// ã‚«ãƒƒãƒˆå‡¦ç†
         //var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
         //SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         //SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
     }
 
     /// <summary>
-    /// ƒGƒfƒBƒ^ã‚Åƒ‰ƒCƒ“‚ğ•\¦‚·‚é
+    /// ã‚¨ãƒ‡ã‚£ã‚¿ä¸Šã§ãƒ©ã‚¤ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹
     /// </summary>
     private void OnDrawGizmos()
     {
@@ -299,7 +317,7 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// ü‚Æü•ªŠÔ‚ÌÅ’Z‹——£‚ğ‹‚ß‚é
+    /// ç·šã¨ç·šåˆ†é–“ã®æœ€çŸ­è·é›¢ã‚’æ±‚ã‚ã‚‹
     /// </summary>
     private float DistanceBetweenLineAndSegment(Vector2 lineA, Vector2 lineB, Vector2 segA, Vector2 segB)
     {
@@ -309,7 +327,7 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// “_‚Æü‚ÌÅ’Z‹——£‚ğ‹‚ß‚é
+    /// ç‚¹ã¨ç·šã®æœ€çŸ­è·é›¢ã‚’æ±‚ã‚ã‚‹
     /// </summary>
     private float DistancePointToLine(Vector2 point, Vector2 lineStart, Vector2 lineEnd)
     {
@@ -321,62 +339,66 @@ public class WeakPointEnemy : MonoBehaviour
     }
 
     /// <summary>
-    /// ƒJƒbƒgŒã‚ÌƒIƒuƒWƒFƒNƒg‚ÉƒRƒ‰ƒCƒ_[‚â„‘Ì‚ğ•t—^‚µ‚Äİ’è‚·‚é
+    /// ã‚«ãƒƒãƒˆå¾Œã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ã‚„å‰›ä½“ã‚’ä»˜ä¸ã—ã¦è¨­å®šã™ã‚‹
     /// </summary>
     private void SetUpCuttedObject(GameObject gameObject, Vector3 normal)
     {
         System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         Collider collision = gameObject.GetComponent<Collider>();
 
-        if (collision != null) {
+        if (collision != null)
+        {
             Destroy(collision);
         }
 
         var rb = gameObject.GetComponent<Rigidbody>();
 
-        if (rb == null) {
+        if (rb == null)
+        {
             rb = gameObject.AddComponent<Rigidbody>();
         }
 
         rb.useGravity = true;
         rb.constraints = RigidbodyConstraints.None | RigidbodyConstraints.FreezePositionZ;
 
-        // ƒvƒŒƒCƒ„[‚ÌUŒ‚‚É‰‚¶‚Ä‰‘¬‚ğ—^‚¦‚é
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ”»æ’ƒã«å¿œã˜ã¦åˆé€Ÿã‚’ä¸ãˆã‚‹
         rb.AddForce(playerAttack.GetComponent<Rigidbody>().linearVelocity * 0.5f + normal * cutForce, ForceMode.Impulse);
 
-        // ŠÔŒo‰ß‚Åk¬EÁ–Å‚·‚éƒRƒ“ƒ|[ƒlƒ“ƒg’Ç‰Á
+        // æ™‚é–“çµŒéã§ç¸®å°ãƒ»æ¶ˆæ»…ã™ã‚‹ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆè¿½åŠ 
         //gameObject.AddComponent<ShrinkOnFall>();
 
-        // •s—v‚ÈƒRƒ“ƒ|[ƒlƒ“ƒg‚ğíœ
+        // ä¸è¦ãªã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å‰Šé™¤
         Destroy(gameObject.GetComponent<WeakPointEnemy>());
         Destroy(gameObject.GetComponent<LineRenderer>());
         Destroy(gameObject.GetComponent<EnemyBasic>());
 
-        // ‚à‚µqƒIƒuƒWƒFƒNƒg‚ÉLineObject‚ª‚ ‚ê‚Îíœ
+        // ã‚‚ã—å­ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«LineObjectãŒã‚ã‚Œã°å‰Šé™¤
         Transform lineObject = gameObject.transform.Find("LineObject");
         if (lineObject != null)
         {
             Destroy(lineObject.gameObject);
         }
 
-        // ƒfƒtƒHƒ‹ƒgƒŒƒCƒ„[‚É•ÏX
+        // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å¤‰æ›´
         gameObject.layer = LayerMask.NameToLayer("Default");
     }
 
     private void Cut()
     {
-        // ƒƒbƒVƒ…‚ÌƒJƒbƒgˆ—
+        // ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚«ãƒƒãƒˆå‡¦ç†
         Vector3 attackNormal = Vector3.Cross(endPoint - startPoint, Vector3.forward).normalized;
         GameObject cutObject = meshObjects[0];
 
-        // ƒƒbƒVƒ…‚ª•¡”‚ ‚Á‚½ê‡‚ÍƒƒbƒVƒ…‚ğˆê‚Â‚É‚·‚éˆ—‚ğ‚·‚é
-        if (meshObjects.Count > 1) {
+        // ãƒ¡ãƒƒã‚·ãƒ¥ãŒè¤‡æ•°ã‚ã£ãŸå ´åˆã¯ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä¸€ã¤ã«ã™ã‚‹å‡¦ç†ã‚’ã™ã‚‹
+        if (meshObjects.Count > 1)
+        {
             bool isEqaulOriginal = false;
 
             CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
             Material[] materials = null;
 
-            for (int i = 0; i < meshObjects.Count; i++) {
+            for (int i = 0; i < meshObjects.Count; i++)
+            {
                 Mesh mesh;
 
                 var obj = meshObjects[i];
@@ -387,25 +409,28 @@ public class WeakPointEnemy : MonoBehaviour
 
                 var smr = obj.GetComponent<SkinnedMeshRenderer>();
 
-                // ƒXƒP[ƒ‹‚ÆˆÚ“®‚ğˆê’UŒ´“_‚É–ß‚·
+                // ã‚¹ã‚±ãƒ¼ãƒ«ã¨ç§»å‹•ã‚’ä¸€æ—¦åŸç‚¹ã«æˆ»ã™
                 Vector3 originalScale = smr.transform.localScale;
 
                 smr.transform.localScale = Vector3.one;
 
-                if (smr != null) {
+                if (smr != null)
+                {
                     mesh = new Mesh();
                     smr.BakeMesh(mesh);
 
                     if (materials == null)
                         materials = smr.sharedMaterials;
 
-                } else {
+                }
+                else
+                {
                     mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
                     if (materials == null)
                         materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
                 }
 
-                // ƒXƒP[ƒ‹‚ÆˆÚ“®‚ğŒ³‚É–ß‚·
+                // ã‚¹ã‚±ãƒ¼ãƒ«ã¨ç§»å‹•ã‚’å…ƒã«æˆ»ã™
                 smr.transform.localScale = originalScale;
 
                 combineInstance[i].mesh = mesh;
@@ -416,7 +441,7 @@ public class WeakPointEnemy : MonoBehaviour
             Mesh combinedMesh = new Mesh();
             combinedMesh.CombineMeshes(combineInstance, true, false);
 
-            // V‚µ‚¢Œ‹‡Œã‚ÌƒƒbƒVƒ…‚ğ¶¬
+            // æ–°ã—ã„çµåˆå¾Œã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ç”Ÿæˆ
             GameObject cutMeshObject = new GameObject("CutMeshObject");
             cutMeshObject.AddComponent<MeshFilter>().mesh = combinedMesh;
             cutMeshObject.AddComponent<MeshRenderer>().materials = materials;
@@ -426,18 +451,23 @@ public class WeakPointEnemy : MonoBehaviour
 
             cutObject = cutMeshObject;
 
-            // ‘S•”I‚í‚Á‚½‚ ‚Æ‚ÅDestroy
-            foreach (var obj in meshObjects) {
+            // å…¨éƒ¨çµ‚ã‚ã£ãŸã‚ã¨ã§Destroy
+            foreach (var obj in meshObjects)
+            {
                 Destroy(obj);
             }
 
-            if (!isEqaulOriginal) {
+            if (!isEqaulOriginal)
+            {
                 Destroy(gameObject);
             }
-        } else {
-            // ƒXƒLƒ“ƒƒbƒVƒ…‚¾‚Á‚½‚çfilter‚Ærenderer‚ğ¶¬
+        }
+        else
+        {
+            // ã‚¹ã‚­ãƒ³ãƒ¡ãƒƒã‚·ãƒ¥ã ã£ãŸã‚‰filterã¨rendererã‚’ç”Ÿæˆ
             SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
-            if (smr != null) {
+            if (smr != null)
+            {
                 Mesh mesh = new Mesh();
                 smr.BakeMesh(mesh);
                 cutObject.AddComponent<MeshFilter>().mesh = mesh;
@@ -446,27 +476,29 @@ public class WeakPointEnemy : MonoBehaviour
                 smr.transform.SetParent(null);
                 smr.transform.localScale = Vector3.one;
 
-                if (smr.gameObject != gameObject) {
+                if (smr.gameObject != gameObject)
+                {
                     Destroy(gameObject);
                 }
 
                 DestroyImmediate(smr);
             }
 
-            // ƒJƒbƒgƒIƒuƒWƒFƒNƒg‚ª©•ª©g‚Ìq‹Ÿ‚¾‚Á‚½‚çAe‚ğíœ
-            if (IsParentMe(cutObject.transform.parent)) {
+            // ã‚«ãƒƒãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒè‡ªåˆ†è‡ªèº«ã®å­ä¾›ã ã£ãŸã‚‰ã€è¦ªã‚’å‰Šé™¤
+            if (IsParentMe(cutObject.transform.parent))
+            {
                 cutObject.transform.SetParent(null);
                 Destroy(gameObject);
             }
         }
 
-        // ƒ‰ƒCƒ“‚ğíœ
+        // ãƒ©ã‚¤ãƒ³ã‚’å‰Šé™¤
         //Destroy(lineRenderer.gameObject);
 
-        // ƒqƒbƒgƒGƒtƒFƒNƒg‚ğÄ¶
+        // ãƒ’ãƒƒãƒˆã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿ
         PlayCutEffect();
 
-        // ƒJƒbƒgˆ—
+        // ã‚«ãƒƒãƒˆå‡¦ç†
         var cutObjects = MeshCut.CutMesh(cutObject, startPoint, attackNormal);
         SetUpCuttedObject(cutObjects.original_anitiNormalside, -attackNormal);
         SetUpCuttedObject(cutObjects.copy_normalside, attackNormal);
@@ -477,10 +509,15 @@ public class WeakPointEnemy : MonoBehaviour
     {
         if (SennEffectPrefab != null)
         {
-            // ˆê‘M‚Ì’†SˆÊ’uistart‚Æend‚Ì’†ŠÔj‚ÉÄ¶
+            // ä¸€é–ƒã®ä¸­å¿ƒä½ç½®ï¼ˆstartã¨endã®ä¸­é–“ï¼‰ã«å†ç”Ÿ
             Vector3 center = (startPoint + endPoint) * 0.5f;
-            Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // cŒü‚«ƒGƒtƒFƒNƒg—p
-            Instantiate(SennEffectPrefab, center, rot).Play();
+            Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // ç¸¦å‘ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆç”¨
+
+            VisualEffect fx = Instantiate(SennEffectPrefab, center, rot); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
+            fx.Play(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ
+
+            // Duration ã«åˆã‚ã›ã¦è‡ªå‹•ç ´æ£„
+            Destroy(fx.gameObject, 1.5f); // â† VFX Graph ã®ç™ºç”Ÿæ™‚é–“ã«åˆã‚ã›ã‚‹
         }
     }
 
@@ -491,10 +528,16 @@ public class WeakPointEnemy : MonoBehaviour
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Vector3 direction = (endPoint - startPoint).normalized;
 
+            // ãƒ’ãƒƒãƒˆã‚¹ãƒ©ãƒƒã‚·ãƒ¥ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿ
             VisualEffect fx = Instantiate(HitSlashEffectPrefab, center, Quaternion.identity);
-            fx.SetVector3("CutDirection", direction); // © VFX Graph‚É“n‚·
-            Debug.Log("dir: " + direction);
-            fx.Play();
+
+            // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å‘ãã‚’è¨­å®š
+            fx.SetVector3("CutDirection", direction); // â† VFX Graphã«æ¸¡ã™
+            // Debug.Log("dir: " + direction);
+            fx.Play(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ
+
+            // Duration ã«åˆã‚ã›ã¦è‡ªå‹•ç ´æ£„
+            Destroy(fx.gameObject, 1.5f); // â† VFX Graph ã®ç™ºç”Ÿæ™‚é–“ã«åˆã‚ã›ã‚‹
         }
     }
 

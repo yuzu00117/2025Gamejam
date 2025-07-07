@@ -6,26 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Title.unity
-    guid: b44d2e0f82627ca43b5c793fd21e6efa
+    path: Assets/Game.unity
+    guid: 4e84c59388cf61343a82e4869ac52e2e
+  - enabled: 1
+    path: Assets/Scenes/Stage_Selection.unity
+    guid: a75c694b5fd7aba48b7baea7bfc2fd3a
+  - enabled: 1
+    path: Assets/Scenes/Stage0.unity
+    guid: c3dcf32c2ab486a45ba1dacde725991a
   - enabled: 1
     path: Assets/Scenes/Stage1.unity
-    guid: 505ffb8e33b7ea94785048f89fed3d5d
-  - enabled: 0
-    path: Assets/Scenes/Debug/Ryuu1.unity
-    guid: 62d011aa9c7d51a4d8654bf4801b29bb
-  - enabled: 0
-    path: Assets/Scenes/Debug/Ryuu.unity
-    guid: 0371c98429ac35c44b4ce21e9fc11758
-  - enabled: 0
-    path: Assets/Scenes/EndlessScreen.unity
-    guid: 9be198a6fd40bb541b8615be370fdd11
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/CopyGameHamada.unity
-    guid: 7647e973707e1d94f86a447f062ab7f6
+    guid: 5028c5d4fc2a54043baeb819bb579196
+  - enabled: 1
+    path: Assets/Scenes/Stage2.unity
+    guid: 78572887085a9134cbc24090a8e24706
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 0ac5644ac0b9ccb44bb291078fc30f80, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
