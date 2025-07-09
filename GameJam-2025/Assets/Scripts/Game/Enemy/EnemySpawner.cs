@@ -72,14 +72,38 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnEnemiesWithDelay()
     {
-        spawnedEnemies.Clear();
-        Vector3 posLeft = transform.position + Vector3.left * spawnOffsetX;
-        Vector3 posCenter = transform.position;
-        Vector3 posRight = transform.position + Vector3.right * spawnOffsetX;
+        // 1. 有効なプレハブをフィルタリング
+        var validPrefabs = new List<GameObject>();
+        if (EnemyType1 != null) validPrefabs.Add(EnemyType1);
+        if (EnemyType2 != null) validPrefabs.Add(EnemyType2);
+        if (EnemyType3 != null) validPrefabs.Add(EnemyType3);
 
-        yield return StartCoroutine(SpawnEnemyWithDelay(posCenter));
-        yield return StartCoroutine(SpawnEnemyWithDelay(posLeft));
-        yield return StartCoroutine(SpawnEnemyWithDelay(posRight));
+        // 2. プレハブ数＝何体スポーンするか
+        int spawnCount = validPrefabs.Count;
+        if (spawnCount == 0) yield break;  // 何も設定されていなければ終了
+
+        // 3. スポーン位置リスト（中央→左→右）
+        var spawnPositions = new Vector3[]
+        {
+        transform.position,
+        transform.position + Vector3.left * spawnOffsetX,
+        transform.position + Vector3.right * spawnOffsetX,
+        };
+
+        // 4. 登録数だけスポーン
+        for (int i = 0; i < spawnCount && i < spawnPositions.Length; i++)
+        {
+            yield return new WaitForSeconds(spawnDelayBetweenPositions);
+            // 登録されているプレハブからランダムに１つ選んでスポーン
+            var prefabToSpawn = validPrefabs[Random.Range(0, spawnCount)];
+            var spawnedEnemy = Instantiate(prefabToSpawn, spawnPositions[i], Quaternion.identity);
+            spawnedEnemy.transform.SetParent(null, true);
+            spawnedEnemies.Add(spawnedEnemy);
+
+            // 倒されたらリストから除く通知
+            var destroyNotifier = spawnedEnemy.AddComponent<EnemyDestroyNotifier>();
+            destroyNotifier.OnDestroyed += () => spawnedEnemies.Remove(spawnedEnemy);
+        }
     }
 
     private IEnumerator SpawnEnemyWithDelay(Vector3 worldPosition)
@@ -90,21 +114,32 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemyAtPosition(Vector3 worldPosition)
     {
-        GameObject[] enemyPrefabs = { EnemyType1, EnemyType2, EnemyType3 };
-        GameObject enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-        if (enemyPrefab == null)
+        // 登録されているプレハブをフィルタリングしてリスト化
+        var validPrefabs = new List<GameObject>();
+        if (EnemyType1 != null) validPrefabs.Add(EnemyType1);
+        if (EnemyType2 != null) validPrefabs.Add(EnemyType2);
+        if (EnemyType3 != null) validPrefabs.Add(EnemyType3);
+
+        // 有効なプレハブがなければ警告して終了
+        if (validPrefabs.Count == 0)
         {
-            Debug.LogWarning("No valid enemy prefab found to spawn.");
+            Debug.LogWarning("EnemySpawner: No enemy prefabs assigned!");
             return;
         }
 
-        var spawnedEnemy = Instantiate(enemyPrefab, worldPosition, Quaternion.identity);
+        // フィルタ後のリストからランダム選択
+        var prefabToSpawn = validPrefabs[Random.Range(0, validPrefabs.Count)];
+
+        // インスタンス化
+        var spawnedEnemy = Instantiate(prefabToSpawn, worldPosition, Quaternion.identity);
         spawnedEnemy.transform.SetParent(null, true);
         spawnedEnemies.Add(spawnedEnemy);
 
+        // 倒されたらリストから除外する通知コンポーネントを追加
         var destroyNotifier = spawnedEnemy.AddComponent<EnemyDestroyNotifier>();
         destroyNotifier.OnDestroyed += () => spawnedEnemies.Remove(spawnedEnemy);
     }
+
 
     private bool AllEnemiesDefeated()
     {
