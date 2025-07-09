@@ -22137,18 +22137,6 @@ PrefabInstance:
       value: Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 5108525167725545250, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.14977962
-      objectReference: {fileID: 0}
-    - target: {fileID: 5108525167725545250, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.045885414
-      objectReference: {fileID: 0}
-    - target: {fileID: 5108525167725545250, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.24962854
-      objectReference: {fileID: 0}
-    - target: {fileID: 5108525167725545250, guid: 272055d46cf5b5d4fb80d7aa4a8ae4f1, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 38.30005
       objectReference: {fileID: 0}
