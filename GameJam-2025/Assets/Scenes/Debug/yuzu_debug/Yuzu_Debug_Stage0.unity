@@ -1868,7 +1868,7 @@ GameObject:
   - component: {fileID: 416362896}
   - component: {fileID: 416362897}
   m_Layer: 0
-  m_Name: stage_block (3)
+  m_Name: BottomStageBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2507,7 +2507,7 @@ GameObject:
   - component: {fileID: 564234922}
   - component: {fileID: 564234923}
   m_Layer: 0
-  m_Name: stage_block (1)
+  m_Name: LeftStageBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14955,7 +14955,7 @@ GameObject:
   - component: {fileID: 2044709822}
   - component: {fileID: 2044709823}
   m_Layer: 0
-  m_Name: stage_block (2)
+  m_Name: RightStageBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
