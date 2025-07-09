@@ -2,19 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// エネミーを自動的にスポーンするコンポーネント。
-/// 作成者: yuzu00117
-/// </summary>
-/// <remarks>
-/// <para><b>概要:</b></para>
-/// <para>・3種類のエネミープレハブ（EnemyType1, EnemyType2, EnemyType3）をInspectorで指定可能。</para>
-/// <para>・スポーン間隔、スポーン位置のオフセット、private IEnumerator SpawnEnemiesLoop()を設定可能。</para>
-/// <para>・スポーン時は左・中央・右の3箇所に順番にエネミーを出現させる。</para>
-/// <para>・スポーンしたエネミーがすべて倒されるまで、次のエネミーはスポーンしない。</para>
-/// <para>・プレハブが未設定の場合は警告を出力。</para>
-/// </remarks>
-
 public class EnemySpawner : MonoBehaviour
 {
     public System.Action OnAllEnemiesDefeated;
@@ -24,86 +11,75 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject EnemyType2;
     [SerializeField] private GameObject EnemyType3;
 
-    [Header("スポーン位置の設定")]
+    [Header("スポーン設定")]
     [SerializeField, Tooltip("各スポーン位置間のディレイ時間（秒）")]
     private float spawnDelayBetweenPositions = 0.3f;
     [SerializeField, Tooltip("スポーンオフセット距離（左右）")]
     private float spawnOffsetX = 2.0f;
-
-    [Header("スポーンするまでのディレイ設定")]
-    [SerializeField, Tooltip("開始前の待機時間（秒）")]
+    [SerializeField, Tooltip("Wave開始前の待機時間（秒）")]
     private float spawnStartDelay = 0.0f;
-
-    [Header("スポーン回数設定")]
-    [SerializeField, Tooltip("スポーンさせる最大回数（0以下はスポーンしない）")]
+    [SerializeField, Tooltip("スポーンさせる最大Wave数（0以下はスポーンしない）")]
     private int maxSpawnCount = 1;
 
     private int currentSpawnCount = 0;
     private List<GameObject> spawnedEnemies = new List<GameObject>();
+    private List<GameObject> validPrefabs = new List<GameObject>();
 
     private void Start()
     {
+        // 一度だけフィルタリングしておく
+        if (EnemyType1 != null) validPrefabs.Add(EnemyType1);
+        if (EnemyType2 != null) validPrefabs.Add(EnemyType2);
+        if (EnemyType3 != null) validPrefabs.Add(EnemyType3);
+        if (validPrefabs.Count == 0)
+        {
+            Debug.LogWarning("EnemySpawner: No enemy prefabs assigned!");
+            enabled = false;
+            return;
+        }
+
         StartCoroutine(SpawnEnemiesLoop());
     }
 
     private IEnumerator SpawnEnemiesLoop()
     {
-        for (currentSpawnCount = 0; currentSpawnCount < maxSpawnCount; currentSpawnCount++)
+        while (currentSpawnCount < maxSpawnCount)
         {
-            // Wave開始前の待機
+            currentSpawnCount++;
             yield return new WaitForSeconds(spawnStartDelay);
-
-            // 既存の全滅待ち → グループスポーン
-            yield return new WaitUntil(() => AllEnemiesDefeated());
-            yield return StartCoroutine(SpawnEnemyGroupWithDelay());
+            yield return new WaitUntil(AllEnemiesDefeated);
+            yield return StartCoroutine(SpawnEnemiesWithDelay());
         }
 
-        // 最終Wave全滅後の通知
-        yield return new WaitUntil(() => AllEnemiesDefeated());
+        yield return new WaitUntil(AllEnemiesDefeated);
         OnAllEnemiesDefeated?.Invoke();
         Destroy(gameObject);
     }
 
-    private IEnumerator SpawnEnemyGroupWithDelay()
-    {
-        yield return new WaitForSeconds(spawnStartDelay);
-        yield return StartCoroutine(SpawnEnemiesWithDelay());
-    }
-
     private IEnumerator SpawnEnemiesWithDelay()
     {
-        spawnedEnemies.Clear();
-        Vector3 posLeft = transform.position + Vector3.left * spawnOffsetX;
-        Vector3 posCenter = transform.position;
-        Vector3 posRight = transform.position + Vector3.right * spawnOffsetX;
-
-        yield return StartCoroutine(SpawnEnemyWithDelay(posCenter));
-        yield return StartCoroutine(SpawnEnemyWithDelay(posLeft));
-        yield return StartCoroutine(SpawnEnemyWithDelay(posRight));
-    }
-
-    private IEnumerator SpawnEnemyWithDelay(Vector3 worldPosition)
-    {
-        yield return new WaitForSeconds(spawnDelayBetweenPositions);
-        SpawnEnemyAtPosition(worldPosition);
-    }
-
-    private void SpawnEnemyAtPosition(Vector3 worldPosition)
-    {
-        GameObject[] enemyPrefabs = { EnemyType1, EnemyType2, EnemyType3 };
-        GameObject enemyPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-        if (enemyPrefab == null)
+        // スポーン位置を配列に
+        Vector3[] positions = new Vector3[]
         {
-            Debug.LogWarning("No valid enemy prefab found to spawn.");
-            return;
+            transform.position,
+            transform.position + Vector3.left * spawnOffsetX,
+            transform.position + Vector3.right * spawnOffsetX,
+        };
+
+        // 登録プレハブ数だけ（最大3体）スポーン
+        int spawnCount = Mathf.Min(validPrefabs.Count, positions.Length);
+        for (int i = 0; i < spawnCount; i++)
+        {
+            yield return new WaitForSeconds(spawnDelayBetweenPositions);
+            var prefab = validPrefabs[Random.Range(0, validPrefabs.Count)];
+            var e = Instantiate(prefab, positions[i], Quaternion.identity);
+            e.transform.SetParent(null, true);
+            spawnedEnemies.Add(e);
+
+            // 倒されたらリストから除外
+            var notifier = e.AddComponent<EnemyDestroyNotifier>();
+            notifier.OnDestroyed += () => spawnedEnemies.Remove(e);
         }
-
-        var spawnedEnemy = Instantiate(enemyPrefab, worldPosition, Quaternion.identity);
-        spawnedEnemy.transform.SetParent(null, true);
-        spawnedEnemies.Add(spawnedEnemy);
-
-        var destroyNotifier = spawnedEnemy.AddComponent<EnemyDestroyNotifier>();
-        destroyNotifier.OnDestroyed += () => spawnedEnemies.Remove(spawnedEnemy);
     }
 
     private bool AllEnemiesDefeated()
@@ -120,4 +96,3 @@ public class EnemyDestroyNotifier : MonoBehaviour
     public System.Action OnDestroyed;
     private void OnDestroy() => OnDestroyed?.Invoke();
 }
-
