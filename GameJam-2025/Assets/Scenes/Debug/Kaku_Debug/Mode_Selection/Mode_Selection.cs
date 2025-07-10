@@ -1,52 +1,22 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class Mode_Selection : MonoBehaviour
 {
-    public enum Mode_State //ó‘Ô
-    {
-        Attack,
-        defend
-    }
+    public enum Mode_State { Attack, Defend }
 
     private Mode_State mode_state = Mode_State.Attack;
 
+    [Header("Scene Names (Build Settings å†…ã®åç§°)")]
+    [SerializeField] private string attackSceneName;
+    [SerializeField] private string defendSceneName;
+
     private Animator animator;
-
-    [Tooltip("AttackScene ‚Ö‘JˆÚ‚·‚éƒV[ƒ“–¼")]
-    [SerializeField] private string AttackSceneName;
-    [Tooltip("DefendScene ‚Ö‘JˆÚ‚·‚éƒV[ƒ“–¼")]
-    [SerializeField] private string DefendSceneName;
-
     private Vector2 moveInput = Vector2.zero;
     private bool submitPressed = false;
 
-    public void GoToAttackScene()
-    {
-        if (!string.IsNullOrEmpty(AttackSceneName))
-            SceneManager.LoadScene(AttackSceneName);
-        else
-            Debug.LogWarning("AttackSceneName ‚ª–¢İ’è‚Å‚·B");
-    }
-
-    public void GoToDefendScene()
-    {
-        if (!string.IsNullOrEmpty(DefendSceneName))
-            SceneManager.LoadScene(DefendSceneName);
-        else
-            Debug.LogWarning("DefendSceneName ‚ª–¢İ’è‚Å‚·B");
-    }
-
-    public void SetModeToAttack()
-    {
-        mode_state = Mode_State.Attack;
-    }
-    public void SetModeToDefend()
-    {
-        mode_state = Mode_State.defend;
-    }
-    void Start()
+    private void Start()
     {
         mode_state = Mode_State.Attack;
         animator = GetComponent<Animator>();
@@ -55,73 +25,69 @@ public class Mode_Selection : MonoBehaviour
     private void Update()
     {
         ReadInput();
+        // å·¦ãƒ»å³å…¥åŠ›ã§ãƒ¢ãƒ¼ãƒ‰åˆ‡æ›¿
+        if (moveInput.x < -0.5f)  mode_state = Mode_State.Attack;
+        else if (moveInput.x > 0.5f) mode_state = Mode_State.Defend;
 
-        if (moveInput.x < -0.5f)
-        {
-            SetModeToAttack();
-        }
-        else if (moveInput.x > 0.5f)
-        {
-            SetModeToDefend();
-        }
-
+        // æ±ºå®šå…¥åŠ›ã§ã‚·ãƒ¼ãƒ³é·ç§»
         if (submitPressed)
         {
-            if (mode_state == Mode_State.defend)
+            switch (mode_state)
             {
-                GoToDefendScene();
+                case Mode_State.Attack: LoadSceneByName(attackSceneName);  break;
+                case Mode_State.Defend: LoadSceneByName(defendSceneName);  break;
             }
-            else if (mode_state == Mode_State.Attack)
-            {
-                GoToAttackScene();
-            }
-
             submitPressed = false;
         }
-
     }
-
 
     private void FixedUpdate()
     {
-        bool is_attack = (mode_state == Mode_State.Attack);
-        bool is_defend = (mode_state == Mode_State.defend);
-
-        animator.SetBool("Is_Attack", is_attack);
-        animator.SetBool("Is_Defend", is_defend);
-
-        Debug.Log($"Attack: {is_attack}, Defend: {is_defend}");
+        // Animator ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿æ›´æ–°
+        animator.SetBool("Is_Attack", mode_state == Mode_State.Attack);
+        animator.SetBool("Is_Defend", mode_state == Mode_State.Defend);
     }
 
+    /// <summary>
+    /// æ–‡å­—åˆ—ã§å—ã‘å–ã£ãŸã‚·ãƒ¼ãƒ³åã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹å…±é€šãƒ¡ã‚½ãƒƒãƒ‰
+    /// </summary>
+    public void LoadSceneByName(string sceneName)
+    {
+        if (!string.IsNullOrEmpty(sceneName))
+        {
+            SceneManager.LoadScene(sceneName);
+        }
+        else
+        {
+            Debug.LogWarning($"{nameof(Mode_Selection)}: ã‚·ãƒ¼ãƒ³åãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
+        }
+    }
+
+    /// <summary>
+    /// Gamepad ã‹ã‚‰å…¥åŠ›ã‚’èª­ã¿å–ã‚‹
+    /// </summary>
     private void ReadInput()
     {
-        //ƒRƒ“ƒgƒ[ƒ‰[æ“¾
-        Gamepad gamepad = Gamepad.current;
-        if (gamepad == null)
-        {
-            return;
-        }
+        var gamepad = Gamepad.current;
+        if (gamepad == null) return;
 
-        //¶ƒXƒeƒBƒbƒN‚Ì•ûŒü
+        // å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯
         moveInput = gamepad.leftStick.ReadValue();
 
-        //\šƒL[‚Ì•ûŒü
+        // å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯ãŒã‚¼ãƒ­ãªã‚‰åå­—ã‚­ãƒ¼ã§ä»£ç”¨
         if (moveInput == Vector2.zero)
         {
-            moveInput = new Vector2
-                (
+            moveInput = new Vector2(
                 (gamepad.dpad.right.isPressed ? 1 : 0) + (gamepad.dpad.left.isPressed ? -1 : 0),
-                (gamepad.dpad.up.isPressed ? 1 : 0) + (gamepad.dpad.down.isPressed ? -1 : 0)
-                );
+                (gamepad.dpad.up   .isPressed ? 1 : 0) + (gamepad.dpad.down .isPressed ? -1 : 0));
         }
 
-        //Xƒ{ƒ^ƒ“
+        // X ãƒœã‚¿ãƒ³ï¼ˆbuttonSouthï¼‰ã§æ±ºå®š
         if (gamepad.buttonSouth.wasPressedThisFrame)
         {
             submitPressed = true;
         }
 
-        //ƒfƒoƒbƒOƒƒO
-        Debug.Log($"LeftStick: {moveInput}, X: {gamepad.buttonSouth.isPressed}, Dpad: {gamepad.dpad.ReadValue()}");
+
     }
 }
