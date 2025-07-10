@@ -39,7 +39,7 @@ public class CameraShake : MonoBehaviour
         if (!isShaking) return;
 
         transform.localPosition = GetShakePosition();
-        shakeTime += Time.unscaledDeltaTime;
+        shakeTime += Time.deltaTime;
 
         if (shakeTime >= shake.duration) {
             isShaking = false;

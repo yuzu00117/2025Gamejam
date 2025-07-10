@@ -16,24 +16,33 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private GameObject attackObj;
     [SerializeField] private GameObject afterImageObj;
     [SerializeField] private float afterImageInterval = 0.1f;
-    [SerializeField] private float slomotionPer = 0.5f; // スローモーションの倍率
+    [SerializeField] private float slomotionScale = 0.5f; // スローモーションの倍率
     [SerializeField] private Vector3 attackOffsetPos = Vector3.zero;
+    [SerializeField, Range(0.0f, 1.0f)] private float interpolationFoward = 0.95f;
+    [SerializeField, Range(0.0f, 1.0f)] private float interpolationBackward = 0.97f;
+    [SerializeField, Range(0.0f, 1.0f)] private float interpolation = 0.95f;
+    [SerializeField, Range(0.0f, 1.0f)] private float targetPer = 0.8f; 
 
     private InputSystemActions inputActions;
     private PlayerController controller;
     private PlayerStatus playerStatus;
     private BoneAfterImage boneAfterImage;
 
+
     private int playerLayer;
     private int enemyLayer;
     private int dashPlatformLayer;
 
     private float chargeTime = 0.0f;
+    private float slomotionTime = 0.0f; // スローモーション時間
+    private float slomotionPer = 0.0f; // スローモーションの割合（0.0f ~ 1.0f）
     private float chargePer = 0.0f;
 
     private bool isCharging = false;
     private bool isAttacking = false;
     private bool isFirstAttack = false;
+
+    private bool isMoveForwardGage = true; // 前にゲージが進んでるか
 
     private float afterImageTime = 0.0f;
 
@@ -70,12 +79,15 @@ public class PlayerAttack : MonoBehaviour
         if (isCharging && !isAttacking)
         {
             chargeTime += Time.deltaTime;
-
+            slomotionTime += Time.deltaTime;
             chargePer = chargeTime / maxChargeTime;
+            slomotionPer = slomotionTime / maxChargeTime;
 
             // チャージ毎に0.5倍速を目標にTimeScaleを設定
-            Time.timeScale = Mathf.Lerp(1.0f, slomotionPer, chargePer);
+            slomotionPer = Mathf.Clamp01(slomotionPer); // 0.0f ~ 1.0f に制限
+            Time.timeScale = Mathf.Lerp(1.0f, slomotionScale, slomotionPer);
             Time.fixedDeltaTime = Time.timeScale * 0.02f;
+
             // 重力を弱くする
             controller.ReduceGravity();
         }
@@ -88,6 +100,7 @@ public class PlayerAttack : MonoBehaviour
 
             chargePer = chargeTime / maxChargeTime;
             chargeTime = 0.0f;
+            slomotionTime = 0.0f;
             afterImageTime = 0.0f;
 
             // 最低チャージ時間を満たしているか
@@ -95,6 +108,23 @@ public class PlayerAttack : MonoBehaviour
             {
                 isAttacking = true;
                 isFirstAttack = true;
+
+                // チャージの補間処理
+                //if ((isMoveForwardGage && chargePer >= interpolationFoward) || 
+                //    (!isMoveForwardGage && chargePer >= interpolationBackward)) {
+                //    chargePer = 1.0f;
+                //}
+
+
+                // ChargePerがtargetPerに近いほど1.0fに近づくように補間
+                float proximity = 1.0f - Mathf.Abs(chargePer - targetPer); // 距離が小さいほど
+
+                // 補間処理
+                if (proximity > interpolation) proximity = 1.0f; 
+
+                chargePer = proximity;
+
+                Debug.Log($"Charge Per: {chargePer}");
 
                 float velPer = GetEndVelocity() / GetVelocity().magnitude;
                 velPer = Mathf.Clamp01(velPer - 0.3f);
