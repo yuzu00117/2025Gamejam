@@ -518,11 +518,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -850,7 +850,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -1374,7 +1374,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -3630,7 +3630,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -4378,7 +4378,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -5245,7 +5245,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -6761,11 +6761,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 209257a4b043f814bbacda365f885e15, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -8842,7 +8842,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -9031,7 +9031,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -9324,11 +9324,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -11220,11 +11220,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -12591,7 +12591,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -12899,11 +12899,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -14170,7 +14170,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 2
@@ -14585,11 +14585,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -14831,7 +14831,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 2
@@ -15523,11 +15523,11 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType2
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 00b0ea0b9acbad742b0c44e517cb0a2a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 00b0ea0b9acbad742b0c44e517cb0a2a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -15604,7 +15604,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: 58fe7bb484d43bd4cb5d77f26c00dea1, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
@@ -16094,7 +16094,7 @@ PrefabInstance:
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: EnemyType3
       value: 
-      objectReference: {fileID: 4493016562231021923, guid: c0497146db0f91141b9fa58ff933056a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1019932818186500081, guid: dd40d99dbdcd41049a2d21667c1a69a5, type: 3}
       propertyPath: spawnOffsetX
       value: 4
