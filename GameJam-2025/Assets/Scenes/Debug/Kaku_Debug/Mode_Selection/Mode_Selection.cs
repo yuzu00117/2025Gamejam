@@ -1,123 +1,92 @@
-// using UnityEditor;
-// using UnityEngine;
-// using UnityEngine.SceneManagement;
-// using UnityEngine.InputSystem;
-// using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
-// public class Mode_Selection : MonoBehaviour
-// {
-//     public enum Mode_State //状態
-//     {
-//         Attack,
-//         defend
-//     }
+public class Mode_Selection : MonoBehaviour
+{
+    public enum Mode_State { Attack, Defend }
 
-//     private Mode_State mode_state = Mode_State.Attack;
+    private Mode_State mode_state = Mode_State.Attack;
 
-//     bool is_attack = true;
-//     bool is_defend = false;
-//     Animator animator;
+    [Header("Scene Names (Build Settings 内の名称)")]
+    [SerializeField] private string attackSceneName;
+    [SerializeField] private string defendSceneName;
 
-//     [SerializeField] private SceneAsset AttackScene;
-//     [SerializeField] private SceneAsset DefendScene;
+    private Animator animator;
+    private Vector2 moveInput = Vector2.zero;
+    private bool submitPressed = false;
 
-//     private Vector2 moveInput= Vector2.zero;
-//     private bool submitPressed = false;
+    private void Start()
+    {
+        mode_state = Mode_State.Attack;
+        animator = GetComponent<Animator>();
+    }
 
-//     public void GoToAttackScene()
-//     {
-//         SceneManager.LoadScene(AttackScene.name);
-//     }
+    private void Update()
+    {
+        ReadInput();
 
-//     public void GoToDefendScene()
-//     {
-//         SceneManager.LoadScene(DefendScene.name);
-//     }
+        // 左・右入力でモード切替
+        if (moveInput.x < -0.5f)  mode_state = Mode_State.Attack;
+        else if (moveInput.x > 0.5f) mode_state = Mode_State.Defend;
 
-//     public void SetModeToAttack()
-//     {
-//         mode_state = Mode_State.Attack;
-//     }
-//     public void SetModeToDefend()
-//     {
-//         mode_state = Mode_State.defend;
-//     }
+        // 決定入力でシーン遷移
+        if (submitPressed)
+        {
+            switch (mode_state)
+            {
+                case Mode_State.Attack: LoadSceneByName(attackSceneName);  break;
+                case Mode_State.Defend: LoadSceneByName(defendSceneName);  break;
+            }
+            submitPressed = false;
+        }
+    }
 
-//     void Start()
-//     {
-//         mode_state = Mode_State.Attack;
-//         animator =GetComponent<Animator>();
-//     }
+    private void FixedUpdate()
+    {
+        // Animator パラメータ更新
+        animator.SetBool("Is_Attack", mode_state == Mode_State.Attack);
+        animator.SetBool("Is_Defend", mode_state == Mode_State.Defend);
+    }
 
-//     private void Update()
-//     {
-//         ReadInput();
+    /// <summary>
+    /// 文字列で受け取ったシーン名をロードする共通メソッド
+    /// </summary>
+    public void LoadSceneByName(string sceneName)
+    {
+        if (!string.IsNullOrEmpty(sceneName))
+        {
+            SceneManager.LoadScene(sceneName);
+        }
+        else
+        {
+            Debug.LogWarning($"{nameof(Mode_Selection)}: シーン名が設定されていません。");
+        }
+    }
 
-//         if (moveInput.x < -0.5f)
-//         {
-//             SetModeToAttack();
-//         }
-//         else if (moveInput.x > 0.5f)
-//         {
-//             SetModeToDefend();
-//         }
+    /// <summary>
+    /// Gamepad から入力を読み取る
+    /// </summary>
+    private void ReadInput()
+    {
+        var gamepad = Gamepad.current;
+        if (gamepad == null) return;
 
-//         if (submitPressed)
-//         {
-//             if (mode_state == Mode_State.defend)
-//             {
-//                 GoToDefendScene();
-//             }
-//             else if (mode_state==Mode_State.Attack)
-//             {
-//                 GoToAttackScene();
-//             }
+        // 左スティック
+        moveInput = gamepad.leftStick.ReadValue();
 
-//             submitPressed = false;
-//         }
+        // 左スティックがゼロなら十字キーで代用
+        if (moveInput == Vector2.zero)
+        {
+            moveInput = new Vector2(
+                (gamepad.dpad.right.isPressed ? 1 : 0) + (gamepad.dpad.left.isPressed ? -1 : 0),
+                (gamepad.dpad.up   .isPressed ? 1 : 0) + (gamepad.dpad.down .isPressed ? -1 : 0));
+        }
 
-//     }
-
-
-//     private void FixedUpdate()
-//     {
-//         animator.SetBool("Is_Attack", is_attack);
-//         animator.SetBool("Is_Defend", is_defend);
-
-
-//         is_attack = (mode_state == Mode_State.Attack);
-//         is_defend = (mode_state == Mode_State.defend);
-//     }
-
-//     private void ReadInput()
-//     {
-//         //コントローラー取得
-//         Gamepad gamepad = Gamepad.current;
-//         if (gamepad == null)
-//         {
-//             return;
-//         }
-
-//         //左スティックの方向
-//         moveInput = gamepad.leftStick.ReadValue();
-
-//         //十字キーの方向
-//         if (moveInput == Vector2.zero)
-//         {
-//             moveInput = new Vector2
-//                 (
-//                 (gamepad.dpad.right.isPressed ? 1 : 0) + (gamepad.dpad.left.isPressed ? -1 : 0),
-//                 (gamepad.dpad.up.isPressed ? 1 : 0) + (gamepad.dpad.down.isPressed ? -1 : 0)
-//                 );
-//         }
-
-//         //Xボタン
-//         if (gamepad.buttonSouth.wasPressedThisFrame)
-//         {
-//             submitPressed = true;
-//         }
-
-//         //デバッグログ
-//         Debug.Log($"LeftStick: {moveInput}, X: {gamepad.buttonSouth.isPressed}, Dpad: {gamepad.dpad.ReadValue()}");
-//     }
-// }
+        // X ボタン（buttonSouth）で決定
+        if (gamepad.buttonSouth.wasPressedThisFrame)
+        {
+            submitPressed = true;
+        }
+    }
+}
