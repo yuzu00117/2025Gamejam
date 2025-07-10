@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3256701004603931886}
   - component: {fileID: 9206521599677396247}
   - component: {fileID: 7041103927341589027}
+  - component: {fileID: 2010785496677707760}
   m_Layer: 7
   m_Name: GhostEnemy
   m_TagString: Enemy
@@ -130,13 +131,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: 2eb17103ca5fac140b432c76ff04c0ec, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
-  cueSheetName: CueSheet_1
-  attackCueName: ken
+  cueSheetName: Attack_Random_02
+  attackCueName: Attack_Random
   sharedMash: {fileID: 0}
   discoveryDistance: 10
   reExplorationDistance: 20
   lookSpeed: 0.5
   explorationFov: 60
+--- !u!114 &2010785496677707760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4493016562231021923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playOnStart: 0
+  _regionOnStart: {fileID: 0}
+  _listenerOnStart: {fileID: 0}
+  _use3dPositioning: 1
+  _freezeOrientation: 0
+  _loop: 0
+  _volume: 1
+  _pitch: 0
+  _androidUseLowLatencyVoicePool: 0
+  need_to_player_update_all: 1
+  _use3dRandomization: 0
+  _randomPositionListMaxLength: 0
+  randomize3dConfig:
+    followsOriginalSource: 0
+    calculationType: 0
+    calculationParameters:
+    - 0
+    - 0
+    - 0
+  _cueName: Attack_Random
+  _cueSheet: Attack_Random_02
 --- !u!1001 &8278338581045752846
 PrefabInstance:
   m_ObjectHideFlags: 0

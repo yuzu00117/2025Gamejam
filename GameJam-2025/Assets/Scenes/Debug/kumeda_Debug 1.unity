@@ -35010,7 +35010,8 @@ MonoBehaviour:
   matchRate: 0.5
   meshObjects:
   - {fileID: 1791175827}
-  hitSennEffectPrefab: {fileID: 0}
+  SennEffectPrefab: {fileID: 0}
+  HitSlashEffectPrefab: {fileID: 0}
   cutForce: 5
 --- !u!114 &1791175829
 MonoBehaviour:
@@ -40747,7 +40748,8 @@ MonoBehaviour:
   matchRate: 0.5
   meshObjects:
   - {fileID: 2119373172}
-  hitSennEffectPrefab: {fileID: 0}
+  SennEffectPrefab: {fileID: 0}
+  HitSlashEffectPrefab: {fileID: 0}
   cutForce: 5
 --- !u!114 &2119373181
 MonoBehaviour:
@@ -40782,7 +40784,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2119373172}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1e631c3b9947b54c823c6853a05529c, type: 3}
   m_Name: 
@@ -41750,7 +41752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1351504468572968910, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: _playOnStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3420031854213269728, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: _pitch
@@ -43687,7 +43689,8 @@ MonoBehaviour:
   - {fileID: 625663368163319734}
   - {fileID: 1383855463215525939}
   - {fileID: 4619950061882816409}
-  hitSennEffectPrefab: {fileID: 0}
+  SennEffectPrefab: {fileID: 0}
+  HitSlashEffectPrefab: {fileID: 0}
   cutForce: 5
 --- !u!114 &5313496072616479816
 MonoBehaviour:
@@ -43703,7 +43706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   status: {fileID: 11400000, guid: c95608f0d7072da48bd51ce728c012aa, type: 2}
   scoreInfo: {fileID: 11400000, guid: 86d2f6d5d27b1be46b43efb2055cf96a, type: 2}
-  cueSheetName: Attack_Random_01
+  cueSheetName: Attack_Random_02
   attackCueName: Attack_Random
   sharedMash: {fileID: 0}
 --- !u!136 &5313496072616479817
@@ -43787,7 +43790,7 @@ MonoBehaviour:
     - 0
     - 0
     - 0
-  _cueName: Attack_Random_01
+  _cueName: Attack_Random_02
   _cueSheet: Attack_Random
 --- !u!1001 &5314990330495390272
 PrefabInstance:
