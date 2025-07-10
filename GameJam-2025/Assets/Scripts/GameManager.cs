@@ -18,12 +18,12 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        } else {
-            Destroy(gameObject);
-        }
+        instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        instance = null;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
