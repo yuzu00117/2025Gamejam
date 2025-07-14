@@ -54,25 +54,6 @@ public abstract class EnemyBasic : MonoBehaviour
         }
         
         AttackSE();
-
-        void AttackSE()
-        {
-            // 攻撃処理（ここにアニメーション再生などを入れる）
-            Debug.Log("Player Attack!");
-
-            // 攻撃音をCRI Atomで再生
-            CriAtomSource atomSource = GetComponent<CriAtomSource>();
-            if (atomSource != null)
-            {
-                atomSource.cueSheet = cueSheetName;
-                atomSource.Play(attackCueName);
-                Debug.Log("倒した");
-            }
-            else
-            {
-                Debug.LogWarning("CriAtomSourceがアタッチされていません。");
-            }
-        }
     }
 
 
@@ -81,6 +62,29 @@ public abstract class EnemyBasic : MonoBehaviour
         if (other.tag == "Attack")
         {
             //AddDamage(status.)
+        }
+    }
+
+    private void AttackSE()
+    {
+        Debug.Log("Player Attack!");
+
+        CriAtomSource atomSource = GetComponent<CriAtomSource>();
+        if (atomSource != null)
+        {
+
+            Debug.Log($"[SE DEBUG] cueSheet = '{cueSheetName}', cueName = '{attackCueName}'");
+            // 別オブジェクトを生成して再生する
+            GameObject seObject = new GameObject("TempSE");
+            var newSource = seObject.AddComponent<CriAtomSource>();
+            newSource.cueSheet = cueSheetName;
+            newSource.Play(attackCueName);
+
+            Destroy(seObject, 2.0f); // 2秒後にSEオブジェクトを破棄
+        }
+        else
+        {
+            Debug.LogWarning("CriAtomSourceがアタッチされていません。");
         }
     }
 

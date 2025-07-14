@@ -17699,7 +17699,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1351504468572968910, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: _playOnStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473909662751722659, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: m_LocalPosition.x

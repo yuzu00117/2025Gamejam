@@ -14763,7 +14763,7 @@ GameObject:
   - component: {fileID: 1142211535}
   m_Layer: 0
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -19818,7 +19818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1351504468572968910, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: _playOnStart
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473909662751722659, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19859,6 +19859,10 @@ PrefabInstance:
     - target: {fileID: 4473909662751722659, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539015372926282758, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
+      propertyPath: _cueName
+      value: Attack_Random
       objectReference: {fileID: 0}
     - target: {fileID: 8550521977736563640, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: _playOnStart
@@ -29848,6 +29852,10 @@ PrefabInstance:
       propertyPath: afterImageInterval
       value: 0.05
       objectReference: {fileID: 0}
+    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: groundRayDistance
+      value: 1.4
+      objectReference: {fileID: 0}
     - target: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_Name
       value: Player
@@ -29913,6 +29921,8 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 239822143}
+  - {fileID: 1392683738}
   - {fileID: 5314990330495390272}
   - {fileID: 316561059}
   - {fileID: 1501869027}
@@ -29931,5 +29941,3 @@ SceneRoots:
   - {fileID: 1142211537}
   - {fileID: 1869774495}
   - {fileID: 1493898373}
-  - {fileID: 239822143}
-  - {fileID: 1392683738}
