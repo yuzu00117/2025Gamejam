@@ -42,9 +42,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0
-  m_TransitionOffset: 0.2146342
-  m_ExitTime: 0.6428572
+  m_TransitionDuration: 0.22546385
+  m_TransitionOffset: 0
+  m_ExitTime: 1.2032844e-10
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -72,7 +72,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 1
-  m_Motion: {fileID: 7400000, guid: 957626f1e7399e349a62f6ba097e6391, type: 2}
+  m_Motion: {fileID: 1827226128182048838, guid: f509b7655c306a145a99714b9e7ed85d, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -200,7 +200,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 5b25933415545e444ab89852e3ad80e9, type: 2}
+  m_Motion: {fileID: 1827226128182048838, guid: 56e8541c28d53314f914198ba8225f67, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -285,7 +285,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: e4b9351f128e51a4a9b705b15709f0ea, type: 2}
+  m_Motion: {fileID: 1827226128182048838, guid: 04f6eb9459a2214458a846784ec8bc44, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -439,7 +439,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack
-  m_Speed: 1
+  m_Speed: 4.5
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 3401792697636772019}
@@ -453,9 +453,9 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 543e847a010a3d640a19b3d1c7372285, type: 2}
+  m_Motion: {fileID: 1827226128182048838, guid: f509b7655c306a145a99714b9e7ed85d, type: 3}
   m_Tag: 
-  m_SpeedParameter: 
+  m_SpeedParameter: AttackPer
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: AttackPer

@@ -87,7 +87,7 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("IsWalking", move.x != 0.0f);
 
-        model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? -90.0f : 90.0f, 0.0f);
+        model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? 90.0f : -90.0f, 0.0f);
 
         rb.linearVelocity = movement + atkVel + KnockBack;//ノックバックベロシティを０
         KnockBack *= 0.9f;
