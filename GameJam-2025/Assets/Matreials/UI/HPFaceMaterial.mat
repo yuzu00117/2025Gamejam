@@ -118,7 +118,7 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _Per: 0.16806164
+    - _Per: 0.35445774
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

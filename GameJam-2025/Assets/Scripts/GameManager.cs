@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     public bool isEnd { get; private set; }         // ゲーム終了かどうか
 
     [Header("リザルト表示用キャンバス")]
-    [SerializeField] private GameObject resultCanvas;　// リザルト表示用キャンバス
+    [SerializeField] private GameObject resultCanvas; // リザルト表示用キャンバス
 
     [SerializeField] private ScoreInfo comboScore;
     [SerializeField] private ScoreInfo damageScore;
@@ -18,12 +18,12 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        } else {
-            Destroy(gameObject);
-        }
+        instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        instance = null;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

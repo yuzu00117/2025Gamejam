@@ -14,17 +14,20 @@ public class PhaseSpawnerGroup
 
 public class PhaseManager : MonoBehaviour
 {
-    [Header("各フェーズのスポナー設定（1フェーズに複数スポナー可）")]
     [SerializeField] private List<PhaseSpawnerGroup> phaseSpawnerGroups;
+    [SerializeField] private GameObject resultCanvas;
 
-    [SerializeField] private GameObject resultCanvas;  // 追加: リザルト表示用キャンバス
+    [Header("ウェイト設定")]
+    [SerializeField] private float phaseStartDelay = 0.5f;  // フェーズ開始前の待ち時間
+    [SerializeField] private float phaseEndDelay   = 0.3f;  // フェーズ終了後の待ち時間
 
     private int currentPhaseIndex = 0;
 
-    public void Start()
+    private void Start()
     {
         if (resultCanvas != null)
-            resultCanvas.SetActive(false);  // 初期非表示
+            resultCanvas.SetActive(false);
+
         StartCoroutine(BeginPhase(currentPhaseIndex));
     }
 
@@ -32,36 +35,31 @@ public class PhaseManager : MonoBehaviour
     {
         if (phaseIndex >= phaseSpawnerGroups.Count)
         {
-            Debug.Log("[PhaseManager] 全フェーズ完了！");
             if (resultCanvas != null)
-                resultCanvas.SetActive(true);  // リザルトキャンバスを表示
+                resultCanvas.SetActive(true);
             yield break;
         }
 
         Debug.Log($"[PhaseManager] フェーズ {phaseIndex + 1} 開始");
+        yield return new WaitForSeconds(phaseStartDelay);
 
-        yield return new WaitForSeconds(1.5f);
-
-        List<GameObject> spawnerGroup = phaseSpawnerGroups[phaseIndex].spawners;
+        var spawners = phaseSpawnerGroups[phaseIndex].spawners;
         int completedCount = 0;
 
-        foreach (var spawnerObj in spawnerGroup)
+        foreach (var obj in spawners)
         {
-            spawnerObj.SetActive(true);
-            var spawner = spawnerObj.GetComponent<EnemySpawner>();
-
+            obj.SetActive(true);
+            var spawner = obj.GetComponent<EnemySpawner>();
             if (spawner == null)
             {
-                Debug.LogError($"[PhaseManager] スポナーにEnemySpawnerが見つかりません: {spawnerObj.name}");
+                Debug.LogError($"[PhaseManager] EnemySpawner が見つかりません: {obj.name}");
                 continue;
             }
 
             spawner.OnAllEnemiesDefeated += () =>
             {
                 completedCount++;
-                Debug.Log($"[PhaseManager] スポナー終了通知: {spawnerObj.name}");
-
-                if (completedCount >= spawnerGroup.Count)
+                if (completedCount >= spawners.Count)
                 {
                     Debug.Log($"[PhaseManager] フェーズ {phaseIndex + 1} 完了");
                     StartCoroutine(EndPhase());
@@ -72,8 +70,9 @@ public class PhaseManager : MonoBehaviour
 
     private IEnumerator EndPhase()
     {
-        yield return new WaitForSeconds(1.0f);
+        yield return new WaitForSeconds(phaseEndDelay);
         currentPhaseIndex++;
         StartCoroutine(BeginPhase(currentPhaseIndex));
     }
 }
+

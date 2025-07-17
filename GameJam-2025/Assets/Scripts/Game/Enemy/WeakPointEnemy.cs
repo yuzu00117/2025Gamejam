@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
@@ -125,7 +126,8 @@ public class WeakPointEnemy : MonoBehaviour
         lineRenderer.SetPosition(0, startPoint);
         lineRenderer.SetPosition(1, endPoint);
 
-        if(isCut) {
+        if (isCut)
+        {
             basic.AddDamage(playerStatus.attackPower);
 
             // ダメージポップアップを表示
@@ -139,9 +141,12 @@ public class WeakPointEnemy : MonoBehaviour
             // プレイヤーのHPを回復
             playerStatus.AddHealth(basic.status.healPlayer);
 
-            if (basic.IsAlive()) {
+            if (basic.IsAlive())
+            {
                 isCut = false;
-            } else {
+            }
+            else
+            {
                 Cut();
             }
         }
@@ -186,12 +191,14 @@ public class WeakPointEnemy : MonoBehaviour
         float dot = Vector2.Dot((endPoint - startPoint).normalized, attackDir.normalized);
         float angle = Mathf.Acos(Mathf.Abs(dot)) * Mathf.Rad2Deg;
 
-        if (angle < allowedAngle) {
+        if (angle < allowedAngle)
+        {
             Debug.Log("Angle");
 
             // ラインと攻撃の距離チェック
             float lineDistance = DistanceBetweenLineAndSegment(startPoint, endPoint, playerStartPos, playerEndPos);
-            if (lineDistance < allowedDistance) {
+            if (lineDistance < allowedDistance)
+            {
                 Debug.Log("Hit!");
                 isHited = true;
             }
@@ -339,13 +346,15 @@ public class WeakPointEnemy : MonoBehaviour
         System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
         Collider collision = gameObject.GetComponent<Collider>();
 
-        if (collision != null) {
+        if (collision != null)
+        {
             Destroy(collision);
         }
 
         var rb = gameObject.GetComponent<Rigidbody>();
 
-        if (rb == null) {
+        if (rb == null)
+        {
             rb = gameObject.AddComponent<Rigidbody>();
         }
 
@@ -381,13 +390,15 @@ public class WeakPointEnemy : MonoBehaviour
         GameObject cutObject = meshObjects[0];
 
         // メッシュが複数あった場合はメッシュを一つにする処理をする
-        if (meshObjects.Count > 1) {
+        if (meshObjects.Count > 1)
+        {
             bool isEqaulOriginal = false;
 
             CombineInstance[] combineInstance = new CombineInstance[meshObjects.Count];
             Material[] materials = null;
 
-            for (int i = 0; i < meshObjects.Count; i++) {
+            for (int i = 0; i < meshObjects.Count; i++)
+            {
                 Mesh mesh;
 
                 var obj = meshObjects[i];
@@ -403,14 +414,17 @@ public class WeakPointEnemy : MonoBehaviour
 
                 smr.transform.localScale = Vector3.one;
 
-                if (smr != null) {
+                if (smr != null)
+                {
                     mesh = new Mesh();
                     smr.BakeMesh(mesh);
 
                     if (materials == null)
                         materials = smr.sharedMaterials;
 
-                } else {
+                }
+                else
+                {
                     mesh = Instantiate(obj.GetComponent<MeshFilter>().sharedMesh);
                     if (materials == null)
                         materials = obj.GetComponent<MeshRenderer>().sharedMaterials;
@@ -438,17 +452,22 @@ public class WeakPointEnemy : MonoBehaviour
             cutObject = cutMeshObject;
 
             // 全部終わったあとでDestroy
-            foreach (var obj in meshObjects) {
+            foreach (var obj in meshObjects)
+            {
                 Destroy(obj);
             }
 
-            if (!isEqaulOriginal) {
+            if (!isEqaulOriginal)
+            {
                 Destroy(gameObject);
             }
-        } else {
+        }
+        else
+        {
             // スキンメッシュだったらfilterとrendererを生成
             SkinnedMeshRenderer smr = cutObject.GetComponent<SkinnedMeshRenderer>();
-            if (smr != null) {
+            if (smr != null)
+            {
                 Mesh mesh = new Mesh();
                 smr.BakeMesh(mesh);
                 cutObject.AddComponent<MeshFilter>().mesh = mesh;
@@ -457,7 +476,8 @@ public class WeakPointEnemy : MonoBehaviour
                 smr.transform.SetParent(null);
                 smr.transform.localScale = Vector3.one;
 
-                if (smr.gameObject != gameObject) {
+                if (smr.gameObject != gameObject)
+                {
                     Destroy(gameObject);
                 }
 
@@ -465,7 +485,8 @@ public class WeakPointEnemy : MonoBehaviour
             }
 
             // カットオブジェクトが自分自身の子供だったら、親を削除
-            if (IsParentMe(cutObject.transform.parent)) {
+            if (IsParentMe(cutObject.transform.parent))
+            {
                 cutObject.transform.SetParent(null);
                 Destroy(gameObject);
             }
@@ -491,7 +512,12 @@ public class WeakPointEnemy : MonoBehaviour
             // 一閃の中心位置（startとendの中間）に再生
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Quaternion rot = Quaternion.LookRotation(Vector3.forward, endPoint - startPoint); // 縦向きエフェクト用
-            Instantiate(SennEffectPrefab, center, rot).Play();
+
+            VisualEffect fx = Instantiate(SennEffectPrefab, center, rot); // エフェクトのインスタンス化
+            fx.Play(); // エフェクト再生
+
+            // Duration に合わせて自動破棄
+            Destroy(fx.gameObject, 1.5f); // ← VFX Graph の発生時間に合わせる
         }
     }
 
@@ -502,10 +528,16 @@ public class WeakPointEnemy : MonoBehaviour
             Vector3 center = (startPoint + endPoint) * 0.5f;
             Vector3 direction = (endPoint - startPoint).normalized;
 
+            // ヒットスラッシュエフェクトを再生
             VisualEffect fx = Instantiate(HitSlashEffectPrefab, center, Quaternion.identity);
+
+            // エフェクトの向きを設定
             fx.SetVector3("CutDirection", direction); // ← VFX Graphに渡す
-            Debug.Log("dir: " + direction);
-            fx.Play();
+            // Debug.Log("dir: " + direction);
+            fx.Play(); // エフェクト再生
+
+            // Duration に合わせて自動破棄
+            Destroy(fx.gameObject, 1.5f); // ← VFX Graph の発生時間に合わせる
         }
     }
 
