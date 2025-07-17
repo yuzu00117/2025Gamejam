@@ -85,6 +85,11 @@ public class PlayerController : MonoBehaviour
         movement *= speed;
         movement.y = !canControll ? 0.0f : rb.linearVelocity.y - gravity;
 
+        // 攻撃速度と移動速度の差がある場合、差が大きい方のdirectionを優先する
+        if (atkVel.magnitude > movement.magnitude) {
+            direction = atkVel.normalized;
+        }
+
         animator.SetBool("IsWalking", move.x != 0.0f);
 
         model.transform.rotation = Quaternion.Euler(0.0f, direction.x > 0.0f ? 90.0f : -90.0f, 0.0f);
