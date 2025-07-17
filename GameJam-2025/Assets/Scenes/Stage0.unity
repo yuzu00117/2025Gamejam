@@ -12491,6 +12491,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CRi Sound
       objectReference: {fileID: 0}
+    - target: {fileID: 1351504468572968910, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
+      propertyPath: _playOnStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4473909662751722659, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -12529,6 +12533,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4473909662751722659, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8550521977736563640, guid: 378fd5847c1942e4fbfeec81f505fbb7, type: 3}
+      propertyPath: _playOnStart
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -16656,6 +16664,10 @@ PrefabInstance:
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: afterImageInterval
       value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
+      propertyPath: groundRayDistance
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 5229755137347735859, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: m_Name
