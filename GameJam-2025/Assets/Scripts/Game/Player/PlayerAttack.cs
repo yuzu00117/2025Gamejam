@@ -178,6 +178,8 @@ public class PlayerAttack : MonoBehaviour
         }
 
         animator.SetBool("IsAttack", isAttacking);
+        animator.SetBool("IsCharge", isCharging);
+        animator.SetFloat("ChargePer", chargePer);
     }
 
     private void FixedUpdate()
