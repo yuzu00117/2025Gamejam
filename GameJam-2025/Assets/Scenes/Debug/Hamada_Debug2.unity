@@ -10539,16 +10539,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 891921327}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &894867438 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2578665870898241472, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-  m_PrefabInstance: {fileID: 5501731973435878054}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &894867441 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 9107050898065825536, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-  m_PrefabInstance: {fileID: 5501731973435878054}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &895710197
 GameObject:
   m_ObjectHideFlags: 0
@@ -28811,10 +28801,6 @@ PrefabInstance:
       value: 0.89
       objectReference: {fileID: 0}
     - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 894867441}
-    - target: {fileID: 2171119245449246112, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: maxSpeed
       value: 250
       objectReference: {fileID: 0}
@@ -29118,14 +29104,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-      propertyPath: model
-      value: 
-      objectReference: {fileID: 894867438}
-    - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 894867441}
     - target: {fileID: 4778239176218101273, guid: a06ffc7bee834d9469ba994df29d77ac, type: 3}
       propertyPath: groundRayDistance
       value: 1.3

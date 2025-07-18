@@ -222,8 +222,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93f673d5388d60d49b05717781bf69d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  model: {fileID: 7108181428942900299}
-  animator: {fileID: 7938379098147791576}
+  model: {fileID: 2578665870898241472}
+  animator: {fileID: 9107050898065825536}
   speed: 5
   jumpForce: 13
   maxJumpTime: 0.2
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackPoints: []
-  animator: {fileID: 7938379098147791576}
+  animator: {fileID: 9107050898065825536}
   maxSpeed: 120
   damping: 0.9
   maxChargeTime: 0.25
@@ -2413,5 +2413,10 @@ CapsuleCollider:
 --- !u!4 &2919056444804318586 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 04f6eb9459a2214458a846784ec8bc44, type: 3}
+  m_PrefabInstance: {fileID: 3389006151493165713}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &9107050898065825536 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 04f6eb9459a2214458a846784ec8bc44, type: 3}
   m_PrefabInstance: {fileID: 3389006151493165713}
   m_PrefabAsset: {fileID: 0}
