@@ -158,6 +158,7 @@ MonoBehaviour:
   cueSheetName: CueSheet_1
   attackCueName: ken
   sharedMash: {fileID: 0}
+  anim: {fileID: 3237362081830570892}
   isOnGround: 0
   isJumping: 0
   groundRayDistance: 1.05
@@ -294,6 +295,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2198cdc599c94b74d8650081e960746a, type: 3}
+--- !u!95 &3237362081830570892 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 2198cdc599c94b74d8650081e960746a, type: 3}
+  m_PrefabInstance: {fileID: 9045477655689049629}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8794764252837138934 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2198cdc599c94b74d8650081e960746a, type: 3}
