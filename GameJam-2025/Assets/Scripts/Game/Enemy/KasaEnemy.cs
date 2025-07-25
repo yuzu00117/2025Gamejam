@@ -15,6 +15,7 @@ public class KasaEnemy : EnemyBasic
     private GameObject player;
     private Transform playerTransform;
     private Rigidbody rb;
+    [SerializeField] private Animator anim;
     public bool isOnGround = false;
     public bool isJumping = false;
 
@@ -91,10 +92,16 @@ public class KasaEnemy : EnemyBasic
                         Vector3 toPlayer = playerTransform.position - transform.position;
                         if (toPlayer.magnitude > SearchRange)
                         {
+                            anim.Play("Default", 0, 0.0f);
+                            anim.speed = 0.0f;
+
                             kasa_state = Kasa_State.Move;
                         }
                         else
                         {
+                            anim.Play("Default", 0, 0.0f);
+                            anim.speed = 0.0f;
+
                             kasa_state = Kasa_State.Attack;
                         }
                     }
@@ -118,6 +125,10 @@ public class KasaEnemy : EnemyBasic
                 if (isOnGround && !isJumping)
                 {
                     MoveToPlayer();
+                }
+
+                if(anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.5f) {
+                    //anim.speed = 0.0f;
                 }
 
                 IsJump();
@@ -195,7 +206,12 @@ public class KasaEnemy : EnemyBasic
                 Physics.gravity = new Vector3(0.0f, FallingGravity, 0.0f);
 
                 weakPointEnemy.enabled = true;
-               
+                anim.speed = 1.0f;
+
+                if(anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.5f) {
+                    anim.speed = 0.0f; //アニメーションの速度を止める
+                }
+
 
                 if (isOnGround)
                 {
@@ -203,6 +219,8 @@ public class KasaEnemy : EnemyBasic
                     MoveTime = 0.0f;
                     rb.linearVelocity *= 0.0f;
                     kasa_state = Kasa_State.Stay;
+
+                    anim.speed = 1.0f;
                 }
             }
 
